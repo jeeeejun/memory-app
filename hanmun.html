@@ -207,6 +207,7 @@ mark.bl{background:none;color:inherit;border-bottom:2px solid var(--gold);paddin
       <a class="mtile" href="#card"><span class="ic">🃏</span><b>뜻·음 카드</b><small id="mCard">보고 떠올리기 → ○ △ ✕</small></a>
       <a class="mtile" href="#write"><span class="ic">✍️</span><b>한자 쓰기</b><small id="mWrite">뜻·음 보고 손으로 쓰기</small></a>
       <a class="mtile" href="#list"><span class="ic">📋</span><b>한눈에 보기</b><small>고른 단계 전체 목록 · 답 가리기</small></a>
+      <a class="mtile" href="hanmun-summary.html"><span class="ic">📄</span><b>요약본</b><small>한자 보기 · 장문 보기 · 단문 보기 · 인쇄</small></a>
     </nav>
     <a class="mtile" href="#how" style="min-height:0;flex-direction:row;align-items:center;gap:10px"><span class="ic">🧠</span><span><b>이렇게 외우면 오래 남아요</b><br><small>연구로 확인된 공부법 · 추천 순서</small></span></a>
     <p class="tip" id="exam"></p>
@@ -446,7 +447,7 @@ function renderRead() {
     if (folded.length) html += `<p class="tip">이 단계 표시 없음: <span class="han">${folded.map(p => esc(p.title)).join(" · ")}</span></p>`;
     ps.forEach(p => {
       const pts = p.points.map(id => BYID[id]).filter(Boolean);
-      let h = `<section class="ps"><h3>${p.kind === "words" ? esc(p.title) : esc(p.title) + `<small>${esc(p.reading)}</small>`} ${badge(p.col)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}</h3>`;
+      let h = `<section class="ps"><h3>${p.kind === "words" ? esc(p.title) : esc(p.title) + `<small>${esc(p.reading)}${p.author ? " · " + esc(p.author) : ""}</small>`} ${badge(p.col)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}</h3>`;
       if (p.gist) h += `<p class="gist">${p.kind === "poem" ? "" : "<b>뜻</b> "}${fmt(p.gist)}</p>`;
       if (p.deep) h += `<p class="deep"><b>속뜻</b> ${fmt(p.deep)}</p>`;
       if (p.note) h += `<p class="ln note" style="border:0;padding:0">※ ${esc(p.note)}</p>`;

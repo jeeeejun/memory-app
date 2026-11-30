@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="암기장">
+<title>한문 요약본</title>
+<!--
+  한문 요약본 — data/hanmun.json(tools/hanmun.py)을 그대로 읽어 보여 준다. 데이터는 여기서 고치지 않는다.
+  보기 3가지: #han 한자 보기(낱자 음·뜻, 같은 글자는 한 칸에 뜻을 모음) / #long 장문 보기(이야기·한시) / #short 단문 보기(성어·단문·어휘)
+  단계·단원 고르기, '답 가리기'(눌러서 확인), 인쇄(PDF 저장). 설정 키: localStorage "hanmun_summary_v1" (공부 기록과 따로)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+:root{--tP:#efe5fb;--tR:#fbe7e4;--tB:#e6eefa}
+@media (prefers-color-scheme:dark){:root{--tP:#3a2d4f;--tR:#4a2a27;--tB:#25324a}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body,button,a{touch-action:manipulation}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-block:20px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1{font-size:1.6rem;margin:0}
+.sub{color:var(--muted);font-size:.86rem;margin:2px 0 0;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer}
+.han{font-family:var(--han)}
+.muted{color:var(--muted)}
+.tip{font-size:.84rem;color:var(--muted);word-break:keep-all;margin:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:6px 0}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:48px;font-weight:700}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.86rem;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cnt{font-size:.84rem;color:var(--muted);margin-left:auto}
+.ulabel{font-weight:700;margin:14px 0 2px;font-size:.95rem;border-bottom:2px solid var(--ink);padding-bottom:4px;display:flex;gap:8px;align-items:baseline}
+.ulabel small{font-weight:400;color:var(--muted);font-size:.78rem}
+.badge{display:inline-block;border-radius:999px;padding:0 7px;font-size:.7rem;font-weight:700;color:#fff;vertical-align:2px;white-space:nowrap}
+.bP{background:var(--purple)} .bR{background:var(--red)} .bB{background:var(--blue)} .bK{background:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px;background:var(--line)}
+.dP{background:var(--purple)} .dR{background:var(--red)} .dB{background:var(--blue)}
+.tag{display:inline-block;border:1px solid var(--red);color:var(--red);border-radius:999px;padding:0 6px;font-size:.7rem;font-weight:700;margin-left:4px;white-space:nowrap}
+mark.bl{background:none;color:inherit;border-bottom:2px solid var(--gold);font-weight:700;padding:0 1px}
+/* 답 가리기 */
+.hideAns .ans:not(.peek){color:transparent!important;background:var(--chip);border-radius:4px;cursor:pointer}
+.hideAns .ans:not(.peek) *{color:transparent!important;border-color:transparent!important;background:none}
+/* 한자 보기 */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:6px}
+.hc{min-width:0;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:6px 8px;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;break-inside:avoid}
+.hc.cP{border-left-color:var(--purple);background:var(--tP)} .hc.cR{border-left-color:var(--red)} .hc.cB{border-left-color:var(--blue)}
+.hc .c{font-family:var(--han);font-size:2rem;font-weight:700;line-height:1.1;grid-row:span 2}
+.hc .ms{font-size:.86rem;line-height:1.35;word-break:keep-all;min-width:0}
+.hc .ms div{overflow-wrap:anywhere}
+.hc .ms b{color:var(--blue)}
+.hc .wh{grid-column:1/-1;font-size:.7rem;color:var(--muted);word-break:keep-all;line-height:1.3}
+/* 장문 */
+.ps{background:var(--card);border-radius:10px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:8px;break-inside:avoid}
+.ps h3{margin:0;font-family:var(--han);font-size:1.35rem;word-break:keep-all}
+.ps h3 small{font-family:var(--sans);font-size:.86rem;color:var(--muted);font-weight:400;margin-left:6px}
+.ps .gist,.ps .deep{margin:0;font-size:.92rem;word-break:keep-all}
+.ps .deep{color:var(--muted)}
+.ln{display:grid;grid-template-columns:1.6em 1fr;gap:0 6px;border-top:1px dashed var(--rule);padding-top:7px}
+.ln .lab{font-size:.75rem;font-weight:700;color:var(--blue);padding-top:6px}
+.ln .h{font-family:var(--han);font-size:1.45rem;letter-spacing:.06em;line-height:1.35;word-break:break-all}
+.ln .h .tP{color:var(--purple);text-decoration:underline 2px} .ln .h .tR{color:var(--red)}
+.ln .r{font-size:.8rem;color:var(--blue);letter-spacing:.08em}
+.ln .t{font-size:.95rem;word-break:keep-all;grid-column:2}
+.pts{border-top:1px dashed var(--rule);padding-top:7px;display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+.pts div{border-left:3px solid var(--line);padding-left:8px;word-break:keep-all}
+.pts .cP{border-left-color:var(--purple)} .pts .cR{border-left-color:var(--red)} .pts .cB{border-left-color:var(--blue)}
+.pts b{white-space:pre-line}
+/* 단문 */
+.sl{display:flex;flex-direction:column}
+.si{display:grid;grid-template-columns:minmax(7em,auto) 1fr;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.si .h{font-family:var(--han);font-size:1.3rem;font-weight:700;line-height:1.3;word-break:break-all}
+.si .h small{display:block;font-family:var(--sans);font-size:.8rem;font-weight:400;color:var(--blue);letter-spacing:.04em}
+.si .m{font-size:.93rem;word-break:keep-all}
+.si .m .dp{display:block;color:var(--muted);font-size:.86rem;white-space:pre-line}
+.si .ch{grid-column:1/-1;font-size:.82rem;color:var(--muted);word-break:keep-all}
+.si .ch .han{color:var(--ink);font-size:.98rem}
+details summary{cursor:pointer;font-size:.88rem;color:var(--sub);min-height:32px;display:flex;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--muted)}
+@media print{
+  .noprint{display:none!important}
+  body{background:#fff;color:#000;font-size:12px}
+  .wrap{max-width:none;padding:0;gap:6px}
+  .ps,.hc{box-shadow:none;border-color:#bbb}
+  .hgrid{grid-template-columns:repeat(5,1fr)}
+  .hideAns .ans{color:inherit!important;background:none!important}
+}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="toplinks noprint"><a href="index.html">‹ 암기장</a><a href="hanmun.html">‹ 한문 암기</a></div>
+    <h1>한문 요약본</h1>
+    <p class="sub" id="src"></p>
+  </header>
+  <div class="tabs noprint" id="tabs">
+    <button data-v="han">한자 보기</button><button data-v="long">장문 보기</button><button data-v="short">단문 보기</button>
+  </div>
+  <div class="noprint" style="display:flex;flex-direction:column;gap:8px">
+    <div class="chips" id="tierC"></div>
+    <details id="unitD"><summary id="unitS">단원</summary><div class="chips" id="unitC" style="margin-top:6px"></div></details>
+    <div class="row"><button class="chip" id="hideBtn">답 가리기</button><button class="chip" id="printBtn">🖨 인쇄 · PDF 저장</button><span class="cnt" id="cnt"></span></div>
+    <div class="legend"><span><i class="dot dP"></i>보라 = 가장 중요</span><span><i class="dot dR"></i>빨강 = 중요</span><span><i class="dot dB"></i>파랑 · <i class="dot"></i>검정 = 나머지</span><span>밑줄 = 학습지 빈칸</span></div>
+  </div>
+  <h2 id="printTitle" style="margin:0;font-size:1rem;color:var(--sub)"></h2>
+  <div id="box"></div>
+</div>
+<script>
+"use strict";
+const KEY = "hanmun_summary_v1";
+const TIER = { P: 1, R: 2, B: 3, K: 3 }, RANK = { P: 0, R: 1, B: 2, K: 3 };
+const COLN = { P: "보라", R: "빨강", B: "파랑", K: "검정" };
+const VIEWS = { han: "한자 보기", long: "장문 보기", short: "단문 보기" };
+let D, ITEMS = {}, st = Object.assign({ tier: "all", units: null, hide: false }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = s => esc(s).replace(/\[(.+?)\]/g, '<mark class="bl">$1</mark>').replace(/\n/g, "<br>");
+const want = col => st.tier === "all" || String(TIER[col]) === st.tier;
+const best = cols => cols.reduce((a, b) => RANK[a] <= RANK[b] ? a : b);
+const units = () => new Set(st.units || D.units.map(u => u.id));
+const badge = col => `<span class="badge b${col}">${COLN[col]}</span>`;
+const view = () => VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "han";
+
+function chips() {
+  const T = [["all", "전체"], ["1", "① 가장 중요"], ["2", "② 중요"], ["3", "③ 나머지"]];
+  document.getElementById("tierC").innerHTML = T.map(([k, n]) => `<button class="chip" data-k="${k}" aria-pressed="${st.tier === k}">${n}</button>`).join("");
+  document.querySelectorAll("#tierC .chip").forEach(b => b.onclick = () => { st.tier = b.dataset.k; save(); render(); });
+  const us = units();
+  document.getElementById("unitC").innerHTML = D.units.map(u => `<button class="chip" data-u="${u.id}" aria-pressed="${us.has(u.id)}">${esc(u.title)}</button>`).join("") + `<button class="chip" data-u="*">전체 단원</button>`;
+  document.querySelectorAll("#unitC .chip").forEach(b => b.onclick = () => {
+    if (b.dataset.u === "*") st.units = null;
+    else { const s = units(); s.has(b.dataset.u) ? s.delete(b.dataset.u) : s.add(b.dataset.u); st.units = s.size && s.size < D.units.length ? [...s] : null; }
+    save(); render();
+  });
+  document.getElementById("unitS").textContent = "단원: " + (st.units ? D.units.filter(u => us.has(u.id)).map(u => u.title.split(" ")[0]).join(", ") : "전체") + " (눌러서 고르기)";
+  document.getElementById("hideBtn").setAttribute("aria-pressed", st.hide);
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === view()));
+}
+
+// ---------- 한자 보기: 같은 글자는 한 칸, 뜻·음을 모은다 ----------
+function renderHan() {
+  const us = units(), map = new Map(), order = [], uidx = id => D.units.findIndex(u => u.id === id);
+  D.units.forEach(u => D.passages.filter(p => p.unit === u.id).forEach(p => p.lines.forEach(l => l.toks.forEach(t => {
+    if (!t.m) return;
+    if (!map.has(t.c)) { map.set(t.c, { c: t.c, ms: new Map() }); order.push(t.c); }
+    const e = map.get(t.c), k = t.m + "|" + t.e;
+    const m = e.ms.get(k) || { m: t.m, e: t.e, cols: [], titles: new Set(), units: new Set() };
+    m.cols.push(t.col); m.units.add(u.id); m.titles.add(p.title.split(/[,.]/)[0]); e.ms.set(k, m);
+  }))));
+  // 글자마다: 고른 단원·단계에 맞는 뜻만 남기고, 그 뜻이 처음 나온 (고른) 단원에 놓는다
+  const byUnit = {};
+  order.forEach(c => {
+    const e = map.get(c);
+    const ms = [...e.ms.values()].filter(m => [...m.units].some(x => us.has(x))).map(m => ({ ...m, col: best(m.cols) })).filter(m => want(m.col));
+    if (!ms.length) return;
+    const u = ms.flatMap(m => [...m.units]).filter(x => us.has(x)).sort((a, b) => uidx(a) - uidx(b))[0];
+    (byUnit[u] = byUnit[u] || []).push({ c, ms });
+  });
+  let n = 0, html = "";
+  D.units.filter(u => byUnit[u.id]).forEach(u => {
+    const cells = byUnit[u.id].map(({ c, ms }) => {
+      n++;
+      const col = best(ms.map(m => m.col));
+      const where = [...new Set(ms.flatMap(m => [...m.titles]))].join(" · ");
+      return `<div class="hc c${col}"><span class="c">${esc(c)}</span>
+        <div class="ms ans">${ms.map(m => `<div><i class="dot d${m.col}"></i>${esc(m.m)} <b>${esc(m.e)}</b></div>`).join("")}</div>
+        <span class="wh">${esc(where)}</span></div>`;
+    }).join("");
+    html += `<div class="ulabel">${esc(u.title)} <small>${esc(u.sub)}</small></div><div class="hgrid">${cells}</div>`;
+  });
+  const no = D.units.filter(u => ["u4", "u5", "u6"].includes(u.id) && us.has(u.id));
+  if (no.length) html += `<p class="tip" style="margin-top:12px">※ ${no.map(u => u.title).join("·")}는 학습지가 없어 낱자 뜻이 없어요(인쇄물에 음만 있음) → '단문 보기'에서 성어 전체로 보세요.</p>`;
+  return [html, `한자 ${n}개`];
+}
+
+// ---------- 장문 보기: 이야기·한시 ----------
+function pointsHtml(p) {
+  const pts = p.points.map(id => ITEMS[id]).filter(it => it && want(it.col));
+  if (!pts.length) return "";
+  return `<div class="pts">${pts.map(it => `<div class="c${it.col}">${esc(it.q)}${(it.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")} → <b class="ans">${fmt(it.a)}</b>${it.exp ? ` <span class="muted">(${esc(it.exp)})</span>` : ""}</div>`).join("")}</div>`;
+}
+function hasTier(p) {
+  return want(p.col) || p.lines.some(l => want(l.col) || l.toks.some(t => t.m && want(t.col))) || p.points.some(id => ITEMS[id] && want(ITEMS[id].col));
+}
+function renderLong() {
+  const us = units(); let n = 0, html = "";
+  D.units.filter(u => us.has(u.id)).forEach(u => {
+    const ps = D.passages.filter(p => p.unit === u.id && (p.kind === "story" || p.kind === "poem") && hasTier(p));
+    if (!ps.length) return;
+    html += `<div class="ulabel">${esc(u.title)} <small>${esc(u.sub)}</small></div>`;
+    ps.forEach(p => {
+      n++;
+      html += `<section class="ps"><h3>${esc(p.title)}<small>${esc(p.reading)}${p.author ? " · " + esc(p.author) : ""}</small> ${badge(p.col)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}</h3>
+        ${p.kind === "story" ? `<p class="gist"><b>뜻</b> <span class="ans">${fmt(p.gist)}</span></p>` : `<p class="gist">${esc(p.gist)}</p>`}
+        ${p.deep ? `<p class="deep"><b>속뜻</b> <span class="ans">${fmt(p.deep)}</span></p>` : ""}
+        ${p.lines.map(l => `<div class="ln"><span class="lab">${esc(l.label)}</span>
+          <div><div class="h">${l.toks.map(t => `<span class="t${t.col}">${esc(t.c)}</span>`).join("")}</div><div class="r">${esc(l.r)}</div></div>
+          <div class="t ans">${fmt(l.t)}</div></div>`).join("")}
+        ${pointsHtml(p)}
+        ${p.note ? `<p class="tip">※ ${esc(p.note)}</p>` : ""}</section>`;
+    });
+  });
+  return [html, `장문 ${n}편`];
+}
+
+// ---------- 단문 보기: 성어·단문·어휘 ----------
+function renderShort() {
+  const us = units(); let n = 0, html = "";
+  D.units.filter(u => us.has(u.id)).forEach(u => {
+    const rows = [];
+    D.passages.filter(p => p.unit === u.id && p.kind === "idiom" && hasTier(p)).forEach(p => {
+      const toks = p.lines.flatMap(l => l.toks);
+      const ch = toks.some(t => t.m) ? toks.map(t => `<span class="han">${esc(t.c)}</span> ${esc(t.m)} ${esc(t.e)}`).join(" · ") : "";
+      rows.push(`<div class="si"><div class="h">${esc(p.title)} ${p.col !== "K" ? badge(p.col) : ""}<small>${esc(p.reading)}</small></div>
+        <div class="m ans">${fmt(p.gist)}${p.deep ? `<span class="dp">속뜻: ${fmt(p.deep)}</span>` : ""}</div>
+        ${ch ? `<div class="ch ans">${ch}</div>` : ""}</div>`);
+    });
+    D.passages.filter(p => p.unit === u.id && p.kind === "words").forEach(p => p.points.map(id => ITEMS[id]).filter(it => it && want(it.col)).forEach(it =>
+      rows.push(`<div class="si"><div class="h">${esc(it.q)} ${badge(it.col)}<small>${esc(it.r)}</small></div><div class="m ans">${fmt(it.a)}<span class="dp">11단원 어휘 (보라 동그라미)</span></div></div>`)));
+    if (!rows.length) return;
+    n += rows.length;
+    html += `<div class="ulabel">${esc(u.title)} <small>${esc(u.sub)}</small></div><div class="sl">${rows.join("")}</div>`;
+  });
+  return [html, `단문 ${n}개`];
+}
+
+function render() {
+  chips();
+  const v = view();
+  const [html, count] = ({ han: renderHan, long: renderLong, short: renderShort })[v]();
+  const box = document.getElementById("box");
+  box.className = st.hide ? "hideAns" : "";
+  box.innerHTML = html || `<p class="tip" style="text-align:center;padding:30px">고른 단계·단원에 내용이 없어요.</p>`;
+  box.querySelectorAll(".ans").forEach(a => a.onclick = () => a.classList.toggle("peek"));
+  document.getElementById("cnt").textContent = count;
+  const us = units();
+  document.getElementById("printTitle").textContent = `${VIEWS[v]} · ${({ all: "전체", 1: "① 가장 중요", 2: "② 중요", 3: "③ 나머지" })[st.tier]}` +
+    (st.units ? " · " + D.units.filter(u => us.has(u.id)).map(u => u.title).join(", ") : "");
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
+document.getElementById("hideBtn").onclick = () => { st.hide = !st.hide; save(); render(); };
+document.getElementById("printBtn").onclick = () => window.print();
+window.addEventListener("hashchange", () => { render(); window.scrollTo({ top: 0 }); });
+fetch("data/hanmun.json").then(r => r.json()).then(d => {
+  D = d; d.items.forEach(it => ITEMS[it.id] = it);
+  if (st.units) { st.units = st.units.filter(u => d.units.some(x => x.id === u)); if (!st.units.length) st.units = null; }
+  document.getElementById("src").textContent = d.rule;
+  render();
+}).catch(e => { document.getElementById("box").textContent = "자료를 못 불러왔어요: " + e.message; });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
