@@ -5,19 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="암기장">
-<title>고1 영어 단어장</title>
+<title>영어 단어장</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <!--
 =====================================================================
-  고1 영어 단어장 — AI 수정 가이드 (다른 AI가 이 파일을 고칠 때 먼저 읽기)
+  영어 단어장 — AI 수정 가이드 (다른 AI가 이 파일을 고칠 때 먼저 읽기)
 =====================================================================
   한 파일짜리 HTML/CSS/JS 앱. 외부 의존성은 Google Fonts뿐.
   내용(데이터)은 아래 두 블록만 고치면 화면에 자동 반영된다. JS는 건드릴 필요 없음.
 
   1) 단어 데이터  →  <script type="text/plain" id="vocab-data">
-     - "%파트"   : 파트 시작. "%mogo 모고 단어" / "%exam 지난 시험 종합" (첫 낱말 = 주소 vocab.html?part=mogo|exam 에 쓰는 이름)
-     - "@출처"   : 출처(자료) 시작. 모고 단어 파트 = @10월 학평, @1회~@12회(학원 단어장) / 지난 시험 종합 파트 = @빠바, @교과서
-                   자료 칩은 출처에서 자동으로 만들어진다(파트 안의 출처 + '전체').
+     - "%파트"   : 파트 시작. "%g1 고1 모고" / "%g2 고2 모고" / "%exam 지난 시험 종합" (첫 낱말 = 주소 vocab.html?part=g1|g2|exam)
+                   첫 화면 위 '📘 모고 단어' 버튼은 g1·g2를 묶고, 그 아래 '고1 / 고2'로 다시 나눈다. ?part=mogo 는 마지막에 본 학년으로.
+     - "@출처"   : 출처(자료) 시작. "@이름 | 설명" 이면 칩에 설명이 작게 붙는다(예: "@1회 | 25년 3모" → 1회(25년 3모)).
+                   고1 모고 = @26년 10모 / 고2 모고 = @1회~@12회(학원 단어장, 모두 고2) / 지난 시험 종합 = @빠바, @교과서
+                   자료 칩은 출처에서 자동으로 만들어진다(파트 안의 출처 + '전체', 출처가 하나뿐이면 '전체'는 숨김).
      - 학원 단어장(@1회~@12회)은 tools/academy_vocab.py 가 '학원 단어장 시작/끝' 표시 줄 사이를 채운다. 직접 고치지 말고
        tools/data/academy_vocab.tsv 를 고치거나 새 엑셀로 다시 만든다. 그룹 이름 "H01-18" → 화면에는 "18번".
      - @교과서 그룹은 "L3-1"(3과 Part 1) 형식 → 화면에는 "3과 Part 1"로 보임
@@ -43,7 +45,7 @@
      JSON이므로 문자열 안에 큰따옴표(")를 쓰려면 \" 로, 또는 “ ” 사용.
 
   저장 키: localStorage "mogo_oct26_vocab_v1"
-     { s:{단어ID:0~3}, star:{단어ID:true}, done:{지문id:true}, part:"mogo"|"exam", view:{파트:{src, g}}, fullExp, fullCur }
+     { s:{단어ID:0~3}, star:{단어ID:true}, done:{지문id:true}, part:"g1"|"g2"|"exam", mogoPart:"g1"|"g2", view:{파트:{src, g}}, fullExp, fullCur }
      (0 안 봄, 1 모름, 2 애매, 3 앎)  — 키 이름을 바꾸면 기존 기록이 사라짐.
 =====================================================================
 -->
@@ -161,6 +163,8 @@ input[type=text],input[type=search]{width:100%;font:inherit;font-size:1.15rem;pa
 .hsearch input{width:100%}
 .partseg{display:flex;width:100%}
 .partseg button{flex:1;min-height:50px;font-size:1rem;padding:10px 8px;white-space:nowrap}
+.gradeseg button{min-height:44px;font-size:.95rem}
+.cnote{font-size:.78em;opacity:.75;font-weight:400}
 .item mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .hideM .item .m mark{background:none}
 .tip{font-size:.85rem;color:var(--muted)}
@@ -207,8 +211,8 @@ select,textarea,input{font-size:max(16px,1em)}
 <!-- ===================== 단어 데이터 (편집 가능) ===================== -->
 <script type="text/plain" id="vocab-data">
 // 형식: %파트 / @출처 / #그룹(지문) / 영단어|뜻   — 자세한 규칙은 파일 맨 위 주석 참고
-%mogo 모고 단어
-@10월 학평
+%g1 고1 모고
+@26년 10모
 #18
 additional training|추가 연수
 as part of|~의 일환으로
@@ -588,8 +592,9 @@ specific|독특한, 특정한
 territory|지역, 영역
 threat|위험, 위협
 whisper network|속삭이는 네트워크
+%g2 고2 모고
 // ===== 학원 단어장 1~12회 시작 (tools/academy_vocab.py 가 채움 · 직접 고치지 않는다) =====
-@1회
+@1회 | 25년 3모
 #H01-1
 student council|학생회
 announcement|공지사항
@@ -1049,7 +1054,7 @@ soften|부드러워지다
 hard|엄격한
 perfection|완벽함
 firmly|단호하게
-@2회
+@2회 | 24년 3모
 #H02-1
 vice principal|교감, 부회장
 inform|알리다
@@ -1439,7 +1444,7 @@ pat|쓰다듬다
 spirit|활기
 gently|조심스럽게
 heartbreaking|가슴 아픈
-@3회
+@3회 | 23년 3모
 #H03-1
 announcement|안내
 indoor|실내의
@@ -1808,7 +1813,7 @@ immediately|즉시
 posture|자세
 roar|소리치다
 hop|급히 움직이다
-@4회
+@4회 | 25년 6모
 #H04-1
 semester|학기
 guideline|지침
@@ -2243,7 +2248,7 @@ assist|돕다
 pale|창백한
 urgency|긴박함
 kneel down|무릎을 꿇다
-@5회
+@5회 | 24년 6모
 #H05-1
 counseling|상담
 deal with ~|~을 다루다
@@ -2616,7 +2621,7 @@ attach|붙이다
 independence|독립
 load|싣다
 put together ~|~을 조립하다
-@6회
+@6회 | 23년 6모
 #H06-1
 chemistry|화학
 complex|복잡한
@@ -2997,7 +3002,7 @@ fame|명성
 helplessness|무력감
 impulsively|충동적으로
 beckon|(오라고) 손짓하다
-@7회
+@7회 | 25년 9모
 #H07-1
 principal|교장 선생님
 announce|발표하다
@@ -3465,7 +3470,7 @@ beam|빛나다
 envelope|봉투
 stack|다발, 더미
 exclaim|외치다
-@8회
+@8회 | 24년 9모
 #H08-1
 public relations (PR)|홍보
 admission|입장
@@ -3879,7 +3884,7 @@ embark on ~|~을 착수하다 [시작하다]
 imaginative|상상의
 lay the groundwork|토대를 마련하다
 agency|회사, 대행사
-@9회
+@9회 | 23년 9모
 #H09-1
 student council|학생회
 recruit|모집하다
@@ -4293,7 +4298,7 @@ fundraising|모금
 stepping stone|디딤돌
 orphan|고아가 되게 하다
 disown|의절하다
-@10회
+@10회 | 24년 10모
 #H10-1
 mainly|주로
 for ages|오랫동안
@@ -4717,7 +4722,7 @@ ruin|망치다
 in haste|급하게
 furiously|열성적으로
 browse|뒤적거리다
-@11회
+@11회 | 23년 11모
 #H11-1
 inform|알리다
 operate|운영하다
@@ -5120,7 +5125,7 @@ openness|관대함
 creek|샛강
 bulldozer|불도저
 meow|초원
-@12회
+@12회 | 22년 11모
 #H12-1
 vice principal|교감
 convenient|편리한
@@ -7501,13 +7506,17 @@ mural|벽화
   <div id="home" class="panel" style="gap:18px">
   <header>
     <a class="backlink" href="index.html">‹ 암기장</a>
-    <h1>고1 영어 단어장</h1>
+    <h1>영어 단어장</h1>
     <p class="sub" id="homeSub"></p>
   </header>
 
   <div class="seg partseg" id="partSeg" role="group" aria-label="파트">
     <button data-v="mogo" aria-pressed="false">📘 모고 단어</button>
     <button data-v="exam" aria-pressed="false">📦 지난 시험 종합</button>
+  </div>
+  <div class="seg partseg gradeseg" id="gradeSeg" role="group" aria-label="학년" hidden>
+    <button data-v="g1" aria-pressed="false">고1 <small class="cnote">26년 10모</small></button>
+    <button data-v="g2" aria-pressed="false">고2 <small class="cnote">학원 1~12회</small></button>
   </div>
 
   <form class="hsearch" id="hsearch" role="search" onsubmit="return false">
@@ -7520,8 +7529,8 @@ mural|벽화
     <a class="mtile" href="#list" data-t="list"><span class="ic">📖</span><b>단어장</b><small>목록·검색·뜻 가리기</small></a>
     <a class="mtile" href="#study" data-t="study" data-part="exam"><span class="ic">📰</span><b>지문 학습</b><small>빠바 지문 흐름·해석</small></a>
     <a class="mtile" href="#full" data-t="full" data-part="exam"><span class="ic">📄</span><b>지문 전체 보기</b><small>빠바 지문 본문 + 해설 보기/보지 않기</small></a>
-    <a class="mtile" href="mogo.html#map" data-part="mogo"><span class="ic">🧠</span><b>모고 마인드맵</b><small>10월 학평 지문 내용을 가지로 외우기</small></a>
-    <a class="mtile" href="mogo.html#flow" data-part="mogo"><span class="ic">➡️</span><b>모고 흐름</b><small>10월 학평 지문을 순서대로 외우기</small></a>
+    <a class="mtile" href="mogo.html#map" data-part="g1"><span class="ic">🧠</span><b>모고 마인드맵</b><small>고1 10모 지문 내용을 가지로 외우기</small></a>
+    <a class="mtile" href="mogo.html#flow" data-part="g1"><span class="ic">➡️</span><b>모고 흐름</b><small>고1 10모 지문을 순서대로 외우기</small></a>
     <a class="mtile" href="english.html" data-part="exam"><span class="ic">📝</span><b>영어 복습</b><small>빠바 어형변화 오답</small></a>
   </nav>
 
@@ -7661,7 +7670,7 @@ const WORDS = [], SOURCES = [], PARTS = [];
     const l = raw.trim();
     if (!l || l.startsWith("//")) return;
     if (l.startsWith("%")) { const [key, ...t] = l.slice(1).trim().split(/\s+/); part = { key, name: t.join(" ") || key }; PARTS.push(part); return; }
-    if (l.startsWith("@")) { src = { name: l.slice(1).trim(), groups: [], part: part ? part.key : "" }; SOURCES.push(src); return; }
+    if (l.startsWith("@")) { const [name, note] = l.slice(1).split("|").map(x => x.trim()); src = { name, note: note || "", groups: [], part: part ? part.key : "" }; SOURCES.push(src); return; }
     if (l.startsWith("#")) { grp = l.slice(1).trim(); src.groups.push(grp); return; }
     const i = l.indexOf("|"); if (i < 0 || !src || !grp) return;
     const w = l.slice(0, i).trim(), m = l.slice(i + 1).trim();
@@ -7672,9 +7681,13 @@ let PASSAGES = [];
 try { PASSAGES = JSON.parse(document.getElementById("passage-data").textContent); } catch (e) { console.error("passage-data JSON 오류", e); }
 const srcOf = name => SOURCES.find(s => s.name === name);
 const SRC_PART = Object.fromEntries(SOURCES.map(s => [s.name, s.part]));
+const SRC_NOTE = Object.fromEntries(SOURCES.map(s => [s.name, s.note]));
+const srcLabel = name => SRC_NOTE[name] ? `${name}(${SRC_NOTE[name]})` : name;   // "1회(25년 3모)"
+const MOGO_PARTS = ["g1", "g2"];                                                     // 첫 화면 '모고 단어'로 묶이는 파트
+const PART_SHORT = { g1: "고1", g2: "고2" };
 const partOf = key => PARTS.find(p => p.key === key);
-// 모고 단어 파트의 그룹은 문항 번호: "18" → "18번", 학원 "H01-16~17" → "16~17번"
-const glabel = (src, p) => SRC_PART[src] === "mogo" ? p.replace(/^H\d+-/, "") + "번" : src === "교과서" ? p.replace(/^L(\d+)-(\d+)$/, "$1과 Part $2") : p;
+// 모고 파트(고1·고2)의 그룹은 문항 번호: "18" → "18번", 학원 "H01-16~17" → "16~17번"
+const glabel = (src, p) => MOGO_PARTS.includes(SRC_PART[src]) ? p.replace(/^H\d+-/, "") + "번" : src === "교과서" ? p.replace(/^L(\d+)-(\d+)$/, "$1과 Part $2") : p;
 
 /* ---------- storage ---------- */
 const KEY = "mogo_oct26_vocab_v1";
@@ -7697,24 +7710,27 @@ function speak(text) {
 }
 
 /* ---------- filters ----------
-   파트(모고 단어 / 지난 시험 종합) → 자료(회차·빠바·교과서, '전체' = 그 파트 전부) → 지문·문항.
-   고른 파트·자료·지문은 store.part / store.view[파트] 에 저장돼 다음에 열어도 그대로. 주소 vocab.html?part=mogo|exam 으로 바로 열 수 있다. */
+   파트(고1 모고 / 고2 모고 / 지난 시험 종합) → 자료(회차·빠바·교과서, '전체' = 그 파트 전부) → 지문·문항.
+   첫 화면 위 버튼은 '모고 단어'(고1·고2를 묶음, 아래에서 학년 고르기) / '지난 시험 종합'.
+   고른 파트·자료·지문은 store.part / store.view[파트] 에 저장(마지막 모고 학년 store.mogoPart). 주소 vocab.html?part=g1|g2|exam|mogo */
 let part = null, srcSel = "all", sel = new Set(), weakOnly = false, starOnly = false;
 store.view = store.view || {};
 const partSources = () => SOURCES.filter(s => s.part === part);
 const srcList = () => srcSel === "all" ? partSources() : SOURCES.filter(s => s.name === srcSel);
 const allGroups = () => srcList().flatMap(s => s.groups);
 const inScope = w => srcSel === "all" ? SRC_PART[w.src] === part : w.src === srcSel;
-const scopeName = () => srcSel === "all" ? (partOf(part) ? partOf(part).name : "") + " 전체" : srcSel;
-const MANY_GROUPS = 60; // 지문·문항이 이보다 많으면(모고 단어 '전체') 칩을 다 늘어놓지 않음
+const scopeName = () => srcSel === "all" ? (partOf(part) ? partOf(part).name : "") + " 전체" : srcLabel(srcSel);
+const MANY_GROUPS = 60; // 지문·문항이 이보다 많으면(고2 모고 '전체') 칩을 다 늘어놓지 않음
 function pool() {
   return WORDS.filter(w => inScope(w) && sel.has(w.p) && (!weakOnly || st(w) < 3) && (!starOnly || starred(w)));
 }
 function renderChips() {
-  $("srcChips").innerHTML = [["all", "전체"], ...partSources().map(x => [x.name, x.name])]
-    .map(([v, t]) => `<button class="chip" data-v="${esc(v)}" aria-pressed="${v === srcSel}">${esc(t)}</button>`).join("");
-  $("srcLabel").textContent = part === "mogo" ? "회차" : "자료";
-  $("grpLabel").textContent = part === "mogo" ? "문항 선택" : "지문 선택";
+  const ps = partSources();
+  $("srcChips").innerHTML = (ps.length > 1 ? [{ name: "all", label: "전체", note: "" }] : []).concat(ps.map(x => ({ name: x.name, label: x.name, note: x.note })))
+    .map(x => `<button class="chip" data-v="${esc(x.name)}" aria-pressed="${x.name === srcSel}">${esc(x.label)}${x.note ? ` <small class="cnote">${esc(x.note)}</small>` : ""}</button>`).join("");
+  const mogo = MOGO_PARTS.includes(part);
+  $("srcLabel").textContent = mogo ? "회차" : "자료";
+  $("grpLabel").textContent = mogo ? "문항 선택" : "지문 선택";
   const box = $("pchips"); box.innerHTML = "";
   const groups = allGroups(), full = groups.every(g => sel.has(g)), many = groups.length > MANY_GROUPS;
   $("grpBox").hidden = many; $("grpNote").hidden = !many;
@@ -7754,7 +7770,7 @@ function filtersChanged() { saveView(); renderChips(); renderProgress(); resetAl
 $("resetSel").onclick = () => {
   const list = WORDS.filter(w => inScope(w) && sel.has(w.p) && store.s[w.id]);
   if (!list.length) { alert("초기화할 기록이 없어요."); return; }
-  const where = scopeName() + (allGroups().every(g => sel.has(g)) ? "" : part === "mogo" ? " 고른 문항" : " 고른 지문");
+  const where = scopeName() + (allGroups().every(g => sel.has(g)) ? "" : MOGO_PARTS.includes(part) ? " 고른 문항" : " 고른 지문");
   if (!confirm(`${where} 단어 ${list.length}개의 기록(앎·애매·모름)을 지울까요?\n모두 '안 봄'으로 돌아가고 카드에 다시 나와요. ★ 표시는 그대로예요.`)) return;
   list.forEach(w => delete store.s[w.id]); save(); renderChips(); renderProgress(); resetAll();
 };
@@ -7766,24 +7782,44 @@ function setSource(v, groups) {
 }
 // 파트 바꾸기: 그 파트에서 마지막으로 고른 자료·지문을 되살리고, 메뉴 타일도 그 파트 것만 보여 줌
 const PART_SUB = {
-  mogo: "학원 모의고사 단어장 1~12회 · 2026 고1 10월 학평 18–24·29–40번",
+  g1: "고1 · 2026년 10월 모의고사(10모) 18–24·29–40번",
+  g2: "고2 · 학원 모의고사 단어장 1~12회 (22~25년 3·6·9·10·11월 모의고사)",
   exam: "이번 시험까지 공부한 빠바 07–08과 · 영어 교과서 3과 · 지문 · 어형변화 오답"
 };
+// 지난 판(파트 'mogo' 하나에 고1·고2가 섞여 있던 때)의 저장 값 옮기기
+(function migrate() {
+  const old = store.view.mogo;
+  if (old) {
+    if (old.src === "10월 학평") store.view.g1 = store.view.g1 || { src: "26년 10모", g: old.g };
+    else if (old.src !== "all" || !store.view.g2) store.view.g2 = store.view.g2 || { src: old.src, g: old.src === "all" ? null : old.g };
+    delete store.view.mogo;
+  }
+  if (store.part === "mogo") store.mogoPart = store.part = store.view.g2 ? "g2" : store.view.g1 ? "g1" : "g2";
+})();
 function setPart(key, quiet) {
+  if (key === "mogo") key = MOGO_PARTS.includes(store.mogoPart) ? store.mogoPart : MOGO_PARTS.includes(store.part) ? store.part : "g2";
   if (!partOf(key)) key = PARTS[0].key;
   part = key;
+  if (MOGO_PARTS.includes(key)) store.mogoPart = key;
   const v = store.view[key] || {}, names = partSources().map(x => x.name);
-  srcSel = v.src === "all" || names.includes(v.src) ? v.src : (names[0] || "all");
+  srcSel = (v.src === "all" && names.length > 1) || names.includes(v.src) ? v.src : (names[0] || "all");
   const groups = allGroups();
   sel = new Set(Array.isArray(v.g) ? v.g.filter(g => groups.includes(g)) : groups);
   if (!sel.size) sel = new Set(groups);
-  $("partSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === key));
+  const top = MOGO_PARTS.includes(key) ? "mogo" : key;
+  $("partSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === top));
+  $("gradeSeg").hidden = top !== "mogo";
+  $("gradeSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === key));
   document.querySelectorAll(".mtile[data-part]").forEach(t => { t.hidden = t.dataset.part !== key; });
   $("homeSub").textContent = PART_SUB[key] || "";
   try { const u = new URL(location.href); u.searchParams.set("part", key); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
   if (!quiet) filtersChanged();
 }
-$("partSeg").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b && b.dataset.v !== part) setPart(b.dataset.v); });
+$("partSeg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  if (b.dataset.v === "mogo" ? !MOGO_PARTS.includes(part) : b.dataset.v !== part) setPart(b.dataset.v);
+});
+$("gradeSeg").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b && b.dataset.v !== part) setPart(b.dataset.v); });
 
 function renderProgress() {
   const list = WORDS.filter(inScope);
@@ -7868,7 +7904,7 @@ function drawCard() {
   area.innerHTML = `
     <div class="meta"><span>남은 카드 ${deck.length}</span><span>앎으로 넘김 ${done} / ${total}</span></div>
     <button class="card" id="theCard" aria-label="카드 뒤집기">
-      <span class="tag">${esc(w.src)} ${esc(glabel(w.src, w.p))} · <i class="dot s${st(w)}"></i></span>
+      <span class="tag">${esc(srcLabel(w.src))} ${esc(glabel(w.src, w.p))} · <i class="dot s${st(w)}"></i></span>
       ${front}
       ${flipped ? back : `<div class="hint">눌러서 ${ko ? "영단어" : "뜻"} 보기</div>`}
     </button>
@@ -8040,7 +8076,7 @@ function renderList() {
   const found = searchWords(q), list = found || pool();
   lastQ = q; listQ = q; listFound = found;
   $("searchInfo").hidden = !found;
-  if (found) $("searchInfo").textContent = found.length ? `모든 자료(모고 단어·지난 시험 종합)에서 ${found.length}개 찾음 (고른 범위와 상관없이)` : "";
+  if (found) $("searchInfo").textContent = found.length ? `모든 자료(고1·고2 모고, 지난 시험 종합)에서 ${found.length}개 찾음 (고른 범위와 상관없이)` : "";
   const area = $("listArea");
   area.classList.toggle("hideM", $("hideM").getAttribute("aria-pressed") === "true");
   if (!list.length) { area.innerHTML = `<div class="empty">${found ? `'${esc(q.trim())}'(으)로 찾은 단어가 없어요.<br>철자를 줄여 보거나(예: geronto), 뜻의 일부만 써 보세요.` : "찾는 단어가 없어요."}</div>`; return; }
@@ -8051,7 +8087,7 @@ function renderList() {
 function groupHtml(g) {
   const s = g[0].src, p = g[0].p, found = listFound, q = listQ;
   return `
-    <div class="group"><h3>${esc(s)} ${esc(glabel(s, p))} <span>${g.length}개 · 앎 ${g.filter(w => st(w) === 3).length}</span></h3>
+    <div class="group"><h3>${found && PART_SHORT[SRC_PART[s]] ? PART_SHORT[SRC_PART[s]] + " " : ""}${esc(srcLabel(s))} ${esc(glabel(s, p))} <span>${g.length}개 · 앎 ${g.filter(w => st(w) === 3).length}</span></h3>
     ${g.map(w => `<div class="item" data-id="${esc(w.id)}">
       <button class="stat" aria-label="상태 바꾸기"><i class="dot s${st(w)}"></i></button>
       <div class="w">${found ? hl(w.w, q) : esc(w.w)}<span class="m">${found ? hl(w.m, q) : esc(w.m)}</span></div>
@@ -8270,7 +8306,7 @@ function renderStudy() {
 
 function resetAll() { startCards(); startQuiz(); startSpell(); if (tab === "list") renderList(); }
 const qPart = new URLSearchParams(location.search).get("part");
-setPart(partOf(qPart) ? qPart : store.part, true);
+setPart(qPart === "mogo" || partOf(qPart) ? qPart : store.part, true);
 renderChips(); renderProgress(); resetAll(); render(location.hash.slice(1));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
