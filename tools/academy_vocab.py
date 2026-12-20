@@ -12,13 +12,18 @@
 # 채우기 규칙 (tsv → vocab.html):
 #   - 회차마다 따로 넣는다. 다른 회에 또 나온 단어도 그 회에 또 넣는다(학습 기록도 회차별).
 #   - 같은 회 안에서 또 나오면 처음 나온 문항에 하나로 합친다. 뜻이 다르면 " / "로 함께 적는다(예: prime → 주요한, 대표적인 / 준비시키다).
-#   - 출처 이름 "1회"~"12회", 그룹 이름 H{회:02d}-{문항} (예: H01-18, H03-16~17) → 화면에는 "18번", "16~17번".
+#   - 출처 줄 "@1회 | 25년 3모" (회차 | 어느 시험인지, EXAM 표). 모두 고2 모의고사 → vocab.html 의 '%g2 고2 모고' 파트.
+#   - 그룹 이름 H{회:02d}-{문항} (예: H01-18, H03-16~17) → 화면에는 "18번", "16~17번".
 #   - 단어 ID = "그룹:영단어" (학습 기록 키). 이미 넣은 단어의 회·문항·철자를 바꾸면 그 단어의 기록이 초기화된다.
 import csv, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 TSV = os.path.join(ROOT, "tools", "data", "academy_vocab.tsv")
 HTML = os.path.join(ROOT, "vocab.html")
+# 회차 → 시험 (모두 고2 전국연합학력평가). 1~5회는 사용자가 알려 준 대로, 6~12회는 같은 규칙(같은 달을 최근 해부터)으로 잇되
+# 각 회의 18·21번 단어를 기출 지문 주제와 대조해 확인했다(예: 12회 18번 상품권 기부 요청·21번 최고 수행을 위한 동기 = 22년 11모).
+EXAM = {1: "25년 3모", 2: "24년 3모", 3: "23년 3모", 4: "25년 6모", 5: "24년 6모", 6: "23년 6모",
+        7: "25년 9모", 8: "24년 9모", 9: "23년 9모", 10: "24년 10모", 11: "23년 11모", 12: "22년 11모"}
 BEGIN = "// ===== 학원 단어장 1~12회 시작 (tools/academy_vocab.py 가 채움 · 직접 고치지 않는다) ====="
 END = "// ===== 학원 단어장 끝 ====="
 GRP = re.compile(r"\s*(\d+)\s*(?:[~\-]\s*(\d+))?\s*")
@@ -101,7 +106,7 @@ def build(rows):
             groups.append((q, [(w, mean)]))
     lines, total = [BEGIN], 0
     for rnd in sorted(rounds):
-        lines.append(f"@{rnd}회")
+        lines.append(f"@{rnd}회 | {EXAM[rnd]}" if rnd in EXAM else f"@{rnd}회")
         for q, ws in rounds[rnd]:
             lines.append(f"#H{rnd:02d}-{q}")
             lines += [f"{w}|{m}" for w, m in ws]
