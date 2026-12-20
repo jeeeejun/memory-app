@@ -15,7 +15,11 @@
   내용(데이터)은 아래 두 블록만 고치면 화면에 자동 반영된다. JS는 건드릴 필요 없음.
 
   1) 단어 데이터  →  <script type="text/plain" id="vocab-data">
-     - "@출처"   : 출처(자료) 시작. 현재 @모고, @빠바, @교과서 (새 출처는 #srcSeg 버튼도 추가)
+     - "%파트"   : 파트 시작. "%mogo 모고 단어" / "%exam 지난 시험 종합" (첫 낱말 = 주소 vocab.html?part=mogo|exam 에 쓰는 이름)
+     - "@출처"   : 출처(자료) 시작. 모고 단어 파트 = @10월 학평, @1회~@12회(학원 단어장) / 지난 시험 종합 파트 = @빠바, @교과서
+                   자료 칩은 출처에서 자동으로 만들어진다(파트 안의 출처 + '전체').
+     - 학원 단어장(@1회~@12회)은 tools/academy_vocab.py 가 '학원 단어장 시작/끝' 표시 줄 사이를 채운다. 직접 고치지 말고
+       tools/data/academy_vocab.tsv 를 고치거나 새 엑셀로 다시 만든다. 그룹 이름 "H01-18" → 화면에는 "18번".
      - @교과서 그룹은 "L3-1"(3과 Part 1) 형식 → 화면에는 "3과 Part 1"로 보임
      - "#그룹"   : 지문 번호. 모고는 "18", "29" / 빠바는 "07-1"(7과 1번 지문)
      - "영단어|뜻" : 한 줄에 단어 하나. 뜻이 여러 개면 쉼표나 ; 로 구분
@@ -39,7 +43,7 @@
      JSON이므로 문자열 안에 큰따옴표(")를 쓰려면 \" 로, 또는 “ ” 사용.
 
   저장 키: localStorage "mogo_oct26_vocab_v1"
-     { s:{단어ID:0~3}, star:{단어ID:true}, done:{지문id:true} }
+     { s:{단어ID:0~3}, star:{단어ID:true}, done:{지문id:true}, part:"mogo"|"exam", view:{파트:{src, g}}, fullExp, fullCur }
      (0 안 봄, 1 모름, 2 애매, 3 앎)  — 키 이름을 바꾸면 기존 기록이 사라짐.
 =====================================================================
 -->
@@ -155,6 +159,8 @@ input[type=text],input[type=search]{width:100%;font:inherit;font-size:1.15rem;pa
 .ksent > div.flash{animation:kflash 1.6s ease-out}
 @keyframes kflash{0%,50%{background:var(--hl)}100%{background:transparent}}
 .hsearch input{width:100%}
+.partseg{display:flex;width:100%}
+.partseg button{flex:1;min-height:50px;font-size:1rem;padding:10px 8px;white-space:nowrap}
 .item mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .hideM .item .m mark{background:none}
 .tip{font-size:.85rem;color:var(--muted)}
@@ -200,8 +206,9 @@ select,textarea,input{font-size:max(16px,1em)}
 
 <!-- ===================== 단어 데이터 (편집 가능) ===================== -->
 <script type="text/plain" id="vocab-data">
-// 형식: @출처 / #그룹(지문) / 영단어|뜻   — 자세한 규칙은 파일 맨 위 주석 참고
-@모고
+// 형식: %파트 / @출처 / #그룹(지문) / 영단어|뜻   — 자세한 규칙은 파일 맨 위 주석 참고
+%mogo 모고 단어
+@10월 학평
 #18
 additional training|추가 연수
 as part of|~의 일환으로
@@ -581,6 +588,5002 @@ specific|독특한, 특정한
 territory|지역, 영역
 threat|위험, 위협
 whisper network|속삭이는 네트워크
+// ===== 학원 단어장 1~12회 시작 (tools/academy_vocab.py 가 채움 · 직접 고치지 않는다) =====
+@1회
+#H01-1
+student council|학생회
+announcement|공지사항
+install|설치하다
+vending machine|자판기
+dormitory|기숙사
+address|다루다, 해결하다
+conduct|하다
+gather|모으다
+#H01-2
+reflect|반사하다
+definitely|분명히
+openness|개방
+#H01-3
+senior|노인
+struggle|고군분투하다
+kiosk|키오스크
+keep up with|~을 따라잡다
+utilize|활용하다
+navigate|항해하다
+smoothly|매끄럽게
+#H01-4
+rehearsal|리허설, 예행연습
+eye-catching|눈길을 사로잡는
+intend|의도하다
+stand out|눈에 띄다
+communicate|소통하다
+setup|배치
+#H01-5
+exchange|교환
+greeting|인사(말)
+craft|공예
+material|재료
+pair|짝 / 짝 짓다
+souvenir|기념품
+#H01-6
+lily|백합
+tulip|튤립
+#H01-7
+contest|경연대회
+unfortunately|안타깝게, 불행하게
+take part in|~에 참가하다
+submit|제출하다
+requirement|요구
+accidentally|우연히, 뜻하지 않게
+delete|삭제하다
+deadline|마감 기한
+beat oneself up|자책하다
+#H01-8
+competition|경기, 경쟁
+combine|결합하다
+compete|경쟁하다
+participate|참가하다
+complete|완료하다
+registration|등록
+fill out|작성하다
+sign up|등록하다
+#H01-9
+committee|위원회
+take place|열리다
+well-known|저명한
+expert|전문가
+host|주최하다, 열다
+show off|뽐내다
+outfit|의상
+profit|이익, 수익
+donate|기부하다
+shelter|보호소
+#H01-10
+bunny|토끼
+bag charm|가방 장식
+except|~을 제외하고
+fabric|천
+budget|예산
+#H01-11
+performance|공연
+opportunity|기회
+#H01-12
+frustrating|좌절하는, 안타까운
+drawer|서랍
+copy|사본
+second-hand|중고의
+#H01-13
+stick to|지키다, 고수하다
+handle|다루다, 처리하다
+detector|탐지기
+feature|특징, 기능
+stay on track|정해진 계획대로 나아가다
+reminder|리마인더, 신호
+track|추적하다
+progress|발전 / 진전되다
+quote|인용구
+motivational|동기를 주는
+distract|(주의를) 산란하게 하다
+#H01-14
+feel down|낙담하다
+meaningful|의미 있는
+discuss|논의하다
+look into|주의 깊게 살펴보다
+contemporary art|현대 예술
+#H01-15
+upcoming|다가오는
+tournament|토너먼트
+injure|부상을 입히다
+responsibility|책임감
+replacement|교체, 대체
+presentation|발표
+quit|그만두다
+injury|부상
+#H01-16~17
+remarkable|놀라운, 눈에 띄는
+insight|통찰
+transform|변화하다
+virtual|가상의
+adopt|도입하다
+interact|상호작용하다
+ancient|고대의
+display|전시하다
+engaging|몰입하는
+projection|프로젝션, 투사
+highlight|강조하다
+fascinating|매혹적인
+enhance|향상시키다
+accurate|정밀한, 정확한
+delicate|섬세한
+accessible|접근 가능한
+rapid|빠른
+integrate|통합하다
+architectural|건축학적인
+#H01-18
+resident|주민 / 거주하는
+in accordance with|~에 따라
+regulation|규정 / 조절
+hallway|복도
+belonging|물품, 소유물
+evacuation|대피
+pose|가하다, 야기하다
+#H01-19
+board|탑승하다
+flush|홍조, 화끈거림
+panic|당황, 공포
+attendant|승무원
+resolve|해결하다
+reassuring|안심시키는
+melt away|차츰 사라지다
+settle|정착하다, 앉다
+let out|~을 내뿜다
+tension|긴장
+ashamed|부끄러운
+sympathetic|동정하는
+#H01-20
+incline|성향이 있다
+owe|빚지다
+corresponding|상응하는
+obligation|의무, 책임
+entitle|자격을 주다
+mildly|부드럽게
+possess|소유하다
+confidently|자신 있게
+fulfill|(의무, 직무 등을) 다하다
+end|몫, 부분
+bargain|합의, 거래
+#H01-21
+ecosystem|생태계
+maximization|극대화
+intervene|개입하다
+dynamics|역학 관계 / 역학
+spray|뿌리다
+fence|울타리를 치다
+patch|좁은 땅
+inherently|본질적으로
+unstable|불안정한
+effectively|사실상
+slope|경사면
+yield|수확량, 생산량
+crowd out|~을 밀어내다
+intervention|개입
+alter|바꾸다
+stability|안정성
+diversity|다양성
+boost|촉진하다
+harmonious|조화로운
+#H01-22
+commitment|약속, 책무
+characteristically|특유의 성질대로
+predictable|예측 가능한
+facilitate|용이하게 하다
+coordination|조정
+joint|공동의
+agent|주체
+destination|목적지
+credible|신뢰할 만한
+notably|특히
+sustain|유지하다
+currency|통화
+institution|제도
+government|정부
+collaboration|공동 작업, 협업
+depend (up)on|~에 의존하다
+credibility|신뢰성
+#H01-23
+tier|단계, 층위
+give rise to|~을 유발하다
+sensation|감정 / 감각
+differentiate|구별하다
+familiarity|친숙함
+recall|회상 / 떠올리다
+clarify|명확하게 하다
+encounter|마주치다
+flag up|~을 표시하다
+partial|부분적인
+impact|영향
+emotional|감정적인
+retrieval|회복, 복구
+danger|위험성
+memory loss|기억 상실
+distinction|구분
+#H01-24
+sitcom|시트콤
+chart|기록하다, 보여주다
+conflict|갈등
+multiculturalism|다문화주의
+conception|개념
+progressive|진보적인
+ridiculous|어리석은
+stupidity|어리석음
+scolding|비난, 꾸짖음
+tolerant|관용적인
+acceptability|수용 가능성
+#H01-25
+E-bike|전기 자전거
+purchase|구매
+recreational|레크리에이션의, 오락의
+account for|차지하다 / ~을 설명하다
+commute|통근
+#H01-26
+marked|뚜렷한
+mineralogy|광물학
+mineral|광물
+attribute|속성
+classification|분류
+conventional|전통적인
+appoint|임명하다
+#H01-27
+chat|대화하다
+dine|식사하다
+priority|우대, 우선권
+#H01-28
+hands-on|직접 하는
+lecture|강의
+sustainable|지속 가능한
+eco-friendly|친환경의
+#H01-29
+prominence|부각, 눈에 띔
+dimension|측면, 차원
+back seat|뒷좌석, 뒷전
+secondary|부수적인
+belly|배
+characterize|특징을 짓다
+independently of|~와는 독립적으로, 별개로
+appreciation|감상, 소감
+ritual|의식
+excessively|지나치게
+significance|중요성
+#H01-30
+critical|비판적인
+objectivity|객관성
+biased|편향된, 편파적인
+dietary|식용의, 식단의
+fund|자금을 지원하다
+obesity|비만
+diabetes|당뇨병
+fuel|부채질하다, 연료를 넣다
+suspicion|의심
+safeguard|안전장치
+disclosure|공개
+compulsory|의무의
+#H01-31
+explosion|폭발적인 증가
+circulation|유통, 순환
+industry|산업
+propel|촉진하다
+inclusive|포용적인
+rebellion|저항
+punk|((음악의 장르)) 펑크
+condition|조건, 필수 요건
+exclude|배제하다
+novelty|참신성
+empowerment|자율성
+sphere|계, 영역
+accessibility|접근성
+preservation|보존
+profitability|수익성
+#H01-32
+one-hit wonder|반짝 스타
+prime|주요한, 대표적인 / 준비시키다
+mechanics|역학
+gravitation|중력
+calculus|미적분학
+optimization|최적화
+legitimacy|정당성
+quality|고급의, 우수한
+collaborator|협력자
+payoff|보상
+odds|가능성
+appealing|매력적인
+alternative|대안의 / 대안
+endeavor|노력
+exceptionally|유난히, 이례적으로
+probability|확률
+dictate|좌우하다, 결정하다
+inseparable|분리될 수 없는
+indicative|나타내는
+#H01-33
+sequence|순서
+halt|중단하다 / 중단
+tag along|뒤따라가다
+clumsy|서툰
+companion|동반자
+narrative|이야기
+leading edge|최첨단, 선도
+afterthought|나중에 생각한 것
+deep-seated|뿌리 깊은, 고질적인
+#H01-34
+revolutionary|혁명가
+cause|대의
+amply|충분히
+illustrate|입증하다, 설명하다
+nationalism|민족주의
+communism|공산주의
+variously|다양하게
+recovery|회복
+heroic|영웅의
+outcome|결과(물)
+contemporary|동시대 사람들
+accumulation|축적
+in reverse|반대로
+orientation|방향, 성향
+disconnect|분리하다, 연결을 끊다
+expectation|예상, 기대
+perception|인식, 인지
+purely|순수하게
+#H01-35
+relatively|비교적으로
+define|정의하다
+fairly|꽤, 상당히
+at one’s disposal|~의 마음대로 이용할 수 있게
+cross-reference|상호 참조
+translator|번역기
+pulchritudinous|(문어체) 외모가 아름다운
+kalokagathia|((철학)) 칼로카가티아, 지덕체를 갖춘 전인적 인간상
+#H01-36
+virtually|사실상
+security|안보
+self-sufficiency|자급자족
+agricultural|농사의
+sensitive|민감한
+climatic|기후의
+soil|토양
+vary|다양하다, 달라지다
+issue|문제, 이슈
+insure|보장하다
+adequate|적절한
+domestic|국내의
+productive|생산적인
+sector|구역, 지역
+import|수입
+supply|공급
+tropical|열대의
+assure|보장하다
+#H01-37
+physical|신체의
+structure|구조
+drained|진이 빠진, 피로한
+matter|중요하다
+mood|기분
+monitor|감시하다
+long-term memory|장기 기억
+nervous|신경의
+chronic|만성적인
+cortisol|코티솔 (부신 피질에서 생기는 스테로이드 호르몬의 일종)
+trap|잡아 두다
+constant|지속적인
+flight|도망
+freeze|동결, 고정
+demonstrate|보여주다 / 입증하다
+long-lasting|지속적인
+#H01-38
+usefulness|유용성
+rule-based|규칙에 기반한
+procedure|절차, 과정
+philosophical|철학의
+invention|발명
+cook up|만들어내다
+mystically|신비롭게
+computation|계산
+hypothesis|가설
+experimental|실험의
+eliminate|제거하다
+modify|수정하다
+statistician|통계학자
+philosopher|철학자
+mathematical|수학적인
+whereby|(그것에 의하여) ~하는
+predictive|예측의
+repetitive|반복적인
+variant|변형
+#H01-39
+necessarily|반드시
+correspond|일치하다
+occasion|경우
+coin|(용어를) 만들다
+stimulative|자극하는
+lexicon|어휘
+misleading|오해의 소지가 있는
+quasi-memory|유사 기억
+hypothetical|가상의
+#H01-40
+interaction|상호 작용
+unequal|불평등한
+construction|구조
+favored|혜택을 받고 있는
+terminology|(전문) 용어
+loan|차용, 빌림
+indigenous|토착의
+fate|운명
+extinction|멸종
+suppress|억압하다
+dominant|우세한
+exemplify|예로 들다
+vanish|사라지다
+imbalance|불균형
+prevail|널리 퍼지다
+integration|통합
+prosper|번영하다
+#H01-41~42
+manufacturer|제조업자
+electricity|전기
+electric|전기의
+affordable|저렴한
+intensive|집중적인
+speed|촉진시키다
+accelerate|가속화하다
+shift|변화
+expertise|전문 지식
+exotic|이국적인, 생소한
+commonplace|일상의
+bankruptcy|파산
+plant|공장
+surpass|능가하다, 초과하다
+#H01-43~45
+pack up|짐을 싸다
+drill|연습, 훈련
+hesitate|망설이다
+reluctant|꺼리는, 내키지 않는
+soften|부드러워지다
+hard|엄격한
+perfection|완벽함
+firmly|단호하게
+@2회
+#H02-1
+vice principal|교감, 부회장
+inform|알리다
+look forward to|~을 기대하다
+unfortunately|불행하게도
+reschedule|일정을 다시 조율하다
+#H02-2
+bunch|뭉치
+deck|더미, 묶음
+memorize|암기하다
+#H02-3
+organized|정돈된
+reflect on|~을 떠올리다 [회상하다]
+get rid of|~을 없애다[제거하다]
+neat|깨끗한, 정돈된
+#H02-4
+banner|현수막
+roof|지붕
+striped|줄무늬의
+catch the eye|눈길을 끌다
+#H02-5
+climate change|기후 변화
+cause|원인
+convincing|설득력 있는
+awareness|인식, 의식
+action plan|실행 방안
+#H02-6
+delivery fee|배달료
+promotion|판촉, 홍보
+starve|굶주리다
+#H02-7
+approval|동의, 승인
+#H02-8
+organize|계획하다
+available|이용 가능한
+spot|장소
+reserve|예약하다
+sleeping bag|침낭
+in advance|미리
+onsite|현장에서
+#H02-9
+dive into|~로 뛰어들다
+artificial intelligence|인공 지능
+theme|주제, 테마
+physical|신체적인
+adopt|채택하다
+portrait|초상화
+admission|입장
+unforgettable|잊을 수 없는
+#H02-10
+cover|표지
+material|재료
+leather|가죽
+fabric|천
+reflect|반영하다
+#H02-11
+outdoor|야외의
+cancel|취소하다
+#H02-12
+struggle|애먹다, 고전하다
+publish|출판하다
+#H02-13
+cosmetics|화장, 화장품
+outdoors|야외에서
+protection|보호
+mild|순한
+prefer|선호하다
+drop by|방문하다
+apply|(화장품 등을) 바르다
+#H02-14
+scholarship|장학금
+express|표현하다
+passion|열정
+mention|언급하다
+weakness|약점
+work on|~에 노력을 들이다
+potential|잠재력
+put off|~을 미루다
+hourly|시간의
+on time|제시간에 1회
+handle|다루다
+keep A from -ing|A가 ~하는 것을 막다
+#H02-15
+council|의회
+practice|실천
+address|해결하다
+emphasize|강조하다
+lack|부족하다
+collaborate|협력하다
+result in|결과를 낳다
+#H02-16~17
+throughout|~을 걸쳐
+transform|바꾸다
+revolutionize|~에 혁신을 일으키다
+trade|교역하다
+explore|탐험하다
+spread|퍼지다
+light bulb|전구
+lengthen|연장하다
+transformation|변화
+#H02-18
+craft|공예품
+annual|연례의, 1년의
+fair|박람회
+registration form|신청서
+upcoming|다가오는
+leave out|~을 놓다[남기다]
+#H02-19
+artwork|예술 작품
+judgment|심사, 판단
+judge|심사위원
+uniqueness|독창성
+confirm|확인하다
+identity|정체성
+frightened|두려운
+discouraged|낙담한
+delighted|기쁜
+#H02-20
+generation|세대
+comfort|편안함
+convenience|편리함
+tempt|유혹하다
+mere|단순한
+prey|먹잇감
+impatience|조바심
+#H02-21
+brick|벽돌
+accelerator|가속 페달
+barrier|장애물
+be worth -ing|~할 가치가 있다
+pursue|추구하다
+possess|소유하다
+operate|작동하다
+refined|정제된
+pose a challenge|어려움을 주다
+#H02-22
+overrate|과대평가하다
+absorb|흡수하다
+implement|도구
+fundamental|근본적인
+vast|수많은
+classic|전형적인
+feeding|수유
+substitute|대체하다
+potentially|잠재적으로
+implication|영향
+overlook|간과하다
+#H02-23
+specify|명시하다
+stress|강조하다
+perspective|관점
+negotiate|협상하다
+affective|정서적인
+empathic|공감의
+consultant|자문 위원
+foster|기르다, 양육하다
+market research|시장 조사
+fulfill|충족시키다
+color-blind|색맹의
+interpretation|해석
+#H02-24
+prevalent|만연한, 일반적인
+obligation|의무감
+pressure|압박
+instantly|즉각적으로
+ins and outs|세부 사항들
+blow up|~을 폭파시키다
+inducing|유발하는
+aggressive|공격적인
+within reach|손이 닿는 곳에
+#H02-25
+protein|단백질
+consumption|섭취(량) / 소비
+dairy|유제품
+poultry|가금류
+respectively|각각
+#H02-26
+mind|지성인
+doctoral degree|박사 학위
+engineering|공학
+lecturer|강연자
+laboratory|연구실
+#H02-27
+steam|데우다
+ingredient|재료
+alternative|대체, 대안
+#H02-28
+bonding|유대
+preserve|자연 보호 구역
+accompany|동반하다
+#H02-29
+psychologist|심리학자
+personality|성격
+workaholism|일중독
+shopaholism|쇼핑 중독
+and the like|기타 등등
+fall into|~에 속하다
+suggestion|암시
+modification|수정, 변경
+tactic|전략
+reinforce|강화하다
+#H02-30
+socialization|사회화
+foundational|기초적인
+regulation|조절
+extra-familial|가족 이외의
+agent|주체
+comparable|비슷한, 상응하는
+soothing|위로, 위안
+directive|지시적인
+cultivate|기르다, 장려하다
+adolescent|청소년
+autonomy|자율성
+striving|추구
+crisis|위기
+autonomous|자율적인
+nonjudgmental|무비판적인
+acceptance|수용
+#H02-31
+capability|능력
+misguided|잘못 이해한
+repetitive|반복적인
+vertical|수직의
+rotation|회전
+axis|축
+minimize|최소화하다
+constraint|제약
+hostility|적대감
+morality|도덕성
+#H02-32
+imply|암시하다
+supposedly|소위
+considerable|상당한
+composition|구성 / 작곡
+Danish|덴마크의
+theatrical|극장의
+comprise|~으로 구성되다
+correspond with|~와 부합하다
+embrace|수용, 포용
+seemingly|겉보기에는
+prejudice|편견
+realm|영역
+legitimate|정통의
+artistic|예술적인
+inexperienced|경험이 부족한
+#H02-33
+drive|욕구
+novel|새로운, 참신한
+reflection|반영
+curiosity|호기심
+reward|보상(감)
+investigator|연구자
+influence|영향을 미치다
+exploration|탐구
+standardize|정형화하다
+predictable|예측 가능한
+critic|비평가
+#H02-34
+be on the lookout|세심히 살피다
+quantifiable|정량화할 수있는
+measurable|측정 가능한
+lifeblood|생명줄
+identify|식별하다
+concrete|구체적인
+assess|평가하다
+bias|편향
+illusion|착각
+end|목적
+genuine|진정한
+count|중요하다, 세다
+continuous|지속적인
+valid|타당한, 유효한
+prioritize|우선순위를 매기다
+establish|정립하다
+substitute A for B|B 대신 A를 사용하다
+#H02-35
+season|양념하다
+deliberately|의도적으로
+alter|바꾸다
+flavor|맛을 내다
+herb|허브
+spice|향신료
+evolutionary|진화의
+antibacterial|항균성의
+inhibit|억제하다
+bacterium|박테리아(pl . bacteria)
+ginger|생강
+coriander|((향신료)) 고수
+spoilage|부패
+arise|생기다
+#H02-36
+structural|구조적인
+richness|풍부함
+random|무작위의
+nonrandom|비무작위의
+stimulate ,|자극하다, 활성화하다
+eliminate|제거하다
+sculpt|조각하다
+variability|변이성
+undergo ,|거치다, 겪다
+immune|면역의
+extension|확장
+genetically|유전적으로
+positionally|위치적으로
+phase|단계
+cellular|세포의
+built-in|확립된
+criterion (pl . criteria)|기준( . )
+#H02-37
+bring ~ under control ~|~을 통제하다
+needy|도움이 필요한
+introduce|도입하다
+resolution|해결
+perceive|인식하다
+electronic|전자의
+distribution|분배
+controllable|통제 가능한
+enquire|묻다
+rigid|엄격한
+overload|많은 부담을 지다
+demotivate|의욕을 꺾다
+#H02-38
+fate|운명
+population|개체 수
+vagrant|부랑하는, 헤매는
+reorientate|방향을 다시 잡다
+range|범위
+phenomenon|현상
+undoubtedly|의심의 여지 없이
+perish|죽다, 멸망하다
+infrequent|드문
+unfold|펼쳐지다
+profound|중대한, 심오한
+breeding|번식
+migration|이동
+wintering|월동, 겨울나기
+#H02-39
+internalized|내재화된
+expertise|전문 지식
+evidence-based|증거에 기초한
+hard-earned|애써서 얻은
+think on one’s feet|곧 결단을 내리다
+conviction|확신
+crisis (pl . crises)|위기 ( . )
+substance|실체
+be inclined to ~|~의 경향이 있다
+tendency|경향
+rational|합리적인
+sensible|분별력 있는
+#H02-40
+fast-growing|빨리 성장하는
+tremendous|엄청난
+numerous|수많은
+exceed|능가하다
+tomb|무덤
+archive|보관소
+extract|추출하다
+manually|수동으로
+input|입력하다
+costly|비용이 드는
+time consuming|시간 소모가 큰
+call for ~|~을 요구하다
+#H02-41~42
+shift|전환하다, 이동하다
+wire|회로를 연결하다, 발달시키다
+sequentially|순차적으로
+multitasking|멀티태스킹 (동시에 여러 가지 일을 하는 것)
+fraction|일부
+turn out|드러나다
+simultaneously|동시에
+insurance|보험
+redesign|재설계하다
+attention span|주의집중 시간
+automaticity|자동성
+#H02-43~45
+furry|털이 많은
+companion|반려자, 동료
+beloved|사랑하는
+vet|수의사
+desperately|간절히
+minor ,|경미한, 사소한
+infection|감염
+medication|약물 치료
+playful|장난기 넘치는
+administer|(약을) 투여하다
+pat|쓰다듬다
+spirit|활기
+gently|조심스럽게
+heartbreaking|가슴 아픈
+@3회
+#H03-1
+announcement|안내
+indoor|실내의
+destination|목적지
+equipment|장비
+outdated|구식인
+renovate|보수하다
+temporarily|일시적으로
+inconvenience|불편
+#H03-2
+suit|어울리다
+stand out|눈에 띄다
+surroundings|환경
+blend in with ~|~에 섞이다
+#H03-3
+relief|안심, 안도
+damaged|손상된
+delivery|택배
+bill|청구서 / 법안
+#H03-4
+ceiling|천장
+astronaut|우주비행사
+#H03-5
+user’s manual|사용 설명서
+#H03-6
+housewarming party|집들이
+floral|꽃무늬의
+promotion|광고
+teapot|찻주전자
+ship|운송하다
+#H03-7
+deliver|배달하다
+the elderly|어르신들
+restriction|제한
+applicant|지원자
+qualified|자격이 있는
+#H03-8
+cave|동굴
+cliff|절벽
+explore|탐험하다
+geological|지질학의
+reasonable|합리적인
+#H03-9
+participate in ~|~에 참가하다
+mathematician|수학자
+#H03-10
+sanitizer|소독기
+built-in|내장된
+install|설치하다
+#H03-11
+water|물을 주다
+indoors|실내에서
+#H03-12
+paper cut|종이에 베인 상처
+apply|바르다
+fabric|직물, 천
+#H03-13
+shelter|보호소
+suggestion|제안
+reuse|재사용하다
+#H03-14
+conference|학회
+accommodate|수용하다
+metaverse|가상공간
+virtual|가상의
+interact with ~|~와 교류하다
+#H03-15
+sprain|삐다
+wrist|손목
+skilled|능숙한
+confident|자신감이 있는
+postpone|연기하다
+#H03-16~17
+commonly|일반적으로
+courage|용기
+revolution|혁명
+symbolize|상징하다
+struggle|투쟁
+independence|독립
+element|요소
+grassland|초원, 풀밭
+geographical|지리적인
+frequently|자주
+preference|선호도
+#H03-18
+exhibit|전시하다
+admire|좋아하다
+emphasize|강조하다
+purchase|구매하다 구매
+horizon|지평선
+house|소장하다
+inquiry|문의
+#H03-19
+anticipation|기대 (감)
+shake off ~|~을 쫓아버리다
+doubt|의심
+inspiration|영감
+paintbrush|그림 그리는 붓
+transform|변형시키다
+landscape|풍경화
+fade|서서히 사라지다
+handiwork|(예술적 솜씨를발휘한) 일 [작품]
+envious|부러워하는
+indifferent|무관심한
+uneasy|불안한
+#H03-20
+unwanted|원하지 않는 / 원치 않는
+unpleasant|불편한
+nonetheless|그렇더라도
+hatred|증오, 혐오
+acceptance|수용
+compassion|연민 / 동감
+accomplish|성취하다
+#H03-21
+expression|표현
+obstacle|장애물
+all-or-nothing|양단의
+mentality|사고방식
+alter|변경하다
+outcome|결과
+emerge|나타나다
+conceive|고안하다
+vastly|훨씬
+cost-saving|비용 절감
+donation|기부 (금)
+#H03-22
+relevance|적합성
+assume|가정하다
+ambitious|야심에 찬
+victim|희생자
+embrace|포용하다
+executive|경영의
+be exposed to ~|~에 노출되다
+integrate|흡수하다
+excel|뛰어나다, 탁월하다
+resistant|저항하는
+retirement|은퇴
+#H03-23
+consequence|결과, 영향
+shed|(빛을) 비추다
+intake|섭취
+cognitively|인지적으로
+isolate|분리하다
+component|요소, 부품
+inverse|역의, 반대의
+cortex|(대뇌의) 피질
+excessive|지나친, 과도한
+consumption|섭취
+metabolic|신진대사의
+universal|보편적인
+enhance|향상시키다 / 높이다
+nutritional|영양학적인
+#H03-24
+awareness|인식
+mess up ~|~을 망치다
+discover|발견하다
+weakness|약점
+expense|희생 / 비용
+permanently|영원히
+disappointment|실망
+criticism|비판
+mislead|잘못 인도하다
+mindset|사고방식
+trap|덫, 함정
+#H03-25
+account for ~|~을 차지하다
+share|몫
+#H03-26
+portrait|인물 사진
+energetically|활기차게
+devote to ~|~에 전념하다
+convert|개조하다
+illustrative|설명적인, 실례가 되는
+convince|설득하다
+theatrical costume|연극용 의상
+compose|구성하다
+convention|관습
+composition|(사진의) 구도
+spiritual|정신적인
+artistic|예술의
+#H03-27
+refreshing|신선한, 상쾌한
+coughing|기침
+snoring|코 고는 소리
+adjust|조정하다
+#H03-28
+instrument|악기
+entry|출품물, 참가작
+#H03-29
+certainty|확실성
+alongside|옆에, 곁에서
+poisonous|독이 있는
+threat|위협
+afterward|그 후에
+label|꼬리표를 붙이다
+vague|모호한
+unpredictable|예측할 수 없는
+sensation|느낌, 감각
+#H03-30
+consistency|일관성
+virtue|장점
+detect|감지하다
+combine|결합하다
+statistical|통계의
+forecast|예측하다
+demand|수요
+average|평균을 내다
+competitor|경쟁자
+introduction|도입
+incorporate|통합하다
+accurate|정확한
+#H03-31
+assert|발휘하다
+obedient|복종적인
+subordinate|부하, 하급자
+deliberately|의도적으로
+dose|주다, 투여하다
+moderate|적절한
+negotiate|협상하다
+conflict|갈등
+verbal|언어의
+complicated|복잡한
+selective|선택력이 있는
+#H03-32
+investor|투자자
+entirely|전적으로
+boost|끌어올리다
+exchange|교환하다
+accountant|회계사
+recognition|인식
+simplify|간소화하다
+additional|부가적인
+intensify|강화하다
+trigger|유발하다
+#H03-33
+amplify|증폭시키다
+evolve|진화하다
+fulfill|충족시키다
+conversely|반대로
+sustain|지속시키다
+handful|몇 안 되는 수
+invent|만들다
+immersive|몰입형의
+consume|소모하다
+weird|이상한
+psychological|정신의, 심리의
+historical|역사적
+affair|일, 문제
+strict|엄격한
+approval|승인
+religious|종교의
+#H03-34
+extreme|극심한
+harsh|혹독한
+midday|한낮, 정오
+Antarctic|남극 지역
+physiological|생리학의
+tolerance|내성, 저항력
+cactus|선인장
+ecologist|생태학자
+emotive|감정을 나타내는
+complex|복잡한
+organism|유기체
+ecological|생태학적
+diversity|다양성
+predictable|예측 가능한
+#H03-35
+rational|이성적인, 합리적인
+instinct|본능
+intuition|직관
+variable|변수
+existing|존재하는, 기존의
+pedestrian|보행자
+appearance|모습, 모양
+precisely|정확히
+#H03-36
+continuum|연속체
+misguide|잘못 이끌다
+imply|암시하다
+input|가하다
+get rid of ~|~을 제거하다
+addiction|중독
+villain|악당
+aggressively|격렬하게, 공격적으로
+defeat|패배시키다
+#H03-37
+incorrect|잘못된
+assumption|가정, 추정
+eventually|결국
+wholegrain|통밀로 만든
+ultimately|궁극적으로
+#H03-38
+connect|연결하다
+chunk|덩어리
+intensity|강도, 세기
+ordinary|보통의
+discharge|해방시키다
+contract|줄어들다, 수축하다
+vary|변화를 주다
+range|범위
+interference|간섭
+#H03-39
+drastically|급격히, 극적으로
+productivity|생산성
+tangled|복잡한, 뒤얽힌
+deliberation|숙고
+attack|착수
+publication|출판
+substitute|대체하다
+#H03-40
+distinguish|구별하다,식별하다
+direction|방향
+determine|알아내다
+occur|발생하다
+dimension|차원, 관점
+influence|영향
+evolution|진화
+vertical|수직의
+gravity|중력
+mobile|이동하는
+positioning|배치
+perception|지각, 자각
+horizontal|수평의
+relevant|의미가 있는, 중요한
+upside down|거꾸로
+observe|관찰하다
+contain|포함하다
+invert|바꾸다
+artificial|인공적인
+perceive|인식하다
+instantly|즉각, 즉시
+spatial|공간의
+scarce|희소한
+auditory|청각의
+accessible|접근 가능한
+desirable|바람직한
+#H03-41~42
+maturity|성숙도, 성숙함
+sensitivity|예민함, 민감성
+personality|개성, 특성
+empathy|공감
+adaptability|적응성, 융통성
+interpret|해석하다
+adapt|맞추다
+accordingly|부응해서, 그에 맞춰
+deserve ~|~을 받을 만하다
+bear in mind ~|~을 명심하다
+receptive|수용적인
+bundle|묶다
+trait|특성
+circumstance|상황, 환경
+connection|관련성, 연관성 / 연대감
+individualize|개별화하다
+consistent|일관된
+guarantee|보장하다
+flexible|유연한
+appealing|매력적인
+suffer|어려움을 겪다
+#H03-43~45
+tryout|(스포츠의) 적격 시험
+shade|그늘
+garage|차고
+stretch|쭉 펴다
+rearrangement|재배열
+immediately|즉시
+posture|자세
+roar|소리치다
+hop|급히 움직이다
+@4회
+#H04-1
+semester|학기
+guideline|지침
+clinic|보건실
+locate|위치시키다
+cafeteria|(구내) 식당
+treatment|치료
+disturb|방해하다
+#H04-2
+part-time job|아르바이트
+crucial|분명히, 확실히
+keep a record|압력
+wisely|현명하게
+#H04-3
+relationship|관계
+communication|의사소통
+pay attention to|~에 주의를 기울이다
+challenging|도전적인, 어려운
+#H04-4
+outdoors|야외에서
+set up|~을 설치하다
+mood|분위기
+#H04-5
+preparation|준비
+competition|대회
+put up|설치하다
+decoration|장식
+properly|제대로
+#H04-6
+supply|공급, 용품점
+look for|~을 찾다
+coupon|쿠폰
+#H04-7
+community center|커뮤니티 센터, 주민 센터
+creative|창작의
+award ceremony|시상식
+volunteer|자원봉사를 하다
+entrance|입학
+#H04-8
+kite|연
+admission|입장
+fee|요금 / 비용
+sign up|등록하다
+wonder|궁금해하다
+#H04-9
+announce|알리다
+decorate|장식하다
+show off|~을 뽐내다
+ingredient|재료
+flour|밀가루
+submit|제출하다
+official|공식적인
+evaluate|평가하다
+opportunity|기회
+#H04-10
+oversized|너무 큰
+uncomfortable|불편한
+handle|다루다
+material|재질, 재료
+prefer|선호하다
+fabric|천
+lock|자물쇠
+security|보안
+#H04-11
+flea market|벼룩시장
+charity|자선
+donate|기부하다
+stuff|물건
+select|고르다
+condition|상태
+#H04-12
+novel|소설
+check out|(도서관 등에서) 대출하다
+fine|벌금
+due date|만기일
+#H04-13
+apply for|지원하다
+position|직책
+suitable|적합한 / 적절한
+keep up with|~을 따라잡다
+responsibility|책임감
+#H04-14
+reduce|줄이다
+relieve|풀다, 완화하다
+give it a try|시도하다
+registration|등록
+#H04-15
+environmental|환경의
+campaign|캠페인
+discuss|논의하다
+leftover|남은 음식물
+certainly|확실히
+include|포함하다
+put together|합하다, 모으다
+permission|허락
+#H04-16~17
+sense|감각
+defend|방어하다
+enemy|적
+well-known|잘 알려진
+skunk|스컹크
+spray|뿌리다
+liquid|액체
+lasting|지속적인
+remove|제거하다
+surroundings|환경, 주변
+spot|발견하다
+threatening|위협적인
+lizard|도마뱀
+defense|방어
+strategy|전략
+cover|다루다
+appearance|외모, 생김새
+endangered|멸종 위기에 처한
+wild animal|야생 동물
+#H04-18
+express|표하다
+gratitude|감사
+dedication|헌신
+exceptional|뛰어난
+significantly|상당히
+reflect on|~을 숙고하다
+contribution|기여
+renewal|갱신
+given|~을 감안하여
+extension|연장
+academic|학업의
+involvement|참여
+#H04-19
+harsh|강렬한
+unwell|아픈, 몸이 좋지 않은
+sweaty|땀에 젖은
+symptom|증상
+concern|걱정
+reassure|안심시키다
+examine|검사하다 / 조사하다
+shot|주사
+wash over|밀려오다
+thrilled|신나는
+relieved|안도하는
+#H04-20
+come in contact with|~와 접촉하다
+thrive|성장하다, 번영하다
+isolation|고립
+at large|전체적인, 대체적인
+#H04-21
+impose|부과하다
+definite|명확한, 정해진
+proportion|비율
+pointless|무의미한
+miserable|비참한
+horizon|지평선
+vary|다르다
+#H04-22
+vivid|생생한
+potential|잠재적인
+establishment|기관, 시설
+fashion|방식
+dependence|의존
+restaurateur|식당 경영자
+diner|식사 손님
+sample|맛보다
+offering|제공물
+neon sign|네온사인
+flashy|화려한
+market|광고하다
+a host of|많은
+organism|생물
+obtain|얻다
+nectar|(꽃의) 꿀
+effectively|효과적으로
+#H04-23
+opt for|~을 선택하다
+sum|액수, 합계
+interest|이자
+compensate|보상하다
+generously|관대하게, 넉넉히
+hold out|버티다
+introduction|도입
+inconsistent|일관되지 않은
+immediacy|즉시성
+drawback|단점
+stability|안정성
+necessity|필요성
+financial|재정적인
+#H04-24
+handedness|잘 쓰는 쪽
+reliably|확실히, 믿을 만하게
+assumption|가정
+incorrect|틀린, 옳지 않은
+establish|확립하다
+movement|움직임
+unborn|태어나지 않은
+womb|자궁
+approximately|대략
+sway|영향을 주다
+uncover|밝히다
+root|뿌리
+intelligent|지능
+determinant|결정 요인
+#H04-25
+dairy|유제품의
+import|수입액
+consistently|일관되게
+reverse|반대
+#H04-26
+found|(기관 등을) 설립하다
+architecture|건축
+artistically|예술적으로
+goldsmith|금 세공인
+sculptor|조각가
+remains|유적
+commission|임무
+chapel|예배당
+reputation|평판
+stunning|멋진
+machinery|기계
+theatrical|연극의
+bury|(땅에) 묻다
+#H04-27
+annual|연례의
+#H04-28
+conserve|보존하다
+comfortable|편안한
+athletic|운동용의
+#H04-29
+illusion|착각, 환상 / 환각
+depth|깊이
+graduated|점증하는
+accurately|정확하게
+flat|평평한
+dimension|차원
+represent|나타내다
+realistic|현실적인
+three-dimensional|3차원의
+#H04-30
+provision|제공
+stimulate|촉진하다
+stimulus|자극
+conversely|반대로
+shrink|감소
+sector|부문
+disprove|반증하다
+notion|개념
+contraction|축소
+typify|대표하다, 정형화하다
+output|생산량
+trillion|1조
+#H04-31
+anecdote|일화, 이야기
+association|연관성
+gossip|소문
+entire|전체의
+capable|할 수 있는
+thoroughly|철저하게
+abstract|추상적인
+concerning|~에 관해
+dropout|탈락률
+statistic|통계
+symbolic|상징적인
+#H04-32
+analogy|유사성, 비유
+embrace|받아들이다
+virtual|가상의
+radically|급진적으로, 혁신적으로
+fundamentally|근본적으로
+win over|설득하다, 사로잡다
+mass|대중
+workplace|일터
+term|용어
+parallel|유사점
+prioritize|우선시하다
+highlight|강조하다
+linguistic|언어적인
+#H04-33
+evolve|진화하다
+crawl|기어가다
+rational|이성적인
+reflection|반사
+sparkling|번쩍이는
+hatch|부화하다
+head for|~로 향하다
+nearby|근처의
+self-destructive|자멸하는
+irrational|비이성적인
+cue|단서
+reliable|믿을 만한
+lighthouse|등대
+brightness|밝음
+dominate|지배하다
+#H04-34
+sensory|감각의
+organ|기관
+channel|통로, 채널
+surgery|수술
+surgeon|외과 의사
+isolate|분리시키다
+blind-folded|눈이 가려진
+deprivation|박탈, 차단
+auditory|청각의
+tactile|촉각의
+incoherent|일관성 없는
+flexibility|유연성
+intellect|지성
+selectively|선택적으로
+interconnect|서로 연결하다
+#H04-35
+zoologist|동물학자
+accurate|정확한
+reflector|반사경
+sentiment|감정
+react|반응하다
+threat|위협
+ill-tempered|성질이 나쁜
+instantaneously|즉시
+conscious|의식적인
+cease|멈추다
+retain|유지되다
+ancestral|조상의
+heritage|유산, 상속
+barefoot|맨발의
+spiritual|영적인
+hardwired|굳어진
+disagreeable|불쾌한
+prehistoric|선사시대의
+#H04-36
+transition|전환
+oral|구전의
+hand down|전수하다
+literate|문자의, 읽고 쓸 수 있는
+scroll|두루마리
+codex|코덱스(책의 형태로 된 고문서)
+clay tablet|점토판
+prone|~하기 쉬운
+fracture|균열, 깨짐
+bulky|부피가 큰
+transport|운반하다
+split|쪼개지다
+dominant|지배적인
+win out|수행해내다
+guardian|수호자
+remarkable|놀라운, 눈에 띄는
+#H04-37
+consist in|존재하다, ~에 있다
+in short-hand|단기간에
+analytically|분석적으로
+implication|함의
+reasoning|추론
+statement|진술
+premise|전제
+#H04-38
+migration|이주
+preexisting|기존의
+crisis|위기
+migrant|이주민
+overcrowd|과밀화하다
+labor|노동
+poverty|빈곤
+questionable|의문스러운
+involuntary|비자발적인, 본의가 아닌
+flee|떠나다, 도망가다
+redistribute|재분배하다
+surplus|과잉
+selective|선택적인
+flexible|유연한
+endure|견디다
+hardship|고난, 역경
+prospect|전망
+intergenerational|세대 간의
+mobility|이동
+#H04-39
+inherently|본질적으로
+run|운영하다
+temptation|유혹
+politician|정치인
+inflation|인플레이션
+deprive|박탈하다
+inflationary|인플레이션의
+rapidly|빠르게
+convertible|전환될 수 있는
+back up|보장하다
+misleading|오해의 소지가 있는
+issue|발행하다
+#H04-40
+considerable|상당한
+involve|포함하다
+application|적용
+afford|제공하다
+neuroscience|신경과학
+stream|흐름
+cognitive|인지의
+efficacy|효율성
+conjunction|결합
+deliberative|숙고하는, 깊이 생각하는
+contradict|모순되다
+conventional|전통적인, 관습적인
+stoic|냉철한
+optimal|최적의
+hinder|막다
+counter|반하다
+distort|왜곡하다
+approve|찬성하다
+#H04-41~42
+confront|직면하다
+gourmet|미식의, 고급 음식의
+walk away|떠나다
+destination|목적지
+disruptive|혼란스러운
+acknowledge|인정하다
+tyranny|횡포, 독재
+constrain|제약하다
+drown|잠식시키다
+expectation|기대
+superiority|우월성
+irony|역설
+trap|함정
+flood|홍수
+#H04-43~45
+countryside|시골
+chatter|대화, 수다
+hurriedly|분주하게
+struggle|씨름하다, 애쓰다
+blood pressure|혈압
+dizzy|어지러운
+nod|끄덕이다
+gaze|시선
+tap|두드리다
+slide|밀어넣다
+unsure|확신하지 않는
+hesitate|망설이다
+assist|돕다
+pale|창백한
+urgency|긴박함
+kneel down|무릎을 꿇다
+@5회
+#H05-1
+counseling|상담
+deal with ~|~을 다루다
+confident|자신감 있는
+register|등록하다
+session|(특정한 활동을 위한) 시간[기간]
+#H05-2
+muscle|근육
+definitely|분명히, 확실히
+pressure|압력
+tight|단단한, 팽팽한
+injury|부상
+benefit|장점, 혜택
+#H05-3
+figure out ~|~을 이해하다
+in detail|상세하게
+opportunity|기회
+#H05-4
+store|보관하다
+prisoner|죄수
+striped|줄무늬가 있는
+costume|의상
+#H05-5
+extra|여분의
+plenty|충분한 양
+#H05-6
+purchase|구입하다
+admission|입장
+fee|요금, 수수료
+senior|연장자
+price board|가격표
+identification card|신분증
+#H05-7
+stomachache|복통
+retire|은퇴하다
+farewell party|송별회
+#H05-8
+flyer|(광고·안내용) 전단
+creative|창의적인
+resident|거주자 / 주민
+apply for ~|~에 지원하다
+#H05-9
+librarian|사서
+thrilled|아주 신이 난
+brand-new|완전 새것인
+maximum|최대
+extend|연장하다
+period|기간
+#H05-10
+budget|예산
+option|선택
+wrap|포장하다
+#H05-11
+modern|현대의
+lecture|강의
+shame|창피
+#H05-12
+parking lot|주차장
+public|공공의
+nearby|근처에
+#H05-13
+purpose|목적
+confidence|자신감
+boost|북돋우다
+career|경력
+#H05-14
+license|자격증
+shiny|빛나는
+in person|직접
+test-drive|시험 운전하다
+repair shop|정비소
+#H05-15
+distract|분산시키다
+maintain|유지하다
+remind|상기시키다
+recall|회상하다
+location|장소
+concentration|집중
+regain|되찾다
+#H05-16~17
+well-known|잘 알려진
+Western|서양의
+symbolic|상징적인
+reflection|반사
+reveal|드러내다
+expose|노출시키다
+represent|나타내다
+symbolize|상징하다
+timeline|시간대
+educational|교육의
+status|지위, 상황 / 지위
+bloom|(꽃이) 피다
+religious|종교적인
+realistic|사실적인
+#H05-18
+take advantage of ~|~을 이용하다
+weed|잡초
+decoration|장식
+lawn|잔디
+#H05-19
+championship|결승전
+anxiously|초조하게
+heart rate|심박 수
+approach|다가가다
+smoothly|순조롭게
+doubtful|의심하는
+disappointed|실망한
+indifferent|무관심한
+#H05-20
+resist|거부하다
+self-estimate|자기 평가
+downgrade|낮추다
+self-aware|자신을 인식하는
+refuse|거부하다
+self-assessment|자기 평가
+admit|인정하다
+state|말하다
+underestimate|과소평가하다
+overestimate|과대평가하다
+cultivate|기르다
+accurately|정확하게
+inward|내부의
+discern|식별하다
+unlock|열다
+#H05-21
+cost|비용을 치르게 하다
+kiss up to|아부하다
+inevitably|반드시
+pay well|이익이 되다
+examine|고찰하다
+transaction|거래
+slavery|노예제
+reside|존재하다, 거주하다
+marble|대리석
+jail|감옥
+miserable|비참한
+guarantee|보장하다 / 보장
+glory|영광
+#H05-22
+lobby|로비하다
+restructure|구조 조정하다
+profitable|이윤을 남기는
+moral|도덕적인
+hazard|위험요소, 해이
+rescue|구제하다
+intervene|개입하다
+#H05-23
+diversity|다양성
+objective|객관적인
+aspire|열망하다
+ethnicity|인종
+carry out ~|~을 수행하다
+pursue|추구하다
+curiosity|호기심
+perspective|관점
+angle|각도
+trial and error|시행착오
+specialization|전문성
+#H05-24
+unit|단위
+psychologist|심리학자
+deadline|마감 기한
+timeframe|시간의 틀
+manageable|관리될 수 있는
+perception|인식
+trick|속이다 / 속임수
+#H05-25
+emission|배출
+surpass|능가하다
+#H05-26
+quit|그만두다
+set up ~|~을 설립하다
+self-built|직접 지은
+volume|(책 단위) 권
+#H05-27
+explore|탐험하다
+wonder|경이로움
+robotics|로봇 공학
+#H05-28
+treat|음식
+experienced|숙련된
+show up|나타나다
+#H05-29
+built-in|내재된, 선천적인
+capacity|능력
+remarkable|놀라운, 현저한
+observation|관찰
+deaf|청각 장애의
+blind|시각 장애의
+disappear|사라지다
+reinforce|강화하다
+feedback|피드백
+die out|사라지다
+fascinating|흥미로운, 놀라운
+bounce|흔들다
+tickle|간지럽히다
+operate|작용하다 / 작동하다
+biology|생리 작용
+#H05-30
+adapt|적응하다
+interrupt|방해하다
+enjoyable|즐거운
+annoying ,|성가신, 귀찮은
+adaptation|적응
+melt-in-your-mouth|입에서 살살 녹는
+goodness|좋은 것
+pleasurable|즐거운
+accelerate|빠르게 하다
+disrupt|방해하다
+#H05-31
+stamp|우표
+vintage|빈티지의, 유서 깊은
+practical|실용적인 / 실제의
+side|부수적인
+attractiveness|매력도
+agreement|합의
+from scratch|처음부터
+classify|분류하다
+phenomenon|현상
+deprive A of B|a에서 b를 뺏다
+short|부족한
+excess|과잉
+#H05-32
+invest|투자하다
+repay|보답하다
+venture|사업
+walk away|벗어나다
+fallacy|오류
+instinct|본능
+worthwhile|가치 있는
+acknowledge|인정하다
+bet|내기, 투자
+lay down ~|~을 내려 놓다
+stick to ~|~을 고수하다
+pay off ~|~을 갚다
+#H05-33
+lightbulb|전구
+glow|빛나다
+physically|물리적으로
+unpleasantly|불쾌하게
+filament|필라멘트
+illuminate|밝히다
+socket|소켓
+nonsensical|말도 안 되는
+infinitely|무한하게
+cross|가로지르다
+vastness|광대함
+immense|엄청난
+galaxy|은하
+witness|목격하다
+#H05-34
+financial|금융의
+capital|자본
+smooth|원활하게 하다
+fancy|멋진
+income|소득
+earn|벌다, 얻다
+crop|농작물
+reasonably|합리적으로
+harvest|수확
+sophisticated|정교한
+retirement|은퇴
+flexibility|유연성
+complexity|복잡성
+divorce|분리시키다
+impulse|충동
+#H05-35
+high-profile|세간의 이목을 끄는
+instruction|지침
+mere|단지, 겨우
+guidance|안내
+genetic|유전적인
+route|경로
+exposure|노출
+undoubtedly|틀림없이
+legal|법적인
+ethical|윤리적인
+insurance|보험
+interpretation|해석, 설명
+#H05-36
+consume|소비하다
+power|동력을 공급하다
+rest assured|확신하다
+process|처리하다
+energy-efficient|에너지 효율적인
+minimum|최소한의
+navigate|항해하다
+neuroscientist|신경과학자
+gaze|시선
+#H05-37
+consumption|소비
+employ|고용하다
+scenario|시나리오
+productive|생산성 있는
+rest|나머지
+tuition|등록금
+investment|투자
+laboratory|실험실
+construction|공사
+graduate|졸업생
+auto|자동차
+#H05-38
+mass media|대중 매체
+replace|대체하다
+commerce|상업, 상거래
+virtual|가상의
+catalogue|카탈로그
+track|추적하다
+shipment|배송
+corporate|기업의
+broadcasting|방송
+distribute|배포하다
+critique|비평하다
+modify|수정하다
+#H05-39
+automation|자동화
+entirely|완전히
+fire|해고하다
+industrial revolution|산업혁명
+workforce|노동력
+eliminate|제거하다
+idle|한가로운
+man|일하다
+manufacture|제조하다
+equipment|기구
+occupation|직업
+appliance|가전제품
+chemist|화학자
+vast|엄청난
+#H05-40
+spark|촉발하다
+envy|부러움
+ownership|소유권
+popularity|인기
+jealousy|질투
+identical|동일한
+paradoxically|역설적이게도
+resentment|불쾌감
+residence|거주지
+potter|도공
+possession|소유물
+favorable|호의적인
+#H05-41~42
+bias|편견
+partial|(~을) 편애하는
+memorable|기억할 만한
+frame|(특정한 방식으로) 표현하다 / 뼈대
+consistent|한결같은
+justify|정당화시키다
+sensible|합리적인
+conduct|(특정한 활동을)하다
+imbalanced|불균형의
+evaluate|평가하다
+subconsciously|잠재의식적으로
+interaction|상호작용
+cherry-pick|(최고를) 선별하다
+ambitious|야심 있는
+committed|헌신적인
+significant|중요한
+structured|구조가 있는
+hypothetical|가상적인, 가설의
+dramatically|극적으로
+threefold|3배의
+preconception|선입견
+mislead|오도하다
+add up to|결국 ~이 되다
+#H05-43~45
+grocery|식료품 및 잡화
+attach|붙이다
+independence|독립
+load|싣다
+put together ~|~을 조립하다
+@6회
+#H06-1
+chemistry|화학
+complex|복잡한
+explanation|설명
+professional|전문적인
+convey|전달하다
+intention|의도
+#H06-2
+blanket|담요
+stuff|(빽빽히) 채워 넣다
+psychological|심리적인
+comfort|안정
+#H06-3
+commercial|(텔레비전등의) 광고
+thrilled|황홀한, 신이 난
+come up with ~|~을 생각해내다
+inspired|영감을 받은
+refreshing|신선한
+compose|작곡하다
+flatter|돋보이게 하다
+#H06-4
+celebration|기념 행사
+anniversary|기념일
+souvenir|기념품
+#H06-5
+cover|표지
+introduction|소개 / 도입, 전래
+#H06-6
+swimming goggles|물안경
+guarantee|보장하다
+high-quality|고품질의
+brand-new|새 것인
+promotion|판매 촉진
+#H06-7
+contract|계약
+walking distance|도보 거리
+concern|걱정, 염려
+#H06-8
+competition|경연, 대회 / 경쟁
+take part ~|~에 참여하다
+accept|받아들이다
+#H06-9
+exploration|탐사, 탐험
+reservation|예약
+#H06-10
+security camera|보안 카메라
+protect|보호하다, 지키다
+connectivity|연결
+wireless|무선
+detection|감지, 탐지
+attractive|매력적인
+accurate|정확한
+definitely|반드시
+#H06-11
+graduation ceremony|졸업식
+deliver|전달하다
+captain|대표
+brilliant|훌륭한, 멋진
+script|원고
+#H06-12
+business trip|출장
+certainly|분명히, 반드시
+#H06-13
+describe|설명하다, 묘사하다
+wooden|나무로 된
+#H06-14
+soak|적시다
+fall apart|부서지다
+reusable|재사용할 수 있는
+#H06-15
+presentation|발표, 설명
+conflicting|상충되는, 상반되는
+disagreement|의견 차이
+gather|모으다, 수집하다
+reliable|믿을 수 있는
+replace|교체하다
+#H06-16~17
+entrepreneur|사업가, 기업가
+trendy|유행의
+element|요소, 성분
+ignore|무시하다
+coincidence|우연의 일치
+bold|용감한, 대담한
+freshness|신선함
+environmentalism|환경 보호주의
+sustainability|지속가능성
+prosperity|번영
+cooling|냉각
+literal|문자 그대로의
+launch|시작하다, 착수하다
+classification|유형, 분류
+#H06-18
+attendance|출석, 참석
+maximize|극대화하다
+potential|잠재력 / 잠재적인
+concerned|걱정하는
+unapproved|허가되지 않은
+absence|결석
+unjustified|정당하지 않은
+absent|결석한
+disadvantage|불이익, 불리한 점
+#H06-19
+pour|(비가) 마구 쏟아지다
+eagerly|열렬히, 간절히
+hesitation|망설임, 주저함
+envelope|봉투
+anticipate|고대하다, 기대하다
+ashamed|부끄러운
+embarrassed|당황한
+indifferent|무관심한
+#H06-20
+sustainable|지속 가능한
+take into account ~|~을 고려하다
+sector|분야, 부문
+nuclear energy|원자력
+agriculture|농업
+environmental|환경의
+profound|심오한
+industrial revolution|산업혁명
+workplace|직장
+destroy|소멸시키다
+assess|평가하다
+#H06-21
+unfortunate|불행한
+regional|지역의
+speciality|(지역의) 특산물
+corruption|변질, 오염
+norm|규범
+savor|(맛을) 음미하다
+sensibly|현명하게, 분별 있게
+fad|(일시적인) 유행
+nutritionist|영양학자
+lose one’s marbles|분별을 잃다
+utterly|완전히, 아주
+disrupt|지장을 주다
+supply chain|공급망
+vividly|생생하게
+witness|목격하다
+rebirth|부활, 재탄생
+distinctive|독특한
+#H06-22
+advent|출현, 도래
+prediction|전망
+beyond|이상, 능가하는
+mimic|모방하다, 흉내를 내다
+puzzle|어리둥절하게 하다
+executive|경영진, 임원
+automatize|자동화하다
+bump up against ~|~와 우연히 만나다
+impossibility|불가능 (한 것)
+#H06-23
+trunk|(나무의) 몸통
+branch|나뭇가지
+twig|(나무의) 잔가지
+emerge|나오다
+stem from ~|~에 유래하다
+practitioner|종사자, 종업자
+innovation|혁신
+abstract|추출하다, 끌어내다 / 추상적인
+disciplinary|학문의
+boundary|경계
+conception|개념, 관념
+discipline|학문, 학과
+universal|보편적인
+meaningful|의미 있는
+drawback|결점, 문제점
+diversify|다양화하다
+integrate|통합시키다
+concrete|구체적인
+#H06-24
+supplement|추가물 / 보충제
+drift|표류, 떠내려감
+formalize|공식화하다
+punctuation|구두법
+virtually|사실상
+unintelligible|이해할 수 없는
+materialize|(불가사의하게) 나타나다
+continuation|연속, 지속
+driving force|원동력
+evolution|진화, 발전
+#H06-25
+elementary|초보의, 초급의
+reverse|정반대 / 정반대, 역
+#H06-26
+blacksmith|대장장이
+priesthood|사제직
+botany|식물학
+household|가정
+catalogue|목록, 카탈로그
+#H06-27
+compassion|온정 / 연민, 동정심
+qualification|자격
+#H06-28
+lawn chair|(야외용) 접이식 의자
+dispose of ~|~을 처리하다
+beverage|음료
+strictly|엄격히
+ban|금지하다
+#H06-29
+verbal|말의, 언어의
+account|설명, 기술
+questionnaire|설문지
+inventory|목록
+variable|변수 / 변수, 변인
+plague|역병에 걸리게 하다
+distortion|왜곡
+problematic|문제가 있는
+social desirability bias|사회적 바람직성에 의한 편향
+favorable|호의적인
+impression|인상, 느낌 / 인상
+#H06-30
+agreement|합의, 협정
+quota|할당
+restriction|제한, 규제
+export|수출
+prevalent|널리 퍼진
+enact|제정하다
+discriminatory|차별적인
+comply with ~|~을 준수하다
+impose|부과하다 / (세금 등을) 부과하다
+import|수입 / 수입하다
+manufacturer|제조사
+conform|(관습 등에) 따르다
+importer|수입국
+absorb|(비용, 세금 등을) 부담하다 / 흡수하다
+#H06-31
+peculiar|독특한
+strict|엄격한
+prompt|촉발하다, 유발하다
+illustration|실례, 예시
+contaminate|오염시키다
+fertilizer|비료
+pesticide|농약
+shift|전환하다
+cultivation|재배, 경작
+resistance|저항
+neglect|방치
+unity|통일성
+#H06-32
+recovery|복구
+sensitive|민감한, 예민한
+technician|기술자
+fundamentally|근본적으로
+incompetence|무능
+irrational|비이성적인
+stand|견디다
+malfunction|오기능, 기능 이상
+biased|편향된
+#H06-33
+adolescence|청소년기
+encounter|만남, 접촉, 조우
+enrich|풍부하게 하다
+vulnerability|취약성
+creeping|서서히 다가오는
+superiority|우월감
+close off ~|~을 차단하다
+advocate|주장하다
+keptical|회의적인
+dependence|의존 (도)
+obsession|집착
+inferiority|열등감
+misconception|오해
+self-destructive|자멸적인, 자기 파괴적인
+#H06-34
+equality|평등 (함)
+sensitivity|세심함, 민감성
+mathematically|수학적으로
+revolve|돌다
+instrument|도구
+immediately|즉시, 즉각
+fight for ~|~을 위해 싸우다
+found on ~|~에 기초하여 설립하다
+acceptance|수용
+#H06-35
+cab|택시
+intimidating|겁을 주는
+involve|포함하다
+layout|배치
+feat|기술, 묘기
+resource|자원
+cabby|택시 운전사
+issue|발행하다, 발급하다
+spatial|공간의
+#H06-36
+evaluate|평가하다
+concentrate on ~|~에 집중하다
+particular|특정한
+downplay|경시하다
+unintended|의도하지 않은
+consequence|결과
+autoworker|자동차 제조 공장 노동자
+tariff|관세
+steelworker|철강 노동자
+domestic|국내의
+#H06-37
+endemic species|고유종, 토착종
+extinction|멸종
+deprive|빼앗다
+moisture|수분, 습기
+habitat|서식지
+tropical|열대 지방의
+brilliantly|눈부시게
+mountainous|산악의
+extinct|멸종된
+moisture-laden|물기를 포함한, 습기 찬
+#H06-38
+occur|일어나다, 발생하다
+fundamental|근본적인 / 기본의, 본질적인
+manipulation|조작
+manipulate|조작하다, 조종하다
+overstate|과장하다
+correlate|상관관계를 보여주다
+merely|그저, 단순히
+separate|분리하다
+constant|변함없는
+#H06-39
+healthful|건강에 좋은
+non-nutritive|비영양의
+compound|화합물, 혼합물
+the Mediterranean|지중해
+incidence|발생 정도
+surface|표면화되다, 드러나다
+protection|보호
+cell|세포
+#H06-40
+predictable|예측 가능한
+nod|(고개를) 끄덕이다
+proprioceptive|자기 수용의
+psychology|심리학
+initially|처음에
+controversial|논란이 많은
+compelling|설득력 있는, 강력한
+fixate|고정하다
+vertically|수직으로
+horizontally|수평으로
+respond|응답하다
+unconsciously|무의식적으로
+favorably|호의적으로
+instinct|본능
+unfavorably|비판적으로
+irrationally|비이성적으로
+prejudice|편견
+#H06-41~42
+ordinary|보통의, 일상적인
+compete with ~|~와 겨루다
+storehouse|창고
+consequently|결과적으로
+combine together|결합하다
+a sort of ~|일종의 ~
+generic|포괄적인, 총칭의
+merge|병합하다
+extract|추출하다
+routinize|일상화하다
+garbage truck|쓰레기 청소차
+leftover|남은
+repetition|반복
+sharp|예리한
+distort|왜곡하다
+vivid|생생한
+recollection|기억
+#H06-43~45
+severe|가혹한, 혹독한
+struggle|투쟁, 시련
+enviable|선망의 대상이 되는
+defeat|패배
+endure|견디다
+inquire|문의하다, 묻다
+acquaintance|아는 사람, 지인
+undertake|맡다
+restore|회복시키다
+in vain|허사가 되어, 헛되이
+occasion|행사, 때
+applause|박수
+mingle|섞다
+rejoice|크게 기뻐하다
+good deed|선행
+fame|명성
+helplessness|무력감
+impulsively|충동적으로
+beckon|(오라고) 손짓하다
+@7회
+#H07-1
+principal|교장 선생님
+announce|발표하다
+originally|원래
+take place|발생하다, 개최되다
+meaningful|의미 있는
+#H07-2
+freezer|냉동실
+frozen|얼린
+harmful|해로운
+bacteria|세균
+growth|성장
+completely|완전히
+temperature|온도
+constant|일정한
+grocery|식료품
+#H07-3
+wireless|무선의
+convenient|편리한
+accident|사고
+surrounding|주변의
+recognize|인지하다
+react|반응하다
+safety|안전
+#H07-4
+rooftop|옥상
+striped|줄무늬의
+sun umbrella|파라솔, 양산
+shade|그늘
+atmosphere|분위기
+flowerpot|화분
+rug|러그, 카펫
+cozy|아늑한
+unforgettable|잊을 수 없는
+#H07-5
+on track|진행 중인
+go over|점검하다
+location|위치, 장소
+invitation|초대
+pamphlet|팸플릿
+background music|배경 음악
+mood|분위기
+appreciate|감사하다
+#H07-6
+charge|부과하다
+additional|추가의
+#H07-7
+lecture|강연
+material|자료
+impressive|인상적인
+physics|물리학
+volleyball|배구
+injure|부상을 입히다
+#H07-8
+historical|역사적인
+costume|의상
+era|시대
+celebrate|기념하다
+heritage|유산
+registration|등록, 참가
+#H07-9
+neuroscience|신경과학
+competition|대회 / 경쟁
+contestant|참가자
+advance|나아가다, 진출하다
+oral|말의, 구술의
+judge|심사위원
+electronic|전자의
+device|기기
+permit|허용하다
+compete|참가하다, 경쟁하다
+#H07-10
+fish tank|어항
+volume|부피
+automatic|자동의
+feeder|(기계의) 공급 장치
+#H07-11
+recipe|레시피, 조리법
+definitely|분명히
+burn|태우다
+#H07-12
+route|경로
+construction|공사
+traffic|교통
+#H07-13
+experiment|실험
+wrap up|마치다
+come along|되어 가다, 나아가다
+run into|~에 직면하다 [마주치다]
+special effect|특수 효과
+storage room|창고
+#H07-14
+tournament|토너먼트
+fit|잘 맞다
+register|등록하다
+#H07-15
+charity|자선 사업
+flea market|벼룩시장
+upcoming|다가오는
+participate in|~에 참여하다
+wonder|궁금해하다
+attract|끌어들이다
+decorate|꾸미다, 장식하다
+donate|기부하다
+#H07-16~17
+structure|구조물
+function|기능
+protection|보호
+predator|포식자
+pond|연못
+construct|짓다, 건설하다
+shelter|피난처
+transportation|운송, 수송
+trade route|무역로
+species|종
+path|길
+obstacle|장애물
+trap|덫
+weave|엮다, (실 등을) 짜다
+elaborate|정교한
+sticky|끈적한 / 고착된
+capture|포획하다 / 체포하다
+prey|먹잇감
+mate|짝
+branch|나뭇가지
+incredible|놀라운
+damage|피해
+danger|위험
+#H07-18
+coordinator|코디네이터, 중재자
+ideal|이상적인
+accessibility|접근성
+attendee|참석자
+strictly|엄격하게
+handle|처리하다
+procedure|절차
+obtain|얻다
+approval|승인
+eagerly|간절하게
+#H07-19
+clay|점토
+jar|항아리
+hut|오두막, 집
+baobab tree|바오밥나무
+clear|치우다 / 깨끗해지다, 팔리다
+sparkle|반짝이다
+swell|부풀다, 벅차오르다
+ashamed|부끄러운
+disappointed|실망한
+#H07-20
+tactic|전술
+military|군대의
+usage|용어
+strategy|전략
+direct|지휘하다, 총괄하다
+attack|공격하다
+vein|맥, 경향
+impose|부과하다
+nanosecond|나노초 (10억분의 1초)
+finite|유한한
+eliminate|없애다 / 제거하다
+reorient|방향을 바꾸다
+transform|변화시키다
+perspective|관점
+renew|새롭게 하다
+profound|심오한
+burden|짐
+springboard|도약판
+critique|비판
+reflection|성찰
+inner|내부의, 내면의
+#H07-21
+empathy|공감
+make sense|타당하다
+possess|소유하다, 가지다
+publicly|공공연하게
+speculate|추측하다 / 투기하다
+herd|떼, 무리
+wave|흔들다
+fin|지느러미
+knit|짜여진
+reluctant|꺼리는
+empathize|공감하다
+potentially|잠재적으로
+cautious|경계하는 / 조심스러운
+potential|잠재적인
+conflict|경쟁 / 갈등
+#H07-22
+substituting|대체하는
+complementing|보완하는
+villain|악당
+dominance|지배권
+displace|대체하다
+simultaneously|동시에
+automation|자동화
+misplaced|잘못된
+underestimate|과소평가하다
+altogether|완전히
+economist|경제학자
+dismissive|무시하는
+unemployment|실업
+#H07-23
+conceivable|생각할 수 있는
+solar panel|태양광 패널
+collapse|폭락
+maintenance|유지보수
+acre|((단위)) 에이커
+intense|강렬한
+radiation|방사선
+endure|견디다
+care for|~을 돌보다[살피다]
+renewable energy|재생 에너지
+installation|설치
+impractical|비현실적인
+space exploration|우주 탐사
+#H07-24
+continuum|연속선
+descriptor|기술어
+mindlessly|생각 없이
+distinction|구분
+dramatically|극적으로
+marginal|근소한
+arbitrariness|자의성, 독단
+severely|심각하게
+borderline|경계선
+endless|끝없는
+statistician|통계학자
+cognitively|인지적으로
+impaired|어려움[장애]이 있는
+unfold|전개되다, 펼쳐지다
+distinct|분명한
+appropriate|적절한
+myth|미신
+cognitive|인지의
+#H07-25
+conduct|진행하다
+respondent|응답자
+method|방법, 수단
+payment|결제
+exceed|넘어서다
+credit card|신용 카드
+#H07-26
+Jewish|유대인의
+immigrant|이민자
+ecologist|생태학자
+founder|창시자
+doctoral degree|박사 학위
+cellular biology|세포 생물학
+plant physiology|식물 생리학
+demonstrate|설명하다
+nuclear|핵
+vehicle|수단
+#H07-27
+profit|수익금
+designate|지정하다
+yield|양보하다
+wildlife|야생 동물
+#H07-28
+show off|뽐내다
+engineering skill|공학 기술
+load|하중
+#H07-29
+ritual|의식
+connection|연결
+agricultural|농경의
+pre-modern|전근대의
+monitor|관찰하다
+conversely|반대로
+lunar|음력의
+sensible|합리적인
+inevitable|필연적인
+religious|종교적인
+geography|지리
+filter|거르다
+#H07-30
+scholar|학자
+figure|인물
+booster|지지자
+interpersonal|사람 간의
+intergroup|집단 간의
+insensitivity|무감각
+suffering|고통
+competitive|경쟁적인
+threatening|위협적인
+context|맥락, 상황
+prescription|처방
+mentality|사고방식
+dissimilar|다른
+accurately|정확하게
+frustration|좌절
+employ|이용하다
+pursuit|얻음, 추구
+rational|이성적인
+compassion|연민
+moral|도덕적인
+shame|수치심
+#H07-31
+paradoxically|역설적으로
+occasion|경우, 순간
+engaged|몰두한
+risky|위험한
+parasailing|패러세일링
+feel-good|기분 좋게 하는
+chance|우연한
+encounter|만남, 조우
+financial|금전적인
+reward|보상
+plot twist|(줄거리의) 반전
+astonishing|놀라운
+dependence|의존
+vulnerability|취약함
+#H07-32
+strength|장점, 강점
+incentive|유인
+political|정치적인
+negotiation|협상
+preference|선호
+room|여지
+instantaneously|즉각
+optimal|최적의
+motivational|동기의
+denial|부정
+brutal|잔혹한
+hardship|어려움, 고난
+contribute|기여하다
+stabilization|안정화
+#H07-33
+constantly|끊임없이
+debt|빚
+creditor|채권자
+dependency|의존
+addiction|중독
+homeowner|주택 소유자
+property|재산 / 특성
+blow up|폭파하다
+loyalist|로열리스트, 충신
+nickname|별명을 붙이다
+slang|속어, 은어
+ever-changing|변화무쌍한
+invention|발명품
+#H07-34
+photograph|사진
+confine|한정하다
+literal|문자 그대로의
+imply|함축하다 / 의미하다, 암시하다
+interpretation|해석
+advertising|광고
+symbolic|상징적인
+guide|유도하다
+identification|식별
+combine|결합하다
+accurate|정확한
+depth|깊이
+breadth|폭
+tagline|끝맺음말
+remote-control|원격 제어하다
+textual|원문의
+disregard|무시하다
+artistic quality|예술성
+accompany|동반하다
+in isolation|별개로
+#H07-35
+mass|질량
+bend|구부리다, 휘게 하다 / 구부리다
+phenomenon|현상
+gravitational|중력의
+precise|정확한
+orbit|궤도
+solar system|태양계
+observational|관찰의
+disrupt|방해하다
+shift|이동
+#H07-36
+wired|조직된, 연결된
+hierarchy|위계
+make sense of|~을 이해하다
+argument|말다툼
+equivalent|동일한, 상응하는
+regress|되돌아가다
+threat|위협
+inherent|내재한
+cut off|끼어들다
+violate|위반하다
+status|지위
+road rage|운전자의 분노
+kick in|발생하다
+#H07-37
+nail|못
+hammer|망치질하다
+friction|마찰
+stretch|늘이다
+fiber|섬유
+grip|붙잡다
+rip apart|쪼개다
+split|갈라지다, 나뉘다
+loose|극복하다
+#H07-38
+wheat|밀
+petrol|휘발유
+flashy|화려한
+arrogant|거만한
+blow|(돈을) 펑펑 쓰다
+champagne|샴페인
+drought|가뭄
+wheat-growing|밀 생산의
+#H07-39
+metal foil|금속 호일
+mechanical|물리적인
+fold|접다
+cellulose|셀룰로오스
+partially|부분적으로
+snap|꺾다
+permanent|영구적인
+crack|갈라지다
+fall apart|떨어져 나가다
+initial|초기의
+winning|우수한
+combination|조합
+assume|취하다
+hence|이런 이유로
+stiff|뻣뻣한
+#H07-40
+kitten|새끼 고양이
+litter|한 배에서 난 새끼들
+scent|냄새
+offspring|자식, 새끼
+wander|헤매다, 방황하다
+favor|편애하다
+retrieve|되찾다
+distress|조난, 곤경
+vocalization|발성
+resist|거부하다
+rapid|신속한
+rescue|구조
+unwanted|원치 않는
+deceive|속이다
+detect|탐지하다
+distract|산만하게 하다
+#H07-41~42
+pursue|추구하다
+accumulate|축적하다
+storage|저장
+deposition|축적량
+constrain|제한하다
+reserve|비축량
+metabolic|신진대사의
+expense|비용
+accumulation|축적
+rot|썩다, 상하다
+robber|도둑
+expend|소비하다
+convert|전환하다
+fast|금식하다
+prolong|지속하다
+#H07-43~45
+replace A with B|A를 B로 교체하다
+allowance money|용돈
+dealership|판매 대리점
+fund|돈, 자금
+driveway|진입로
+sincerely|진심으로
+thoughtful|사려 깊은
+bow|리본 장식
+beam|빛나다
+envelope|봉투
+stack|다발, 더미
+exclaim|외치다
+@8회
+#H08-1
+public relations (PR)|홍보
+admission|입장
+loyal|충성스러운
+explore|탐구하다
+extensive|대규모의
+collection|수집품
+miss out on|~을 놓치다
+incredible|놀라운
+spread|퍼뜨리다
+#H08-2
+breathe out|내뿜다
+carbon dioxide|이산화탄소
+essential|필수적인
+vibration|진동
+promote|촉진하다
+#H08-3
+nutrient|영양분
+digestive|소화의
+digest|소화하다
+stomach|위장
+stomachache|복통
+discomfort|(신체적으로) 가벼운 통증
+dessert|후식
+informed|정보를 갖고 있는
+#H08-4
+metaverse|메타버스, 가상공간
+virtual|가상의
+avatar|아바타
+#H08-5
+go over ~|~을 점검하다
+relay|계주
+tug-of-war|줄다리기
+manage|관리하다
+equipment|장비
+whistle|호루라기
+rope|줄
+stock|재고
+recruit|모집하다
+handout|유인물
+#H08-6
+recommendation|추천
+silicone|실리콘
+leather|가죽
+wallet|지갑
+protective|보호하는
+durable|지속력 있는
+#H08-7
+submit|제출하다
+landscape|풍경
+scenery|풍경, 경치
+#H08-8
+poetry|시
+poet|시인
+take place|일어나다 / 일어나다, 발생하다 / 발생하다
+#H08-9
+boost|키우다
+shoot|촬영하다
+edit|편집하다
+#H08-10
+white noise|백색 소음
+relax|휴식을 취하다
+appropriate|적절한
+#H08-11
+sign up for ~|~에 가입하다
+renew|갱신하다
+#H08-12
+tumbler|텀블러
+be out of ~|~을 다 써서 없다
+#H08-13
+convenient|편리한
+rehearsal|리허설, 예행연습
+#H08-14
+preparation|준비
+business trip|출장
+look after ~|~를 돌보다
+allergic|알레르기가 있는
+recommend|추천하다
+#H08-15
+performance|공연
+director|감독
+suitable|적절한
+look for ~|~을 찾다
+main character|주인공
+#H08-16~17
+worldwide|세계적으로
+historian|역사학자
+crown|왕위에 앉히다
+invent|발명하다
+architect|건축가
+modern-day|오늘날의
+cinnamon|계피
+spice|향신료
+trade route|무역로
+preserve|보존하다
+ready-made|기성품의
+controversy|논쟁
+newly-invented|새롭게 발명된
+#H08-18
+apply for ~|~에 지원하다
+counselor|상담사
+certification|증명서
+application|지원
+request|요청하다
+extension|연장
+obtain|얻다
+consideration|고려
+#H08-19
+passport control|입국 심사
+inspector|심사관
+window|창구
+model|모범을 보이다
+seriousness|심각성
+uneasy|불안한
+trembling|떨리는
+regulation|규정
+truthfully|정직하게
+against prep ~|~에 반하는 [어긋나는]
+burden|짐, 부담
+vanish|사라지다
+weigh down ~|~을 짓누르다
+comfort|편안함
+#H08-20
+merely|겨우
+convince|설득하다
+senseless|의미 없는
+content|만족하는
+guilt|죄책감
+be subject to ~|~의 영향을 받기 쉽다
+will|의지
+eliminate|제거하다
+refuse|거부하다
+contentment|만족
+accompany|수반하다
+#H08-21
+replicability|반복 가능성
+keenness|예리함, 명민함
+era|시대
+minimize|최소화하다
+variation|변화
+maximize|극대화하다
+consistency|일관성
+shift|변화하다, 이동하다
+repeatability|반복 가능성
+suppress|짓누르다
+profit|이윤
+innovation|혁신
+symphony|교향악단
+conductor|지휘자
+foster|기르다, 조성하다
+scope|범위
+variability|가변성
+forecast|예측하다
+#H08-22
+threatening|위협적인
+barrier|장벽
+lower|낮추다
+disruption|혼란
+fire drill|소방 훈련
+etiquette|에티켓, 예절
+authoritative|공신력 있는
+run riot|마구 날뛰다, 제멋대로 빠르게 퍼지다
+unproven|입증되지 않은
+#H08-23
+react against ~|~에 반(발)하다
+characteristic|특유한
+context|맥락
+purely|순전히
+underlying|근원적인, 기저를 이루는
+strip A of B|a에게서 b를 벗겨내다[없애다]
+represent|나타내다
+misconception|오해
+phenomenon|현상
+#H08-24
+code|규범
+competent|유능한 / 능력 있는
+internalize|내면화하다
+graduall|점차적으로
+criminal|(법적) 형사 범죄의
+sufficient|충분한
+maturity|성숙
+accountable|책임을 지는
+vote|투표하다
+formally|공식적으로
+democratic|민주적인
+boundary|경계
+optimal|최적인
+somewhat|다소
+questionable|의심스러운
+cognition|인지
+democracy|민주주의
+#H08-25
+unpaid|돈을 지불받지 않은, 무급의
+notably|특히
+#H08-26
+zoology|동물학
+instructor|강사
+distinguished|훌륭한, 구별되는
+arctic|북극의
+expedition|탐험
+consultant|컨설턴트
+ecology|생태계
+demonstrate|설명하다
+food chain|먹이사슬
+bureau|부서, 국
+#H08-27
+annual|연례의
+casual|가벼운, 격식 없는
+gathering|모임
+#H08-28
+sustainable|지속 가능한
+inspire|영감을 주다
+fabulous|멋진
+vintage|빈티지의, 구식의
+runway showcase|패션쇼
+#H08-29
+inhabitant|거주자
+orbit|공전하다
+grasp|이해하다
+notion|개념
+revolve|돌다
+perspective|관점
+well-being|행복, 안녕
+account for ~|~을 책임지다
+clarify|명확히 하다
+identify|밝히다
+cooperate on ~|~에 대해 협력하다
+accelerate|가속화하다
+#H08-30
+evolve|진화하다
+tropical|열대의
+region|지역
+ray|광선
+debate|논쟁
+in time|언젠가
+upright|직립으로
+vegetarian|채식의
+territory|영역, 영토
+#H08-31
+unfavorable|불리한
+outraging|분노를 일으키는
+combination|결합
+attribute A to B|a를 b의 탓으로 돌리다
+outcome|결과
+reassure|안심시키다
+deserved|응당한
+externalize|외부화하다
+overestimate|과대평가하다
+#H08-32
+ethnologist|민속학자
+in-depth|심도 있는
+stretch back|거슬러 올라가다
+reproduction|복제
+adjust|조정하다
+plate|판
+origin|기원, 유래
+analyse|분석하다
+constant|일정한, 지속적인
+element|요소
+come up with ~|~을 구상하다
+intuitive|직관적인
+approximate|대략의
+precise|정확한
+mathematical|수학적인
+statistical|통계적인
+height|높이
+waistline|허리선
+unambiguously|분명하게
+scale|척도
+practically|사실상, 거의
+periodic|주기의
+progressive|진보적인
+swiftly|빠르게, 신속하게
+#H08-33
+collective|집단의
+prosperity|부, 번영
+skyrocket|급증하다
+technological|기술의
+progress|진보, 발전
+wealthy|부유한
+settle on[upon] ~|~을 채택하다
+inequality|불평등
+strain|긴장, 부담
+immense|막대한
+unemployment|실업
+threaten|위협하다
+radical|급진적인
+break down|무너지다
+investment|투자
+#H08-34
+implicit|암시적인
+explicit|명시적인
+mastery|숙달
+interfere|방해하다
+autopilot|자동 조종
+diver|다이버
+spin|돌다, 회전하다
+route|방법, 방향
+struggle|고전하다 / 고생하다
+detail-oriented|꼼꼼한
+fundamental|기본
+#H08-35
+minimal|최소한의
+processing|가공
+flavor|풍미
+artificial|인공적인
+flavoring|향료
+additive|첨가물
+sensitive|민감한
+anti-oxidant|항산화물질
+milling|제분
+cereal|곡물
+harsh|가혹한
+dramatically|극적으로
+grain|곡물
+rich|풍부한
+micronutrient|미량 영양소
+fiber|섬유질
+wholemeal|통밀로 된
+fertilizer|비료
+spoilage|손상
+density|밀도
+foodstuff|식품, 식량
+#H08-36
+competence|능력
+cluster|무리, 모임
+brilliant|훌륭한
+superb|뛰어난
+gourmet|미식(가)
+screw up|망치다
+uncomfortable|불편한
+unapproachable|접근할 수 없는
+superhuman|초인간적인
+paradoxical|역설적인
+#H08-37
+computational|컴퓨터를 사용하는
+algorithm|알고리즘
+embody|구현하다
+computation|계산
+bother|성가시게 하다
+worthwhile|가치 있는
+internal|내부의
+prescriptive|규정하는
+assign A to B|a를 b에 부여하다
+waggle|상하로 움직임
+honeybee|꿀벌
+convey|전달하다
+hive|벌집
+nectar|꿀
+stylize|양식화하다
+#H08-38
+viral|바이러스성의
+behavioral|행동의
+proximity|근접성
+infect|감염시키다
+excessively|과도하게
+visibility|가시성
+inhibit|억제하다
+infectious|전염성의
+panel|판넬, 판
+stimulate|자극하다
+installation|설치
+visibly|눈에 띄게
+#H08-39
+profound|깊은
+unconsciousness|무의식
+dramatic|급격한
+hibernate|동면하다
+neurological|신경학적인
+metabolic|신진대사의
+conventional|전형적인
+wintry|겨울의
+awaken|깨우다
+accurately|정확하게
+#H08-40
+psychologist|심리학자
+vary|다르다
+distress|곤경
+kindergarten|유치원
+reverse|뒤바뀌다
+embarrassed|창피한, 당황한
+overreact|과잉 반응하다
+openly|공공연하게
+deliberately|의도적으로
+poker face|무표정한 얼굴
+#H08-41~42
+question|의문을 제기하다
+authority|권위, 권한
+figure|인물
+socialization|사회화
+noncontroversial|논쟁의 여지가 없는
+spontaneously|즉흥적으로
+unquestioningly|의심 없이
+persist|지속하다
+dismiss|해산시키다
+yell|고함치다
+bothering|성가신
+meaningless|의미 없는
+irritating|짜증나는
+time-pressed|시간에 쫓기는
+morality|도덕성
+crucial|중요한
+#H08-43~45
+with respect to ~|~에 관하여
+tease|괴롭히다
+frown upon ~|~에 눈살을 찌푸리다
+unsympathetic|인정 없는
+caring|친절한, 보살피는
+outline|윤곽
+embark on ~|~을 착수하다 [시작하다]
+imaginative|상상의
+lay the groundwork|토대를 마련하다
+agency|회사, 대행사
+@9회
+#H09-1
+student council|학생회
+recruit|모집하다
+extracurricular|정규 과목 이외의
+participation|참여, 참가
+#H09-2
+cracked|금이 간, 갈라진
+accidentally|뜻하지 않게
+immediately|즉시, 즉각
+crack|(무엇이 갈라져 생긴) 금
+repair|수리하다
+#H09-3
+scientific|과학의
+advisor|고문, 조언자
+entertaining|재미있는, 흥미로운
+expertise|전문적 지식
+natural disaster|자연재해
+expert|전문가
+finding|결과, 발견 / 결과
+#H09-4
+rearrange|재배치하다
+stripe-patterned|줄무늬
+supply|저장품
+#H09-5
+improve|개선되다, 나아지다
+donate|기부하다
+garage|차고
+#H09-6
+reserve|예약하다
+outdoor|야외의
+necessary|필요한
+confirm|확인하다
+#H09-7
+renovate|보수하다, 개조하다
+run out of ~|~을 다 써버리다
+ingredient|재료
+disappointed|실망한
+reservation|예약
+#H09-8
+advertisement|광고
+organize|정리하다
+reasonable|합리적인
+sign up for ~|~을 등록하다
+#H09-9
+annual|연례의
+split|나누다
+contestant|(대회의) 참가자
+experienced|경험이 있는, 능숙한
+establish|설립하다, 수립하다
+release|발표하다, 출시하다
+#H09-10
+electric|전기의
+beverage|음료
+capacity|용량
+appropriate|적절한
+temperature|온도
+#H09-11
+registration|등록
+put up ~|~을 게시하다
+participate in ~|~에 참가하다
+#H09-12
+poetry|시, 시가
+apply for ~|~에 지원하다
+recommend|추천하다
+#H09-13
+throw away ~|~을 버리다
+empty|빈
+bamboo|대나무
+separate|분리하다
+artwork|예술작품
+#H09-14
+on sale|판매되는, 할인 중인
+swollen|부어오른
+exchange|교환하다
+#H09-15
+formal|격식을 차린
+budget|예산, 비용
+dress code|복장 규정
+refund|환불
+upcoming|다가오는
+#H09-16~17
+vary|서로 다르다
+newlywed|신혼부부
+log|통나무
+cope with ~|~에 대처하다
+expense|돈, 비용
+gratitude|고마움, 감사
+reminder|상기시키는 것
+support|지지, 지원
+wedding reception|결혼식 피로연
+#H09-18
+occur|발생하다
+halfway|중간에
+unaware of ~|~을 알지 못하는
+ignore|무시하다
+improvement|개선
+#H09-19
+desperate|필사적인
+border on ~|거의 ~에 달하다
+irritation|짜증
+bother|신경쓰이게 하다
+trivial|하찮은, 사소한
+inscribe|(이름 등을) 새기다
+purchase|구입한 것
+ashamed|부끄러운
+indifferent|무관심한
+#H09-20
+psychologist|심리학자
+empathize|공감하다
+point of view|관점
+exhibit|보이다, 드러내다
+trait|특성
+acceptable|용인되는
+unreliability|신뢰할 수 없음
+#H09-21
+suspect|짐작하다
+emerge|나타나다
+victorious|우세한
+infect|감염시키다
+oak|오크(떡갈나무·참나무 따위의 총칭)
+maple|단풍나무
+fir|전나무
+sprout|싹이 나다
+dependent|의존하는
+stable|안정적인
+underground|지하에
+complete|완전한
+collapse|붕괴
+dominate|우세하다
+invasion|침입
+dominance|지배, 우위
+stability|안정성
+regenerate|재건하다
+territory|영역, 지역
+occupy|(공간 등을) 차지하다
+#H09-22
+extent|정도, 크기
+unwind|긴장을 풀다
+fantasize|상상하다
+energize|활기를 북돋우다
+inevitable|피할 수 없는
+undercut|약화시키다
+temporary|일시적인
+inactivity|비활동, 정지
+#H09-23
+biology|생물학
+biological|생물학의
+anthropologist|인류학자
+it stands to reason ~|~은 당연하다
+consequence|결과
+outsourcing|아웃소싱
+corporation|기업
+exclusive|독점적인, 배타적인
+responsibility|책임(감)
+conflict|갈등
+dynamic|역학
+be bound to ~|~하게 마련이다
+spark|촉발하다
+household|가정
+invest|투자하다
+pursuit|일, 취미
+substantially|상당히, 많이
+commercial|상업적인
+dietary|식의 요법의
+domestic|가정의
+#H09-24
+political|정치적인
+mindful|유념하는
+deserve ~|~을 받을 만하다
+construction|건설
+genuinely|진심으로
+corporate|기업의
+embrace|받아들이다
+sustainable|지속 가능한
+green|환경 친화적인
+consciously|의식적으로
+voter|유권자, 투표자
+#H09-25
+respondent|응답자
+decrease|감소
+#H09-26
+astronomy|천문학
+origin|기원
+manuscript|원고
+assistant|조수
+passionately|열성적으로
+publication|출판물
+#H09-27
+virtual|가상의
+athletic|체육의, 경기의
+entry|출품작
+#H09-28
+back-to-school|신학기의
+requirement|요건
+resident|거주민
+valid|유효한
+guardian|보호자
+#H09-29
+stream|흐름
+carbon footprint|탄소 발자국
+judgement|판단
+caution|경고
+encourage|격려하다, 조장하다
+manufacturer|제조업자, 제조사
+consume|소비하다
+toxic|유독한
+perishable|잘 상하는
+non-perishable|잘 부패하지 않는
+#H09-30
+wear off|차츰 사라지다
+liver|간
+degrade|분해하다
+genetics|유전적 특징
+bloodstream|혈류
+fall fast asleep|곤히 잠들다
+midnight|자정
+eliminate|제거하다
+insensitive|둔감한
+clearance|없애기, 정리
+sleep-disrupting|수면 붕괴
+#H09-31
+rebel|반역자, 반항자
+alternative|대안
+persuader|설득자
+reject|거부하다
+independence|독립(성)
+uniqueness|독특성, 유일성
+trick|속이다
+independently|독자적으로
+mainstream|주류, 대세
+loyalty|충성(심)
+reversal|반전
+imitation|모방
+repetition|반복
+conformity|순응
+collaboration|협동
+#H09-32
+abstract|추상적인
+complex|복잡한
+fictional|허구의
+creator|제작자
+speculate|추측하다 / 사색하다
+plot|줄거리
+considerable|상당한
+with ease|쉽게
+abstraction|관념, 추상적 개념
+reflection|반영
+unrealistic|비현실적인
+desire|욕망
+demonstrate|보여주다
+framework|틀, 뼈대
+indicate|나타내다
+unnecessary|불필요한
+#H09-33
+specifically|구체적으로 말하면
+threat|위협
+insect|곤충
+evolve|진화시키다
+vocalization|발성
+scale|비늘
+acoustic|음향의
+absorb|흡수하다
+emit|방출하다
+fierce|격렬한, 맹렬한
+scarce|부족한
+sensory|감각의 / 감각적인
+wildlife|야생동물
+adapt|적응하다
+absent|부재의, 없는
+#H09-34
+sort|분류하다
+inflow|유입
+overwhelming|압도적인
+chaos|혼란
+enormous|엄청난
+impression|인상
+usable|사용 가능한
+stock|저장품
+expectancy|예상
+accomplish|수행하다
+irrelevant|무관한
+contradiction|모순
+fraction|일부, 부분
+favor|호의를 보이다
+steady|지속적인
+elimination|제거
+external|외부의
+memory capacity|기억 용량
+determine|결정하다
+accuracy|정확성
+incoming|유입되는
+facilitate|촉진하다
+chaotic|혼란스러운
+#H09-35
+democracy|민주주의
+thrive|번성하다
+prosper|번영하다
+remarkably|현저하게 / 놀랍도록
+millennium|천 년
+assess|가늠하다, 평가하다
+substantial|상당한
+striking|눈에 띄는, 두드러진
+revenue|세입
+awfully|엄청나게
+medieval|중세의
+emperor|황제
+extract|얻어내다
+exception|예외
+city-state|도시 국가
+#H09-36
+compete|경쟁하다
+variety|다양성
+vision|상상, 환상
+structure|구조
+outcome|결과
+misconception|오해
+account for ~|~을 설명하다
+advertise|광고하다
+competitor|경쟁자
+differentiate|구별하다
+temptation|유혹
+#H09-37
+innovative|혁신적인
+impressive|인상적인
+auditorium|강당
+interlock|서로 맞물리다
+behave|행동하다, 작동하다
+blindly|무턱대고
+instinctively|본능적으로, 무의식적으로
+refined|정제된
+sensibility|감수성
+criterion|기준
+lightweight|가벼운, 경량의
+#H09-38
+merely|단지
+adaptive|적응할 수 있는
+economize|절약하다
+resource|자원
+shift|이동하다 / 바뀌다
+analysis|분석
+nuance|미묘한 차이
+at hand|당면한
+higher-thinking|고차원적 사고
+automatic|자동적인
+reflexive|반사적인
+#H09-39
+noteworthy|주목할 만한
+engagement|몰입
+theoretical|이론적인
+standpoint|관점
+driver|동인(動因)
+manipulat|조작하다, 조종하다
+camp|분야, 진영, 견해
+constructive|건설적인
+exceed|넘어서다, 능가하다
+expectation|기대, 예상
+ambition|포부
+meaningful|의미 있는
+evident|명백한
+#H09-40
+motivation|동기
+terrorist attack|테러 공격
+assistance|도움
+discomfort|불편
+initial|초기의
+discharge|해소하다, 해방시키다
+struggle|고군분투하다 / 분투하다, 고투하다
+self-centered|자기 중심의
+sustain|지속하다
+decline|감소
+maximization|극대화
+indirect|간접적인
+variation|변화
+reduction|감소
+#H09-41~42
+unusual|흔치 않은, 드문
+spread|퍼지다, 보급되다
+accumulate|축적하다, 모으다
+norm|규범, 일반적인 것
+perception|인식, 지각
+advent|도래, 출현
+printing press|인쇄기
+literacy|글을 읽고 쓸 줄 아는 능력
+oral|구두의
+fade|서서히 사라지다
+signify|의미하다, 뜻하다
+chronological|연대순의
+biological age|생물학적 연령
+stereotype|고정 관념
+unnoticeable|눈에 띄지 않는
+ongoing|계속 진행 중인
+generational|세대 간의
+depend on ~|~에 달려 있다
+#H09-43~45
+insurance|보험
+lively|활기찬
+adoption|입양
+racial|인종의
+rejection|거부
+independent|독립적인
+richness|풍요로움
+intention|의도, 의사
+rage|몹시 화를 내다
+ungrateful|배은망덕한
+unmanly|남자답지 못한
+confusion|혼란
+resolve|단호한 결심
+firm|확고한
+flourishing|번영하는
+fundraising|모금
+stepping stone|디딤돌
+orphan|고아가 되게 하다
+disown|의절하다
+@10회
+#H10-1
+mainly|주로
+for ages|오랫동안
+packed|(특히 사람들이) 꽉 찬
+parking lot|주차장
+overcrowding|만원, 혼잡
+considerate|사려 깊은
+cooperation|협조
+#H10-2
+toothbrush|칫솔
+wear out|(낡아서) 닳게 하다
+aggressive|적극적인, 공격적인
+management|관리
+end up -ing|결국 (어떤 처지에) 처하게 되다
+wear down|닳게 하다
+sensitive|예민한, 민감한
+damage|손상
+#H10-3
+investment|투자
+jackpot|거액의 금액, 대박
+overnight|하룻밤 동안, 갑자기
+spread|펼치다, 분산하다
+predict|예측하다
+prepare|준비하다
+commercial|광고
+break|휴식
+#H10-4
+sustainability|지속 가능성
+recycled|재활용된
+on display|전시된
+contain|담고 있다, 보유하다
+jug|항아리, 단지
+disposable|일회용의
+#H10-5
+around the corner|목전에 있는, 코앞에 와 있는
+discussion|토론
+community|공동체
+gather|모으다
+application|지원서
+sign up|~에 등록하다
+expect|기대하다, 예상하다
+auditorium|강당
+#H10-6
+cost|비용이 들다
+capture|포착하다
+discount|할인
+#H10-7
+literature|문학
+owe|신세를 지다
+babysit|아이를 돌보다
+editor in chief|편집장
+#H10-8
+brochure|책자
+instructor|강사
+specialist|전문가
+#H10-9
+dazzling|현란한
+noise|소음
+wireless|무선의
+select|선택하다
+participate|참여하다
+purchase|구매하다
+#H10-10
+wrist|손목
+material|재료
+cotton|솜
+option|선택
+quality|질
+leather|가죽
+#H10-11
+fancy|멋진, 화려한
+vintage|빈티지의
+#H10-12
+tough|힘든
+definitely|분명히
+breeze|산들바람
+breathtaking|숨막히는
+twist one’s ankle|발목을 접질리다
+#H10-13
+occasionally|때때로, 종종
+give up|포기하다
+encourage|격려하다
+terrific|아주 좋은
+recruit|모집하다
+sweaty|땀에 젖은
+beyond one’s limits|~의 한계를 넘어서는
+#H10-14
+effort|노력
+upcoming|다가오는
+final|결승전
+stand|관중석
+apology|사과
+#H10-15
+immediately|즉시
+apologize|사과하다
+compensation|보상
+replace|교체하다
+refund|환불
+#H10-16~17
+waste|낭비
+social|사회적인
+language|언어
+express|표현하다
+self-control|자기 통제
+slide|미끄럼틀
+cut in|끼어들다
+empathy|공감
+in one’s shoes|~의 입장에서
+point of view|관점
+improve|향상시키다
+get along with|~와 잘 지내다
+developmental|발달상의
+#H10-18
+immediate|즉각적인
+consideration|고려
+apparent|분명한
+budget|예산
+adjustment|조정
+modification|수정 사항
+wage|임금
+allocation|배당
+expense|경비, 비용
+attachment|부속물, 첨부물
+#H10-19
+unexpected|예상치 못한
+unfold|(어떤 내용이 서서히) 펼쳐지다
+receptionist|접수 담당자
+deliberately|신중하게
+misspelling|오타, 잘못된 철자
+ease|편안함
+proceed|진행하다
+fulfilled|성취감을 느끼는
+stir|마음을 움직이게 하다
+exhausted|지친
+#H10-20
+mathematically|수학적으로
+literate|문해력 있는
+critically|비판적으로
+bearing|관련, 영향
+complex|복잡한
+interdisciplinary|범교과적인 (여러 학문 분야가 관련된)
+mirror|비추다, 반영하다
+innovative|혁신적인
+quantify|수량화하다
+measure|측정하다
+estimate|추산하다 / 추정하다
+classify|분류하다
+conjecture|추측하다
+justify|근거를 제시하다
+prove|증명하다
+generalize|일반화하다
+qualitatively|질적으로
+context|맥락
+explicitly|명시적으로
+#H10-21
+stingy|인색한
+delight in|~을 즐기다
+generosity|관대함
+booster|촉진제
+praiseworthy|칭찬할만한 점이 있는
+philosopher|철학자
+virtue|미덕
+nontypical|비전형적인
+impulse|충동
+instant|즉각적인
+impulsive|충동적인
+deed|행위, 행동
+reputation|명성
+insincere|진실하지 않은
+goodwill|선의
+impress|감명을 주다
+frequency|빈도
+shortcut|지름길
+trait|(성격적) 특성
+acquire|획득하다 / 얻다
+inborn|타고난
+#H10-22
+determine|측정하다
+mass|질량
+balance|저울
+complicated|복잡한
+distant|먼
+roughly|대략적으로
+instance|사례
+calculate|계산하다
+quantity|수치
+equation|방정식
+unmediated|중재되지 않은
+estimation|측정
+independently|독립적으로
+existing|존재하는
+property|속성, 특성
+magnitude|크기
+background|배경
+#H10-23
+neuroscience|신경 과학, 뇌 과학
+strive for|~을 추구하다
+homeostasis|항상성
+compensatory|보상의
+cushion|완화시키다
+reliant|의존하는
+correspondingly|상응하여
+psychiatrist|정신과 의사
+miserable|비참한
+neutral|중립적인
+interplay|상호 작용
+disruption|방해, 지장
+counteraction|중화 작용
+overflow|범람
+induce|유도하다
+ignorance|무지
+#H10-24
+masterfully|노련하게
+sow|씨를 뿌리다
+adequacy|적절성
+itch|욕구, 가려움
+revolutionize|변혁을 일으키다
+utter|(강조의 의미로) 완전한 [순전한]
+blur|흐릿하게 만들다
+ceaseless|끊임없는
+temptation|매력
+compelling|강력한
+manipulative|조종하는
+#H10-25
+respectively|각각
+surpass|능가하다, 뛰어넘다
+anticipate|예상하다
+exceed|초과하다
+project|예상하다, 추정하다
+#H10-26
+immigrant|이민자
+adopt|채택하다
+moderate|온건한
+retirement|은퇴
+advocate|지지하다, 옹호하다
+#H10-27
+barefoot|맨발로
+confirmation|확정
+souvenir|기념품
+designate|지정하다
+emergency|긴급 상황
+#H10-28
+employee|직원
+consultant|상담가
+#H10-29
+conditioned|조건부의
+associate|연관 짓다
+obviously|명백히
+unpleasant|불쾌한
+cancer|암
+#H10-30
+equator|적도
+temperate|(기후가) 온화한 [온대의]
+define|정의하다
+trigger|촉발시키다
+reluctant|꺼리는
+breed|번식하다
+incapable|할 수 없는
+reproductive|번식의
+shrink|줄다
+exception|예외
+initiate|시작하다
+exceptionally|유난히, 특별히
+successive|잇따른
+#H10-31
+hinder|방해하다
+unawareness|알아채지 못함, 모름
+identify|식별하다
+compulsory|강제적인
+simplify|평이하게 하다 / 단순화하다
+investigation|조사
+equipment|기구
+vital|필수적인
+applicable|해당되는, 적용되는
+alternative|대안의
+persistence|끈기, 지속
+distribution|분배
+integration|통합
+#H10-32
+translator|번역가
+interpretation|해석
+dialogue|대화
+set about|~을 시작하다
+draw on|~을 이용하다
+consists of|구성되다
+linguistic|언어적인
+blank page|백지
+imprison|가두다
+#H10-33
+logically|논리적으로
+consistent|일관성 있는 / 일관적인
+neatly|깔끔하게
+productive|생산적인
+resemblance|유사성
+consequently|결론적으로
+qualify|자격을 주다
+figure out|이해하다
+border|경계
+flexible|유연한
+boundary|경계
+attempt|시도하다
+exceptional|특이한, 예외적인
+forum|토론의 장
+expansive|광범위한
+accommodate|수용하다
+distinct|별개의
+separation|분리, 단절
+#H10-34
+perception|감지
+principle|원리
+detect|감지하다
+distinguish|구별하다
+observation|관찰
+variation|변형
+thoroughly|대단히, 철저히
+#H10-35
+benefit|이익을 얻다
+common resource|공동자원
+traffic jam|교통 체증
+overuse|과도한 사용
+tragedy|비극
+expand|확장하다
+dynamic|역학
+infinite|무한한
+destruction|파괴
+degeneration|퇴보
+regenerate|재생산하다
+#H10-36
+theoretically|이론적으로
+capacity|수용력
+theoretical|이론상의
+associate A with B|A와 B를 관련시키다
+maintain|유지하다
+underlying|근본적인
+visualization|시각화
+diverse|다양한
+circumstance|상황
+contextual|상황적인
+optimize|최적화하다
+unnecessary|불필요한
+facilitate|돕다, 촉진하다
+cognitive|인지의 / 인지적인
+#H10-37
+explanatory|설명하기 위한
+experimental|실험의
+predictable|예측 가능한
+neglect|무시하다
+contribution|기여
+interpretive|해석상의
+straightforward|단순한, 명백한
+blind|눈을 멀게 하다
+limitation|한계
+construct|구축하다
+framework|틀
+systematically|체계적으로
+storyline|줄거리
+conceal|감추다
+element|요소
+#H10-38
+questioning|질의, 심문, 의문
+authority|권위
+arrangement|합의
+encounter|마주하다
+contrary|상반된
+theorist|이론가
+solitary|고독한
+counter|반박하다
+detachment|단절
+appreciation|인식, 인정
+complexity|복잡성
+passivity|수동성
+acceptance|수용
+credit|믿다
+identification|동일시
+division|경계
+fellowship|동료 의식
+keen|열정적인, 열렬한
+injustice|불의
+progressive|진보적인
+slavery|노예제
+#H10-39
+mutual|상호 간의
+affection|애정
+morally|도덕적으로
+instinct|본능
+morality|도덕
+liberty|자유
+sovereign|(국가 내에서) 최고 권력을 지닌
+emerge|출현하다
+antisocial|반사회적인
+assemble|모으다
+drive|추진력
+#H10-40
+phenomenology|현상학
+participant|참여자
+depict|묘사하다
+symbolic|인식하다
+imply|함의하다, 암시하다
+association|연관성
+intense|강렬한
+diminished|줄어든
+#H10-41~42
+genome|게놈 (세포나 생명체의 유전자 총체)
+accumulate|쌓다
+alteration|변화
+mutation|돌연변이
+accelerate|가속화하다
+noticeable|뚜렷한
+readability|가독성
+multiply|증식하다
+lineage|혈통, 계보
+inherit|물려받다
+radical|급진적인
+irresolvable|해결할 수 없는
+incompetent|무능한
+#H10-43~45
+satisfying|만족스러운
+embrace|맞이하다
+unpredictable|예측불가의
+ruin|망치다
+in haste|급하게
+furiously|열성적으로
+browse|뒤적거리다
+@11회
+#H11-1
+inform|알리다
+operate|운영하다
+temporary|일시의
+parking lot|주차장
+convenience|편의
+entrance|출입구
+commercial|광고 방송
+#H11-2
+consume|섭취하다
+beneficial|유익한
+aid|돕다
+management|관리
+nutrient|영양소 / 영양분
+absorb|흡수하다
+improve|개선하다
+#H11-3
+lecture|강의, 교육
+degre|분해되다, 분해하다 / 저하시키다
+landfill|매립지
+recycle|재활용하다
+overcome|극복하다
+crisis|위기
+tumbler|텀블러
+carbon footprint|탄소 발자국
+#H11-4
+chimney|굴뚝
+roof|지붕
+star-shaped|별 모양의
+stripe-patterned|줄무늬의
+welcoming|(심적으로) 따뜻한
+suit|맞다, 적절하다
+touched|감동한
+#H11-5
+promotion|홍보
+newcomer|신입생
+participate|참여하다
+insert|삽입하다
+subtitle|자막
+background music|배경 음악
+collection|수집, 모음
+#H11-6
+mission ticket|입장권
+exhibition|전시
+royal|왕실의
+discount|할인
+confirm|확인하다
+#H11-7
+complete|완료하다 / 완수하다
+pain|통증
+concerned|걱정하는
+#H11-8
+yearly|연간의
+theme|주제
+special effect|특수효과
+glow|빛나다
+spectacular|장관인
+reservation|예매
+#H11-9
+pop-up store|임시 매장
+purchase|구매하다
+include|포함하다
+#H11-10
+equipment|장비
+in stock|재고가 있는
+budget|예산
+material|소재 / 재료
+preference|선호
+bamboo|대나무
+foldable|접을 수 있는
+backpack|배낭
+#H11-11
+artistic|예술적인
+calligraphy|서예
+handwriting|손 글씨
+#H11-12
+rental|대여
+app (= application)|앱, 어플리케이션
+work on ~|~에 착수하다
+#H11-13
+organize|정리하다
+closet|옷장
+brand new|완전히 새로운
+second-hand|중고의
+post|게시하다
+auction|경매
+#H11-14
+preparation|준비
+delay|연기하다
+facility|시설 / 시설, 설비
+look forward to ~|~을 학수고대하다
+awful|끔찍한
+wonder|놀랄 만한 것
+#H11-15
+caffeinated|카페인이 든
+beverage|음료
+concentration|집중력
+boost|향상시키다 / 높이다
+enhance|향상시키다
+meditation|명상
+separate|분리하다
+#H11-16~17
+previously|이전에
+figure|인물
+honor|기리다
+colonization|식민지화
+hub|중심축
+domestic|국내의
+gateway|관문
+pioneer|개척자
+conveniently|편리하게
+futuristic|선진적인
+transfer|환승
+#H11-18
+ongoing|지속되는
+disrupt|방해하다
+struggle|애를 먹다 / 투쟁하다
+bounce|튀기다
+restrict|제한하다
+appreciate|감사하다
+assistance|도움, 협조
+#H11-19
+stump|그루터기
+rite|의례
+tribe|부족
+blindfold|눈가리개
+dre|두려움
+regain|되찾다
+stability|안정
+panic|겁에 질리게 하다
+vanish|사라지다
+doubtful|의구심이 드는
+ashamed|수치스러운
+#H11-20
+agriculture|농업
+fertilize|비료 주다
+pest|해충
+distribute|분배하다
+civilization|문명
+stable|안정적인
+supply|공급
+vital|중요한
+numerous|수많은
+scarcity|부족
+degration|저하
+biodiversity|생물 다양성
+sustainable|지속 가능한
+ensure|보장하다
+#H11-21
+aesthetics|미학
+engage with ~|~에 참여하다
+vehicle|매개체
+contend with ~|~와 싸우다
+masterpiece|걸작
+heartbreaking|가슴 아픈
+racism|인종차별
+discrimination|차별
+pursuit|추구
+psychological|심리적인
+enlighten|이해시키다
+absoluteness|절대성
+conceal|숨기다
+#H11-22
+significance|중요성
+measurement|측정
+peak|최고점
+stroke|치는 소리
+contribute|기여하다
+commerce|상업
+interaction|상호 작용
+transaction|거래
+retailer|소매업자
+wholesaler|도매업자
+allocate|분배하다
+resource|자원
+#H11-23
+vertisement|설득하다
+persue|유모차
+baby carriage|전환점
+turning point|위장하다
+disguise|성취하다
+accomplish|논리
+logic|설득력 있는
+persuasive|혁신적인
+innovative|물질주의
+materialism|배치
+#H11-24
+hazard|위험
+deception|속임수
+vulnerable|취약한
+companion|친구
+fool|속이다
+cognitive|인지의
+deficit|결함
+cartoonish|만화같은
+synthetic|인조의
+unsophisticated|순수한
+uncanny|불쾌한
+recipient|수용자
+dignity|존엄성
+surpass|능가하다
+#H11-25
+targeted|표적이 된
+respondent|응답자
+intrusive|침해적인
+inappropriate|부적절한
+#H11-26
+prominence|명성
+promote|장려하다
+charitable|자선의
+belong to ~|~에 속하다
+Great Depression|대공황
+merge with ~|~와 합병하다
+thrive|번창하다
+continually|지속적으로
+improvement|개선
+#H11-27
+instruction|강습
+qualified|자격을 갖춘
+fundamental|기본의
+registration|등록
+available|유효한 / 이용할 수 있는
+#H11-28
+submission|제출
+plain paper|백지
+participation|참여
+#H11-29
+protein|단백질
+crucial|중요한
+carbohydrate|탄수화물
+molecule|분자
+gut|장
+bodily fluid|체액
+overlo|과다
+aching joint|관절통
+dementia|치매
+infertility|불임
+eliminate|제거하다
+hypothesis|가설
+dopaminergic|도파민 작용성의
+#H11-30
+privacy|사생활
+justify|정당화하다
+expand|확장하다
+enact|법률을 제정하다
+permission|허가
+reconsideration|재고
+re-affirm|재확인하다
+distinction|구별 / 구분
+automatically|자동적으로
+consent|동의
+#H11-31
+coincidence|우연
+statistically|통계적으로
+irrational|비이성적인
+glorious|영광스러운
+obedience|순응
+phrase|표현하다
+intervention|개입
+occurrence|발생
+methodical|체계적인
+divine|신적인
+inspiration|영감
+excuse|핑계
+ignorance|무지
+flexibility|유연성
+satisfaction|만족
+exaggeration|과장
+#H11-32
+subsequent|이후의
+external|외부의 / 외부적인
+integrate into ~|~에 통합하다
+encode|부호화하다
+validity|유효성
+explicit|명시적인
+unconscious|무의식적인
+interference|방해
+recall|상기
+#H11-33
+correlation|상관관계
+relatively|비교적으로
+causality|인과관계
+statistician|통계학자
+analysis|분석
+defect|결함
+enthusiast|애호가
+illuminate|설명하다
+mathematicall|수학적으로
+framework|틀, 체제
+hold off ~|~을 미루다(시작하지 않다)
+#H11-34
+life span|수명
+starvation|굶주림
+predator|포식자
+internal|내부적인
+genetic|유전의
+flee|도망치다
+extent|정도
+coexist|공존하다
+#H11-35
+moral|도덕의
+excellence|우수성
+repetition|반복
+innate|선천적인
+component|요소
+thereabouts|그 무렵에
+rotation|회전
+stabilize|안정시키다
+optimistic|낙관적인
+#H11-36
+accidental|우연한
+inhabit|서식하다
+fluctuation|변화
+shrink|줄어들다
+notable|두드러지는
+overheat|과열되다
+chamois ((((羚羊)))|((영양((羚羊)류)) 샤모아
+#H11-37
+shortcut|지름길
+reuseable|재사용 가능한
+ordinary|일반적인
+convert|변환하다
+fitting|적절한
+conventional|기존의
+element|요소
+#H11-38
+reexamine|재검토하다
+stereotype|고정 관념
+hold true|진실이다
+introverted|내향적인
+presumption|억측
+extrovert|외향적인 사람
+split into ~|~로 분열하다
+introvert|내향적인 사람
+executive|임원
+extroverted|외향적인
+introversion|내향성
+be of service to ~|~에게 도움이 되다
+empower|힘을 주다
+servant|봉사자
+here to ~|~을 고수하다
+shine a light on ~|~에 빛을 비추다
+ultimately|궁극적으로
+pay off|결실을 맺다
+#H11-39
+imprecision|부정확성
+messiness|번잡함
+shortcoming|단점
+precisely|정밀하게
+quantum mechanics|양자 역학
+comprehensive|포괄적인
+humankind|인류
+flawlessly|완벽하게
+precision-oriented|정확성을 지향하는
+treoff|거래
+#H11-40
+laboratory|실험실
+demonstrate|증명하다
+contributor|기여자
+reputation|평판
+perceive|인식하다
+trustworthy|신뢰할 수있는
+status|지위
+uncooperative|비협조적인
+verbal|언어적인
+generosity|관대함
+hostility|적개심
+humiliation|굴욕
+hospitality|환대
+tolerance|인내심
+#H11-41~42
+doer|행위자
+decidedly|분명히
+passive|수동적인
+reinforce|강화하다
+afford|제공하다
+approval|호응
+incorporate|포함하다
+sing-along activity|함께 노래 부르기 활동
+clap|박수를 치다
+engagement|참여
+glimpse|흘끗 봄
+perspective|관점
+biographical|전기(傳記)의
+significant|중요한
+composer|작곡가
+insight|통찰력
+metaphorically|비유적으로
+expressive|표현적인
+divide|분리
+composition|작곡
+#H11-43~45
+conflict|갈등
+argument|논쟁
+explode|폭발하다
+carpenter|목수
+awkwardly|어색하게
+isolation|고립
+openness|관대함
+creek|샛강
+bulldozer|불도저
+meow|초원
+@12회
+#H12-1
+vice principal|교감
+convenient|편리한
+eco-friendly|친환경적인
+park|주차하다
+block|막다
+misplace|잘못 두다
+commute|통학하다
+fall over ~|~에 걸려 넘어지다
+designate|지정하다
+#H12-2
+harmful|해로운
+blurry|흐린
+vision|시야
+symptom|증상
+eyesight|시력
+brightness|밝기
+damage|해치다
+#H12-3
+musical instrument|악기
+previous|이전의
+barely|거의 ~ 없이
+missing|빠진, 누락된
+mark|자국
+#H12-4
+donation|기부
+banner|현수막
+come up with ~|~을 생각해내다
+donor|기부자
+charity|자선 (단체)
+#H12-5
+lab (= laboratory)|실험실 (= )
+sign up for ~|~에 등록하다
+considerate|사려 깊은
+experimental|실험의
+equipment|장비
+first aid kit|구급상자
+#H12-6
+extreme|극도의, 과격한
+indoor|실내의
+session|과정
+rental|대여
+#H12-7
+costume|의상
+gathering|모임
+#H12-8
+leaflet|전단지
+hold|개최하다
+drone|드론
+complete|완성하다
+#H12-9
+festive|축제의
+vibe|분위기, 느낌
+green|친환경적인
+organic|유기농의
+edible|먹을 수 있는
+carbon footprint|탄소 발자국
+opportunity|기회
+#H12-10
+challenging|어려운, 도전적인
+wooden|나무의
+metal|금속의
+#H12-11
+artistic|예술적인
+calligraphy|서예
+handwriting|손 글씨
+#H12-12
+register|등록하다
+available|이용 가능한
+#H12-13
+deliver|배송하다
+put (something) together|조립하다
+complicated|복잡한
+assemble|조립하다
+manual|설명서
+master|통달하다
+brand new|새 것의
+#H12-14
+throw away ~|~을 버리다
+appearance|생김새, 외모
+shame|안타까움
+nutritious|영양가가 좋은
+useless|헛된, 쓸모 없는
+reasonable|합리적인
+appropriate|적합한
+#H12-15
+literature|문학
+semester|학기
+assign|지정하다
+presentation|발표
+highly|매우
+motivated|동기 부여된
+review|후기
+recommend|추천하다
+book report|독후감
+#H12-16~17
+expression|표현
+represent|나타내다
+significant|중요한 / 상당한
+ancient|고대의
+symbol|상징
+predator|포식자
+crane|학
+stand for ~|~을 나타내다 [상징하다]
+mire|동경하다 / 감상하다, 감탄하며 바라보다
+graceful|우아한
+imply|내포하다 / 암시하다
+healer|치료자
+incredibly|믿을 수 없게
+migration|이주
+symbolism|상징성
+impact|영향
+agricultural|농업의
+#H12-18
+host|개최하다
+annual|연례의
+support|후원
+donate|기부하다
+certificate|상품권
+grateful|감사해하는
+exchange|대가
+generosity|관대함
+vertisement|광고
+request|요청
+#H12-19
+buzz|(진동 등이) 울리다
+faint|기절하다, 정신을 잃다
+portion|부분, 몫
+blank|텅 빈
+wonder|생각하다
+hold together|정신을 다듬다
+entire|전체의
+vanish|사라지다
+beam|활짝 웃다
+panicked|공황 상태에 빠진
+sorrowful|슬픈
+indifferent|무관심한
+sympathetic|동정하는
+content|만족한
+humiliated|모욕적인
+#H12-20
+clarity|명확성
+in one accord|합심하여, 조화롭게
+energize|활력을 주다
+component|요소
+transparency|투명성
+assess|평가하다
+mistrust|불신
+productive|생산적인
+cohesive|응집력 있는
+assessment|평가
+hinder|방해하다
+conduct|수행하다
+accurate|정확한
+empower|권한을 주다
+optimal|최적의
+#H12-21
+peak|정점, 최고조
+motivation|동기 부여
+ideally|이상적으로
+analytical|분석적인
+distraction|방해물
+consistently|꾸준히
+stick to ~|~을 고수하다
+overthink|너무 많이 생각하다
+scenario|시나리오, 대본
+hang over ~|~의 뇌리를 떠나지 않다
+strategic|전략적인
+fuel|연료
+reflect|떠올리다
+demanding|부담이 큰, 힘든
+#H12-22
+pursuit|추구
+unremarkable|특별할 것 는, 평범한
+benefit|이점, 혜택
+seeker|추구하는 사람
+modified|수정된
+depict|표현하다, 묘사하다
+#H12-23
+preparation|준비
+launch|개시하다, 시작하다 / 진출하다
+neurochemical|신경 학적인
+preparatory|준비의
+stamina|힘
+carry out ~|~을 수행하다
+rush|돌격하다
+victim|희생자
+victor|승리자
+firsthand|직접, 체험적으로
+risk|위험을 감수하다
+arousal|(정서적) 자극
+compensate for ~|~을 보상하다
+march|행진하다
+intimidate|겁을 주다
+witness|목격하다
+spectacle|장관
+bagpipe|백파이프 (악기)
+sheer|순전한
+vulnerable|취약한
+#H12-24
+craze|열풍
+urban|도시의
+accompany|수반하다
+symbolic|상징적인
+reinterpretation|재해석
+poverty|가난
+recreational|여가의
+commuting|통근
+aspirational|열망의
+demonstrative|표현하는
+construction|형성, 구축
+the well-off|부유한 사람들
+value-len|가치 판단적인
+conspicuous|과시적 소비
+consumption|분명한 / 섭취, 소비
+atmosphere|분위기
+dweller|거주자
+worsen|악화시키다
+sustain|유지하다
+#H12-25
+dose|투여, 복용
+vaccination|백신 접종
+the Mediterranean|지중해
+exceed|넘다, 능가하다
+#H12-26
+notable|유명한
+arranged marriage|매결혼
+literacy|식자율 (글을 읽고 쓸줄 아는 능력)
+reject|거부하다
+doctorate|박사 학위
+botany|식물학
+co-author|공동 집필하다
+famine|기근
+deforestation|삼림 벌채
+vocate|옹호자
+preservation|보존
+hydroelectric|수력 발전의
+#H12-27
+in-person|대면의, 직접 하는
+tram|((교통수단)) 트램
+#H12-28
+exhibition|전시회
+illuminate|비추다
+route|경로
+surround|둘러싸다
+alongside|~을 따라
+souvenir|기념품
+#H12-29
+design|고안하다
+rival|경쟁자
+intent|의도
+rewarding|득이 되는
+up-weight|가중치를 두다
+entrant|진입자
+potential|잠재적인
+variant|변형
+accommodate|수용하다
+arguably|거의 틀림없이
+untapped|아직 손대지 않은
+#H12-30
+optical|시각적인
+flatten|평평하게 하다
+grually|점차
+depth|깊이, 농도
+uniformly|균일하게
+back|등
+lighten|밝히다
+belly|복부
+blend in with ~|~와 섞이다
+coloration|배색
+reinforce|강화하다
+impression|인상
+#H12-31
+organism|유기체
+violate|어기다, 위반하다
+expectation|예상
+fundamental|근본적인
+driver|동력
+a series of ~|일련의 ~
+identical|동일한
+note|음 (표)
+draw out ~|~을 끌어내다
+auditory|청각의
+progressively|점진적으로
+aptation|적응
+deceptively|현혹하게, 속이게
+phenomenon|현상
+anticipate|예상하다
+primary|일차적인
+cortex|피질
+fe away|사라지다
+vigorously|힘차게
+fire|활성화하다
+alternating|교차하는, 교대로 발생하는
+alternation|교차
+trigger|일으키다, 촉발하다
+#H12-32
+connectedness|연결성
+infection|감염
+financial|금융의, 재정의 / 경제적인
+borrower|채무자
+insurer|보증인
+investment|투자
+collective|집단의
+distress|고통
+self-fulfilling|자기 충족적인
+troublesome|골치 아픈
+aspect|측면
+uncertainty|불확실성
+unaffordable|감당할 수 없는
+loan|대출, 융자
+pose a risk|위험을 끼치다
+ignorance|무지
+restriction|제약
+poisonous|해로운, 독성의
+#H12-33
+abstract|추상적인
+debt|빚, 채무
+contend|다투다, 씨름하다
+make peace with ~|~와 잘 지내다
+loss|손실
+designation|명칭
+folk|(일반적인) 사람들
+sidestep|피하다
+dreed|두려운
+resolve|해결하다
+unify|통합하다
+subtraction|뺄셈
+#H12-34
+observational|관찰의
+insufficiently|불충분하게
+suitable|적절한
+confounding|교란하는, 혼란스럽게 하는
+undermine|손상시키다, 약화시키다
+causal|인과관계의
+variable|변수
+epidemiologist|역학자
+cancer|암
+identify|확인하다
+correlation|상관관계
+coronary|관상 동맥성의
+reliability|신뢰성
+distort|왜곡하다
+interpretation|해석
+isolate|분리시키다
+conceal|숨기다
+ethical|도덕적인
+refrain from ~|~을 삼가다
+intervene|개입하다
+#H12-35
+tricky|까다로운
+envy|질투
+discern|알아차리다
+elusiveness|모호함
+entail|수반하다
+mission|인정
+inferior|열등한
+inferiority|열등감
+cast|던지다, 보내다
+evil|사악한, 증오하는
+unwittingly|자신도 모르게
+initial|최초의
+disguise|감추다
+unfairness|불공평함
+distribution|분배
+resentment|분개
+#H12-36
+distinct|구별되는
+privacy|사생활
+reveal|드러내다
+define|정의하다
+criminal|범죄의
+conviction|유죄 판결
+domain|영역
+broly|광범위하게
+conflict|충돌
+formal|공식적인
+exception|예외
+security|안보
+#H12-37
+preference|기호, 선호
+structure|구조
+consume|소비하다
+underlying|기저에 있는
+problematic|문제가 있는
+income|소득
+inherent|내재적인
+baby boom|베이비 붐
+baby bust|출산율 급락
+taste|취향, 선호도
+relative|상대적인
+stable|안정적인
+unsound|불안정한
+equivalent|대등한, 상응하는
+mortality|사망률
+#H12-38
+flavor|맛
+disgusting|역겨운
+antinutrient|항영양소
+unwell|몸이 아픈
+intuitively|직관적으로
+pass down ~|~을 물려주다
+innate|타고난
+intuition|직관
+justify|정당화하다
+fragile|연약한
+tolerate|견디다
+#H12-39
+tide|조수
+gravitational|중력의
+stretching|늘리는
+slightly|약간
+compress|누르다
+tidal|조수의
+rubber|고무
+face|향하다, 마주하다
+rotate|자전하다
+midpoint|중간 지점
+#H12-40
+investigate|연구하다
+cost|비용, 손실
+prejudice|선입견
+blind|맹목적인
+assumption|가정
+Danish|덴마크의
+ethnic|인종적인
+religious|종교적인
+evident|분명한
+race|인종
+colleague|동료
+rational|이성적인
+hesitation|주저함, 망설임
+underlie|기저를 이루다
+#H12-41~42
+neuropsychologist|신경 심리학자
+excel|탁월하다, 능가하다
+deceive|속이다
+visible|보이는
+hemisphere|반구 (半球)
+generate|생성하다
+fabricate|꾸며내다
+rationalization|설명, 합리화
+relevant|관련 있는
+deceptive|속이는
+dominance|우세함
+#H12-43~45
+belong|속하다
+shoot|던지다, 쏘다
+bounce|튕기다
+backboard|(농구 골대의) 백보드
+score|득점하다
+intense|팽팽한, 격렬한
+tie ~|~와 동점을 이루다
+leap|뛰다
+frustrated|좌절한
+in a row|연이어
+scream|외치다
+sting|따끔거리다
+comforting|위로하는
+appreciate|고마움을 느끼다.
+// ===== 학원 단어장 끝 =====
+
+%exam 지난 시험 종합
 @빠바
 #07-1
 run out of|~을 다 써 버리다, ~이 없어지다
@@ -2499,22 +7502,27 @@ mural|벽화
   <header>
     <a class="backlink" href="index.html">‹ 암기장</a>
     <h1>고1 영어 단어장</h1>
-    <p class="sub">2026 고1 10월 모의고사 18–24·29–40번 · 빠바 07–08과 · 영어 교과서 3과 어휘</p>
+    <p class="sub" id="homeSub"></p>
   </header>
 
+  <div class="seg partseg" id="partSeg" role="group" aria-label="파트">
+    <button data-v="mogo" aria-pressed="false">📘 모고 단어</button>
+    <button data-v="exam" aria-pressed="false">📦 지난 시험 종합</button>
+  </div>
+
   <form class="hsearch" id="hsearch" role="search" onsubmit="return false">
-    <input type="search" id="hq" placeholder="🔍 단어·뜻 검색 후 엔터 (모고·빠바·교과서 전체)" aria-label="단어 검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <input type="search" id="hq" placeholder="🔍 단어·뜻 검색 후 엔터 (모든 자료)" aria-label="단어 검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
   </form>
   <nav class="menu" aria-label="학습 메뉴">
     <a class="mtile" href="#card" data-t="card"><span class="ic">🃏</span><b>카드</b><small>뒤집으며 외우기</small></a>
     <a class="mtile" href="#quiz" data-t="quiz"><span class="ic">✅</span><b>4지선다</b><small>뜻·단어 고르기</small></a>
     <a class="mtile" href="#spell" data-t="spell"><span class="ic">✍️</span><b>철자</b><small>뜻 보고 영어로 쓰기</small></a>
     <a class="mtile" href="#list" data-t="list"><span class="ic">📖</span><b>단어장</b><small>목록·검색·뜻 가리기</small></a>
-    <a class="mtile" href="#study" data-t="study"><span class="ic">📰</span><b>지문 학습</b><small>빠바 지문 흐름·해석</small></a>
-    <a class="mtile" href="#full" data-t="full"><span class="ic">📄</span><b>지문 전체 보기</b><small>빠바 지문 본문 + 해설 보기/보지 않기</small></a>
-    <a class="mtile" href="mogo.html#map"><span class="ic">🧠</span><b>모고 마인드맵</b><small>모고 지문 내용을 가지로 외우기</small></a>
-    <a class="mtile" href="mogo.html#flow"><span class="ic">➡️</span><b>모고 흐름</b><small>모고 지문을 순서대로 외우기</small></a>
-    <a class="mtile" href="english.html"><span class="ic">📝</span><b>영어 복습</b><small>어형변화 오답</small></a>
+    <a class="mtile" href="#study" data-t="study" data-part="exam"><span class="ic">📰</span><b>지문 학습</b><small>빠바 지문 흐름·해석</small></a>
+    <a class="mtile" href="#full" data-t="full" data-part="exam"><span class="ic">📄</span><b>지문 전체 보기</b><small>빠바 지문 본문 + 해설 보기/보지 않기</small></a>
+    <a class="mtile" href="mogo.html#map" data-part="mogo"><span class="ic">🧠</span><b>모고 마인드맵</b><small>10월 학평 지문 내용을 가지로 외우기</small></a>
+    <a class="mtile" href="mogo.html#flow" data-part="mogo"><span class="ic">➡️</span><b>모고 흐름</b><small>10월 학평 지문을 순서대로 외우기</small></a>
+    <a class="mtile" href="english.html" data-part="exam"><span class="ic">📝</span><b>영어 복습</b><small>빠바 어형변화 오답</small></a>
   </nav>
 
   <div id="vocabTop" class="panel" style="gap:18px">
@@ -2526,18 +7534,14 @@ mural|벽화
     <section class="filters">
       <div class="label" style="font-size:.9rem;color:var(--ink);letter-spacing:0">공부할 범위</div>
       <div>
-        <div class="label">자료</div>
-        <div class="seg" id="srcSeg">
-          <button aria-pressed="true" data-v="모고">모고</button>
-          <button aria-pressed="false" data-v="빠바">빠바</button>
-          <button aria-pressed="false" data-v="교과서">교과서</button>
-          <button aria-pressed="false" data-v="all">전체</button>
-        </div>
+        <div class="label" id="srcLabel">자료</div>
+        <div class="chips" id="srcChips"></div>
       </div>
-      <div>
-        <div class="label">지문 선택</div>
+      <div id="grpBox">
+        <div class="label" id="grpLabel">지문 선택</div>
         <div class="chips" id="pchips"></div>
       </div>
+      <p class="tip" id="grpNote" style="margin:0" hidden>회차를 하나 고르면 문항별로 골라 볼 수 있어요.</p>
       <div class="chips">
         <button class="chip alt" id="fWeak" aria-pressed="false">못 외운 것만</button>
         <button class="chip alt" id="fStar" aria-pressed="false">★ 표시만</button>
@@ -2650,13 +7654,14 @@ mural|벽화
 <script src="mindmap.js"></script>
 <script>
 /* ---------- data ---------- */
-const WORDS = [], SOURCES = [];
+const WORDS = [], SOURCES = [], PARTS = [];
 (function parseVocab() {
-  let src = null, grp = null;
+  let part = null, src = null, grp = null;
   document.getElementById("vocab-data").textContent.split("\n").forEach(raw => {
     const l = raw.trim();
     if (!l || l.startsWith("//")) return;
-    if (l.startsWith("@")) { src = { name: l.slice(1).trim(), groups: [] }; SOURCES.push(src); return; }
+    if (l.startsWith("%")) { const [key, ...t] = l.slice(1).trim().split(/\s+/); part = { key, name: t.join(" ") || key }; PARTS.push(part); return; }
+    if (l.startsWith("@")) { src = { name: l.slice(1).trim(), groups: [], part: part ? part.key : "" }; SOURCES.push(src); return; }
     if (l.startsWith("#")) { grp = l.slice(1).trim(); src.groups.push(grp); return; }
     const i = l.indexOf("|"); if (i < 0 || !src || !grp) return;
     const w = l.slice(0, i).trim(), m = l.slice(i + 1).trim();
@@ -2666,7 +7671,10 @@ const WORDS = [], SOURCES = [];
 let PASSAGES = [];
 try { PASSAGES = JSON.parse(document.getElementById("passage-data").textContent); } catch (e) { console.error("passage-data JSON 오류", e); }
 const srcOf = name => SOURCES.find(s => s.name === name);
-const glabel = (src, p) => src === "모고" ? p + "번" : src === "교과서" ? p.replace(/^L(\d+)-(\d+)$/, "$1과 Part $2") : p;
+const SRC_PART = Object.fromEntries(SOURCES.map(s => [s.name, s.part]));
+const partOf = key => PARTS.find(p => p.key === key);
+// 모고 단어 파트의 그룹은 문항 번호: "18" → "18번", 학원 "H01-16~17" → "16~17번"
+const glabel = (src, p) => SRC_PART[src] === "mogo" ? p.replace(/^H\d+-/, "") + "번" : src === "교과서" ? p.replace(/^L(\d+)-(\d+)$/, "$1과 Part $2") : p;
 
 /* ---------- storage ---------- */
 const KEY = "mogo_oct26_vocab_v1";
@@ -2688,65 +7696,104 @@ function speak(text) {
   try { const u = new SpeechSynthesisUtterance(cleanWord(text).replace(/~/g, "")); u.lang = "en-US"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 
-/* ---------- filters ---------- */
-let srcSel = "모고";
-let sel = new Set(srcOf("모고") ? srcOf("모고").groups : []), weakOnly = false, starOnly = false;
-const srcList = () => srcSel === "all" ? SOURCES : SOURCES.filter(s => s.name === srcSel);
+/* ---------- filters ----------
+   파트(모고 단어 / 지난 시험 종합) → 자료(회차·빠바·교과서, '전체' = 그 파트 전부) → 지문·문항.
+   고른 파트·자료·지문은 store.part / store.view[파트] 에 저장돼 다음에 열어도 그대로. 주소 vocab.html?part=mogo|exam 으로 바로 열 수 있다. */
+let part = null, srcSel = "all", sel = new Set(), weakOnly = false, starOnly = false;
+store.view = store.view || {};
+const partSources = () => SOURCES.filter(s => s.part === part);
+const srcList = () => srcSel === "all" ? partSources() : SOURCES.filter(s => s.name === srcSel);
 const allGroups = () => srcList().flatMap(s => s.groups);
+const inScope = w => srcSel === "all" ? SRC_PART[w.src] === part : w.src === srcSel;
+const scopeName = () => srcSel === "all" ? (partOf(part) ? partOf(part).name : "") + " 전체" : srcSel;
+const MANY_GROUPS = 60; // 지문·문항이 이보다 많으면(모고 단어 '전체') 칩을 다 늘어놓지 않음
 function pool() {
-  return WORDS.filter(w => (srcSel === "all" || w.src === srcSel) && sel.has(w.p) && (!weakOnly || st(w) < 3) && (!starOnly || starred(w)));
+  return WORDS.filter(w => inScope(w) && sel.has(w.p) && (!weakOnly || st(w) < 3) && (!starOnly || starred(w)));
 }
 function renderChips() {
+  $("srcChips").innerHTML = [["all", "전체"], ...partSources().map(x => [x.name, x.name])]
+    .map(([v, t]) => `<button class="chip" data-v="${esc(v)}" aria-pressed="${v === srcSel}">${esc(t)}</button>`).join("");
+  $("srcLabel").textContent = part === "mogo" ? "회차" : "자료";
+  $("grpLabel").textContent = part === "mogo" ? "문항 선택" : "지문 선택";
   const box = $("pchips"); box.innerHTML = "";
-  const groups = allGroups(), full = groups.every(g => sel.has(g));
-  const all = document.createElement("button");
-  all.className = "chip"; all.textContent = "전체";
-  all.setAttribute("aria-pressed", full);
-  all.onclick = () => { sel = full ? new Set() : new Set(groups); filtersChanged(); };
-  box.appendChild(all);
-  srcList().forEach(s => s.groups.forEach(p => {
-    const b = document.createElement("button");
-    b.className = "chip"; b.textContent = (srcSel === "all" ? s.name + " " : "") + glabel(s.name, p);
-    b.setAttribute("aria-pressed", sel.has(p) && !full);
-    b.onclick = () => {
-      if (full) sel = new Set([p]);
-      else if (sel.has(p)) sel.delete(p); else sel.add(p);
-      filtersChanged();
-    };
-    box.appendChild(b);
-  }));
+  const groups = allGroups(), full = groups.every(g => sel.has(g)), many = groups.length > MANY_GROUPS;
+  $("grpBox").hidden = many; $("grpNote").hidden = !many;
+  if (!many) {
+    const all = document.createElement("button");
+    all.className = "chip"; all.textContent = "전체";
+    all.setAttribute("aria-pressed", full);
+    all.onclick = () => { sel = full ? new Set() : new Set(groups); filtersChanged(); };
+    box.appendChild(all);
+    srcList().forEach(x => x.groups.forEach(p => {
+      const b = document.createElement("button");
+      b.className = "chip"; b.textContent = (srcSel === "all" ? x.name + " " : "") + glabel(x.name, p);
+      b.setAttribute("aria-pressed", sel.has(p) && !full);
+      b.onclick = () => {
+        if (full) sel = new Set([p]);
+        else if (sel.has(p)) sel.delete(p); else sel.add(p);
+        filtersChanged();
+      };
+      box.appendChild(b);
+    }));
+  }
   $("fWeak").setAttribute("aria-pressed", weakOnly);
   $("fStar").setAttribute("aria-pressed", starOnly);
-  const total = WORDS.filter(w => srcSel === "all" || w.src === srcSel).length;
-  $("count").textContent = `선택된 단어 ${pool().length}개 / ${srcSel === "all" ? "전체" : srcSel} ${total}개`;
+  const total = WORDS.filter(inScope).length;
+  $("count").textContent = `선택된 단어 ${pool().length}개 / ${scopeName()} ${total}개`;
 }
+$("srcChips").addEventListener("click", e => { const b = e.target.closest(".chip[data-v]"); if (b && b.dataset.v !== srcSel) setSource(b.dataset.v); });
 $("fWeak").onclick = () => { weakOnly = !weakOnly; filtersChanged(); };
 $("fStar").onclick = () => { starOnly = !starOnly; filtersChanged(); };
-function filtersChanged() { renderChips(); renderProgress(); resetAll(); }
+function saveView() {
+  const groups = allGroups();
+  store.view[part] = { src: srcSel, g: groups.every(g => sel.has(g)) ? null : [...sel] };
+  store.part = part; save();
+}
+function filtersChanged() { saveView(); renderChips(); renderProgress(); resetAll(); }
 // 고른 자료·지문 단어의 앎·애매·모름 기록만 지움 (★ 표시, 지문 '내용 외움'은 그대로)
 $("resetSel").onclick = () => {
-  const list = WORDS.filter(w => (srcSel === "all" || w.src === srcSel) && sel.has(w.p) && store.s[w.id]);
+  const list = WORDS.filter(w => inScope(w) && sel.has(w.p) && store.s[w.id]);
   if (!list.length) { alert("초기화할 기록이 없어요."); return; }
-  const where = (srcSel === "all" ? "전체 자료" : srcSel) + (allGroups().every(g => sel.has(g)) ? " 전체" : " 고른 지문");
+  const where = scopeName() + (allGroups().every(g => sel.has(g)) ? "" : part === "mogo" ? " 고른 문항" : " 고른 지문");
   if (!confirm(`${where} 단어 ${list.length}개의 기록(앎·애매·모름)을 지울까요?\n모두 '안 봄'으로 돌아가고 카드에 다시 나와요. ★ 표시는 그대로예요.`)) return;
   list.forEach(w => delete store.s[w.id]); save(); renderChips(); renderProgress(); resetAll();
 };
 function setSource(v, groups) {
+  if (v !== "all" && SRC_PART[v] && SRC_PART[v] !== part) setPart(SRC_PART[v], true);
   srcSel = v;
-  $("srcSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v));
   sel = new Set(groups || allGroups());
   filtersChanged();
 }
+// 파트 바꾸기: 그 파트에서 마지막으로 고른 자료·지문을 되살리고, 메뉴 타일도 그 파트 것만 보여 줌
+const PART_SUB = {
+  mogo: "학원 모의고사 단어장 1~12회 · 2026 고1 10월 학평 18–24·29–40번",
+  exam: "이번 시험까지 공부한 빠바 07–08과 · 영어 교과서 3과 · 지문 · 어형변화 오답"
+};
+function setPart(key, quiet) {
+  if (!partOf(key)) key = PARTS[0].key;
+  part = key;
+  const v = store.view[key] || {}, names = partSources().map(x => x.name);
+  srcSel = v.src === "all" || names.includes(v.src) ? v.src : (names[0] || "all");
+  const groups = allGroups();
+  sel = new Set(Array.isArray(v.g) ? v.g.filter(g => groups.includes(g)) : groups);
+  if (!sel.size) sel = new Set(groups);
+  $("partSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === key));
+  document.querySelectorAll(".mtile[data-part]").forEach(t => { t.hidden = t.dataset.part !== key; });
+  $("homeSub").textContent = PART_SUB[key] || "";
+  try { const u = new URL(location.href); u.searchParams.set("part", key); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+  if (!quiet) filtersChanged();
+}
+$("partSeg").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b && b.dataset.v !== part) setPart(b.dataset.v); });
 
 function renderProgress() {
-  const list = WORDS.filter(w => srcSel === "all" || w.src === srcSel);
+  const list = WORDS.filter(inScope);
   const c = [0, 0, 0, 0]; list.forEach(w => c[st(w)]++);
   const n = list.length || 1, sp = $("bar").children;
   sp[0].style.width = c[3] / n * 100 + "%"; sp[1].style.width = c[2] / n * 100 + "%"; sp[2].style.width = c[1] / n * 100 + "%";
   $("legend").innerHTML =
     `<span><i class="dot s3"></i>앎 <b>${c[3]}</b></span><span><i class="dot s2"></i>애매 <b>${c[2]}</b></span>` +
     `<span><i class="dot s1"></i>모름 <b>${c[1]}</b></span><span><i class="dot s0"></i>안 봄 <b>${c[0]}</b></span>` +
-    `<span>${srcSel === "all" ? "전체" : srcSel} 완료율 <b>${Math.round(c[3] / n * 100)}%</b></span>`;
+    `<span>${esc(scopeName())} 완료율 <b>${Math.round(c[3] / n * 100)}%</b></span>`;
 }
 
 /* ---------- segmented controls ---------- */
@@ -2758,7 +7805,6 @@ function seg(id, onChange) {
   });
   return () => el.querySelector('[aria-pressed="true"]').dataset.v;
 }
-seg("srcSeg", v => setSource(v));
 
 /* ---------- tabs ---------- */
 /* 홈(메뉴) ↔ 페이지: 주소 #card 처럼 바뀌어서 뒤로 가기(스와이프)도 됨 */
@@ -2785,7 +7831,7 @@ function render(t) {
 // 누르면 바로 그 페이지를 그림 (hashchange에만 기대지 않음: 아이폰 Safari에서 안 넘어가던 문제)
 function showTab(t) {
   if (tab === "home" && t !== "home") fromHome = true;
-  const h = t === "home" ? location.pathname : "#" + t;
+  const h = t === "home" ? location.pathname + location.search : "#" + t;
   if (location.hash.slice(1) !== (t === "home" ? "" : t)) history.pushState(null, "", h);
   render(t);
 }
@@ -2796,7 +7842,7 @@ window.addEventListener("pageshow", fromUrl);
 document.querySelectorAll(".mtile[data-t]").forEach(t => t.addEventListener("click", e => { e.preventDefault(); showTab(t.dataset.t); }));
 $("backBtn").onclick = () => {
   if (fromHome) { fromHome = false; history.back(); }
-  else { history.replaceState(null, "", location.pathname); render("home"); }
+  else { history.replaceState(null, "", location.pathname + location.search); render("home"); }
 };
 
 /* ---------- FLASHCARDS ---------- */
@@ -2986,26 +8032,44 @@ $("hsearch").addEventListener("submit", e => { e.preventDefault(); goSearch(); }
 $("hq").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); goSearch(); } });
 $("hq").addEventListener("search", goSearch);
 $("hideM").onclick = () => { const on = $("hideM").getAttribute("aria-pressed") !== "true"; $("hideM").setAttribute("aria-pressed", on); renderList(); };
+// 목록은 묶음(지문·문항)째로 LIST_STEP개쯤씩 그림 → 모고 단어 '전체'(5천 개)도 바로 열리고, 아래 '더 보기'로 이어서 봄
+const LIST_STEP = 300;
+let listGroups = [], listShown = 0, listQ = "", listFound = null;
 function renderList() {
   const q = $("search").value;
   const found = searchWords(q), list = found || pool();
-  lastQ = q;
+  lastQ = q; listQ = q; listFound = found;
   $("searchInfo").hidden = !found;
-  if (found) $("searchInfo").textContent = found.length ? `모고·빠바·교과서 전체에서 ${found.length}개 찾음 (고른 범위와 상관없이)` : "";
+  if (found) $("searchInfo").textContent = found.length ? `모든 자료(모고 단어·지난 시험 종합)에서 ${found.length}개 찾음 (고른 범위와 상관없이)` : "";
   const area = $("listArea");
   area.classList.toggle("hideM", $("hideM").getAttribute("aria-pressed") === "true");
   if (!list.length) { area.innerHTML = `<div class="empty">${found ? `'${esc(q.trim())}'(으)로 찾은 단어가 없어요.<br>철자를 줄여 보거나(예: geronto), 뜻의 일부만 써 보세요.` : "찾는 단어가 없어요."}</div>`; return; }
   const groups = {}; list.forEach(w => { const k = w.src + "|" + w.p; (groups[k] = groups[k] || []).push(w); });
-  area.innerHTML = Object.keys(groups).map(k => { const g = groups[k], s = g[0].src, p = g[0].p; return `
+  listGroups = Object.values(groups); listShown = 0;
+  area.innerHTML = ""; moreList();
+}
+function groupHtml(g) {
+  const s = g[0].src, p = g[0].p, found = listFound, q = listQ;
+  return `
     <div class="group"><h3>${esc(s)} ${esc(glabel(s, p))} <span>${g.length}개 · 앎 ${g.filter(w => st(w) === 3).length}</span></h3>
     ${g.map(w => `<div class="item" data-id="${esc(w.id)}">
       <button class="stat" aria-label="상태 바꾸기"><i class="dot s${st(w)}"></i></button>
       <div class="w">${found ? hl(w.w, q) : esc(w.w)}<span class="m">${found ? hl(w.m, q) : esc(w.m)}</span></div>
       <button class="speak" aria-label="발음 듣기">🔊</button>
       <button class="star ${starred(w) ? "on" : ""}" aria-label="별표">★</button>
-    </div>`).join("")}</div>`; }).join("");
+    </div>`).join("")}</div>`;
+}
+function moreList() {
+  const area = $("listArea"), old = $("lmore");
+  if (old) old.remove();
+  let n = 0, html = "";
+  while (listShown < listGroups.length && (n === 0 || n < LIST_STEP)) { const g = listGroups[listShown++]; html += groupHtml(g); n += g.length; }
+  const left = listGroups.slice(listShown).reduce((a, g) => a + g.length, 0);
+  if (left) html += `<button class="btn ghost" id="lmore" style="width:100%">더 보기 (${left}개 남음)</button>`;
+  area.insertAdjacentHTML("beforeend", html);
 }
 $("listArea").addEventListener("click", e => {
+  if (e.target.closest("#lmore")) { moreList(); return; }
   const item = e.target.closest(".item"); if (!item) return;
   const w = WORDS.find(x => x.id === item.dataset.id);
   if (e.target.closest(".stat")) { setSt(w, (st(w) + 1) % 4); item.querySelector(".stat .dot").className = "dot s" + st(w); }
@@ -3205,6 +8269,8 @@ function renderStudy() {
 }
 
 function resetAll() { startCards(); startQuiz(); startSpell(); if (tab === "list") renderList(); }
+const qPart = new URLSearchParams(location.search).get("part");
+setPart(partOf(qPart) ? qPart : store.part, true);
 renderChips(); renderProgress(); resetAll(); render(location.hash.slice(1));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
