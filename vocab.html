@@ -139,8 +139,8 @@ input[type=text],input[type=search]{width:100%;font:inherit;font-size:1.15rem;pa
 .item .m{color:var(--muted);font-size:.92rem;word-break:keep-all;display:block;font-family:var(--sans);font-weight:400}
 .hideM .item .m{color:transparent;background:var(--chip);border-radius:4px}
 .hideM .item.peek .m{color:var(--muted);background:none}
-.stat{border:0;background:none;width:30px;height:30px;display:grid;place-items:center;padding:0}
-.stat .dot{width:14px;height:14px;margin:0}
+.stat{border:0;background:none;width:40px;height:40px;display:grid;place-items:center;padding:0}
+.stat .dot{width:16px;height:16px;margin:0}
 .star{border:0;background:none;font-size:1.3rem;width:36px;height:36px;color:var(--line)}
 .star.on{color:var(--gold)}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
@@ -7617,7 +7617,7 @@ mural|벽화
     <p class="tip" id="searchInfo" hidden></p>
     <div class="row">
       <button class="chip" id="hideM" aria-pressed="false">뜻 가리기</button>
-      <span class="tip">점을 누르면 상태가 바뀝니다 (안 봄 → 모름 → 애매 → 앎). 뜻을 가린 상태에선 줄을 눌러 확인.</span>
+      <span class="tip">점을 누르면 상태가 바뀝니다: 1번 앎 → 2번 애매 → 3번 모름 (한 번 더 누르면 안 봄). 뜻을 가린 상태에선 줄을 눌러 확인.</span>
     </div>
     <div id="listArea"></div>
   </section>
@@ -8104,11 +8104,17 @@ function moreList() {
   if (left) html += `<button class="btn ghost" id="lmore" style="width:100%">더 보기 (${left}개 남음)</button>`;
   area.insertAdjacentHTML("beforeend", html);
 }
+// 단어장 목록의 점: 누를 때마다 안 봄 → 앎 → 애매 → 모름 → 안 봄 (1번 앎, 2번 애매, 3번 모름)
+const DOT_NEXT = { 0: 3, 3: 2, 2: 1, 1: 0 };
 $("listArea").addEventListener("click", e => {
   if (e.target.closest("#lmore")) { moreList(); return; }
   const item = e.target.closest(".item"); if (!item) return;
   const w = WORDS.find(x => x.id === item.dataset.id);
-  if (e.target.closest(".stat")) { setSt(w, (st(w) + 1) % 4); item.querySelector(".stat .dot").className = "dot s" + st(w); }
+  if (e.target.closest(".stat")) {
+    setSt(w, DOT_NEXT[st(w)]); item.querySelector(".stat .dot").className = "dot s" + st(w);
+    const g = item.closest(".group"), sp = g && g.querySelector("h3 span");   // 묶음 제목의 '앎 n'도 바로 고침
+    if (sp) sp.textContent = sp.textContent.replace(/앎 \d+/, "앎 " + g.querySelectorAll(".item .dot.s3").length);
+  }
   else if (e.target.closest(".speak")) speak(w.w);
   else if (e.target.closest(".star")) { store.star[w.id] = !starred(w); save(); e.target.closest(".star").classList.toggle("on", starred(w)); }
   else item.classList.toggle("peek");
