@@ -828,10 +828,48 @@ document.querySelectorAll('#mmLevels .lv').forEach(b => b.onclick = () => {
   mmDepth[curSubject] = +b.dataset.d; LS.set('ma_mmdepth', mmDepth); mm.expandTo(+b.dataset.d, +b.dataset.d >= 5); mmSyncLevels();
 });
 
+/* ===== 채점 표시 (4지선다 · 헷갈리는 짝 공통) =====
+   맞고 틀린 것을 네 곳에 같은 모양으로 보인다: 맨 위 문제마다 한 칸(.oxrow) / 문제 옆 큰 ○✕(.pmark) / 보기의 '○ 정답 · ✕ 내 답'(.ptag) / 탭 위에 붙는 결과 칸(.pres).
+   색만으로 알리지 않고 기호와 글을 늘 함께 쓴다. r = 진행 중인 묶음(qRound·pRound), n = 지금까지 푼 문제 수 */
+const oxMark = ok => `<svg viewBox="0 0 24 24" aria-hidden="true">${ok ? '<circle cx="12" cy="12" r="8.5"/>' : '<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>'}</svg>`;
+const oxRow = (r, n, now) => `<div class="oxrow" style="--n:${Math.min(20, Math.max(10, r.ids.length))}" aria-hidden="true">${r.ids.map((id, i) => {
+  if (i >= n) return `<i${i === now ? ' class="now"' : ''}></i>`;
+  const ok = !r.wrong.includes(id);
+  return `<i class="${ok ? 'ok' : 'no'}">${oxMark(ok)}</i>`;
+}).join('')}</div>`;
+const ansLine = (ok, text) => `<span class="pans ${ok ? 'ok' : 'no'}">${oxMark(ok)}<b>${ok ? '정답' : '내 답'}</b><span>${esc(text)}</span></span>`;
+// 채점한 뒤에 부른다. o = { ok, right·mine: 정답·내 답 보기 단추, sub: 틀렸을 때 덧붙일 말, answer: 결과 칸에 적을 정답, next: 다음으로 }
+function showResult(area, r, n, o) {
+  const card = area.querySelector('.pcard');
+  card.classList.add(o.ok ? 'is-ok' : 'is-no');
+  card.querySelector('.pmark').innerHTML = oxMark(o.ok);
+  card.querySelector('.oxrow').outerHTML = oxRow(r, n, -1);
+  card.querySelector('.oxrow').children[n - 1].classList.add('fresh');
+  card.querySelector('.pmeta span:last-child').textContent = '맞힘 ' + r.score;
+  card.querySelectorAll('.popt').forEach(b => {
+    const k = b === o.right ? 'right' : b === o.mine ? 'wrong' : 'off';
+    b.disabled = true; b.classList.add(k);
+    if (k !== 'off') b.insertAdjacentHTML('beforeend', `<span class="ptag">${oxMark(k === 'right')}${k === 'right' ? '정답' : '내 답'}</span>`);
+  });
+  let run = 0;   // 이어서 맞힌 개수
+  while (run < n && !r.wrong.includes(r.ids[n - 1 - run])) run++;
+  const sub = o.ok ? (run >= 3 ? `${run}개 연속!` : `${n}문제 중 ${r.score}개 맞힘`) : o.sub;
+  area.insertAdjacentHTML('beforeend', `<div class="pres ${o.ok ? 'ok' : 'no'}">
+    <div class="phead" id="${area.id}Say">${oxMark(o.ok)}<div><strong>${o.ok ? '맞았어요!' : '틀렸어요'}</strong>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>
+    <button class="btn pnext" aria-describedby="${area.id}Say${o.ok ? '' : ` ${area.id}Ans`}">${n >= r.ids.length ? '결과 보기' : '다음'}</button>
+    ${o.ok ? '' : `<p class="panswer" id="${area.id}Ans"><span>정답</span><b>${esc(o.answer)}</b></p>`}</div>`);
+  const bar = area.lastElementChild, next = bar.querySelector('.pnext');
+  next.onclick = () => { o.next(); window.scrollTo({ top: 0 }); };
+  next.focus({ preventScroll: true });   // 화면을 읽어 주는 기능이 결과를 읽게 한다
+  if (!o.right) return;   // 풀던 중에 카드 내용이 바뀌면 저장해 둔 보기에 정답이 없을 수 있다
+  o.right.style.scrollMarginBottom = bar.offsetHeight + 90 + 'px';   // 정답 보기가 결과 칸 뒤에 숨지 않게
+  o.right.scrollIntoView({ block: 'nearest' });
+}
+
 /* ===== 헷갈리는 짝 (카드 탭) =====
    data/history-pairs.json (tools/history_pairs.py): groups = 헷갈리는 말 묶음 + 말마다 구별 포인트, qs = 카드 문장의 그 말 자리를 빈칸(___)으로 만든 문제
    ① 빈칸에 맞는 말 고르기 (정답 + 같은 묶음의 말 최대 3개) → ② "그럼 「보기에 있던 다른 말」은?" 구별 포인트 고르기. 둘 다 맞혀야 1점.
-   기록 ma_pairs = { miss:{문제id: 틀린 횟수}, last:{문제id: 1|0} }, 진행 중인 묶음 ma_pround (새로고침해도 이어짐) */
+   기록 ma_pairs = { miss:{문제id: 틀린 횟수}, last:{문제id: 1|0} }, 진행 중인 묶음 ma_pround (새로고침해도 이어짐, mine = 틀린 문제에서 고른 것 {w: ①의 말, ask: ②에서 물은 말, p: ②에서 고른 말}) */
 let basePairs = null, cMode = LS.get('ma_cmode', 'card'), pStore = LS.get('ma_pairs', { miss: {}, last: {} });
 let pRound = null, pStep = 0, pPick = null;   // pPick = 지금 문제의 보기·② 대상
 const hasPairs = () => !!(basePairs && basePairs.subject === curSubject && !MANAGE);
@@ -896,43 +934,50 @@ function drawPair() {
   const filled = (q, word) => esc(q.s).replace(/___/g, word);
   if (pRound.done >= total) {
     const wrong = pRound.wrong.map(id => byId[id]).filter(Boolean);
-    area.innerHTML = `<div class="pcard"><div class="pscore">${pRound.score} / ${total}</div>
+    const picks = q => {   // 틀린 단계의 내 답과 정답 (예전에 푼 묶음에는 내 답이 없다)
+      const m = (pRound.mine || {})[q.id], g = pGroup(q.g); if (!m) return '';
+      return (m.w === q.a ? '' : ansLine(false, m.w) + ansLine(true, q.a))
+        + (m.p === m.ask ? '' : `<small>② 「${esc(m.ask)}」는?</small>${ansLine(false, pPoint(g, m.p))}${ansLine(true, pPoint(g, m.ask))}`);
+    };
+    area.innerHTML = `<div class="pcard"><div class="pscore">${pRound.score} / ${total}</div>${oxRow(pRound, total, -1)}
       <p class="muted center" style="margin:0">빈칸과 짝 구별을 둘 다 맞혀야 1점이에요.</p>
       <div class="row" style="justify-content:center">${wrong.length ? `<button class="btn good" id="pRetry">틀린 짝만 다시 (${wrong.length})</button>` : ''}<button class="btn" id="pAgain">새로 12개</button></div>
-      ${wrong.length ? `<div class="plist">${wrong.map(q => `<div><b>${filled(q, `<u>${esc(q.a)}</u>`)}</b><small>${esc(q.a)}: ${esc(pPoint(pGroup(q.g), q.a))}</small></div>`).join('')}</div>` : ''}</div>`;
+      ${wrong.length ? `<div class="plist">${wrong.map(q => `<div><b>${filled(q, `<u>${esc(q.a)}</u>`)}</b><small>${esc(q.a)}: ${esc(pPoint(pGroup(q.g), q.a))}</small>${picks(q)}</div>`).join('')}</div>` : ''}</div>`;
     if ($('pRetry')) $('pRetry').onclick = () => startPairs(false, wrong.map(q => q.id));
     $('pAgain').onclick = () => startPairs(); return;
   }
   const q = byId[pRound.ids[pRound.done]], g = pGroup(q.g);
   if (!pPick) {
     const shown = shuffle([q.a, ...shuffle(q.opts).slice(0, 3)]), others = shown.filter(t => t !== q.a);
-    pPick = { shown, ask: others[Math.floor(Math.random() * others.length)], ok1: false, why: null };
+    pPick = { shown, ask: others[Math.floor(Math.random() * others.length)], ok1: false, mine: null, why: null };
   }
   const missN = pStore.miss[q.id] || 0, before = pStore.last[q.id] === 1;
-  const meta = `<div class="pmeta"><span>${pRound.done + 1} / ${total}</span><span>${before ? '<b class="okc">◯ 전에 맞힘</b> · ' : ''}${esc(g.name)}${missN ? ` · <b class="wdot">틀림 ${missN}</b>` : ''}</span><span>맞힘 ${pRound.score}</span></div>`;
+  const meta = `<div class="pmeta"><span>${pRound.done + 1} / ${total}</span><span>${before ? '<b class="okc">◯ 전에 맞힘</b> · ' : ''}${esc(g.name)}${missN ? ` · <b class="wdot">틀림 ${missN}</b>` : ''}</span><span>맞힘 ${pRound.score}</span></div>${oxRow(pRound, pRound.done, pRound.done)}`;
   if (pStep === 0) {
     area.innerHTML = `<div class="pcard">${meta}<span class="pstep">① 빈칸에 들어갈 말은?</span>
-      <div class="pq">${filled(q, '<u class="pgap">　　　</u>')}</div>
-      <div class="popts">${pPick.shown.map(t => `<button class="popt" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`;
+      <div class="pask"><div class="pq">${filled(q, '<u class="pgap">　　　</u>')}</div></div>
+      <div class="popts">${pPick.shown.map(t => `<button class="popt" data-t="${esc(t)}"><span>${esc(t)}</span></button>`).join('')}</div></div>`;
     area.querySelectorAll('.popt').forEach(b => b.onclick = () => {
-      pPick.ok1 = b.dataset.t === q.a; pStep = 1;
+      pPick.mine = b.dataset.t; pPick.ok1 = pPick.mine === q.a; pStep = 1;
       pPick.why = shuffle(pPick.shown.map(t => ({ t, p: pPoint(g, t) }))); drawPair();
     });
   } else {
-    area.innerHTML = `<div class="pcard">${meta}<div class="pverdict ${pPick.ok1 ? 'ok' : 'no'}">${pPick.ok1 ? '○' : '✕'} ${filled(q, `<u>${esc(q.a)}</u>`)}</div>
+    area.innerHTML = `<div class="pcard">${meta}<div class="pask"><div class="pq">${filled(q, `<u>${esc(q.a)}</u>`)}</div><span class="pmark"></span></div>
+      <div class="pverdict ${pPick.ok1 ? 'ok' : 'no'}">${pPick.ok1 ? `<span class="pans ok">${oxMark(true)}<b>① 맞았어요</b></span>` : ansLine(false, pPick.mine) + ansLine(true, q.a)}</div>
       <span class="pstep">② 그럼 「${esc(pPick.ask)}」는?</span>
-      <div class="popts">${pPick.why.map(x => `<button class="popt why" data-t="${esc(x.t)}">${esc(x.p)}</button>`).join('')}</div><div id="pFb"></div></div>`;
+      <div class="popts">${pPick.why.map(x => `<button class="popt why" data-t="${esc(x.t)}"><span>${esc(x.p)}</span></button>`).join('')}</div><div id="pFb"></div></div>`;
     area.querySelectorAll('.popt').forEach(b => b.onclick = () => {
-      const ok2 = b.dataset.t === pPick.ask, ok = pPick.ok1 && ok2;
-      area.querySelectorAll('.popt').forEach(x => { x.disabled = true; if (x.dataset.t === pPick.ask) x.classList.add('right'); });
-      if (!ok2) b.classList.add('wrong');
-      pairRecord(q, ok); pRound.done++; if (ok) pRound.score++; else pRound.wrong.push(q.id); pSave(); pairProg();
-      area.querySelector('.pmeta span:last-child').textContent = '맞힘 ' + pRound.score;
-      if (ok) area.querySelector('.pcard').insertAdjacentHTML('beforeend', '<div class="pstamp" aria-label="맞힘"></div>');   // 맞히면 초록 동그라미
-      $('pFb').innerHTML = `<div class="ptable">${pPick.shown.map(t => `<div class="${t === q.a ? 'is-a' : ''}"><b>${esc(t)}</b><span>${esc(pPoint(g, t))}</span></div>`).join('')}</div>
-        <button class="btn good pnext" id="pNext">다음</button>`;
+      const { ok1, ask, mine, shown } = pPick, ok2 = b.dataset.t === ask, ok = ok1 && ok2;
+      pairRecord(q, ok); pRound.done++;
+      if (ok) pRound.score++; else { pRound.wrong.push(q.id); (pRound.mine = pRound.mine || {})[q.id] = { w: mine, ask, p: b.dataset.t }; }
+      pSave(); pairProg();
+      $('pFb').innerHTML = `<div class="ptable">${shown.map(t => `<div class="${t === q.a ? 'is-a' : ''}"><b>${esc(t)}</b><span>${esc(pPoint(g, t))}</span></div>`).join('')}</div>`;
       pStep = 0; pPick = null;
-      $('pNext').onclick = () => { drawPair(); window.scrollTo({ top: 0 }); }; $('pNext').scrollIntoView({ block: 'nearest' });
+      showResult(area, pRound, pRound.done, {
+        ok, right: [...area.querySelectorAll('.popt')].find(x => x.dataset.t === ask), mine: b,
+        sub: ok1 ? '① 빈칸은 맞았어요' : ok2 ? '② 구별은 맞았어요' : '', next: drawPair,
+        answer: [!ok1 && q.a, !ok2 && `「${ask}」 ${pPoint(g, ask)}`].filter(Boolean).join(' / ')
+      });
     });
   }
 }
@@ -940,7 +985,7 @@ function drawPair() {
 /* ===== 4지선다 (카드 탭) =====
    카드의 q를 보고 a를 4개 중에 고르기. 오답 보기는 다른 카드의 답에서: 같은 소제목 > 같은 단원 > 같은 대단원 순으로 가깝고,
    연도·숫자 답에는 연도·숫자 답을 섞는다. 질문에 이미 나온 말·정답과 겹치는 말은 빼고 고른다.
-   20문제 묶음, '그냥 하기 / 많이 틀린 것부터'. 기록 ma_quiz = { miss:{카드id: 틀린 횟수} }, 진행 중 묶음 ma_qround(보기도 저장 → 새로고침해도 같은 문제) */
+   20문제 묶음, '그냥 하기 / 많이 틀린 것부터'. 기록 ma_quiz = { miss:{카드id: 틀린 횟수} }, 진행 중 묶음 ma_qround(보기도 저장 → 새로고침해도 같은 문제, mine = 틀린 문제에서 고른 답 {카드id: 답}) */
 let qStore = LS.get('ma_quiz', { miss: {} }), qRound = null;
 const QN = 20;
 const qNorm = s => String(s).replace(/[\s·.,'"‘’“”()~\-『』「」→]/g, '').toLowerCase();
@@ -980,9 +1025,10 @@ function drawQuiz() {
   if (!total) { area.innerHTML = '<div class="muted center" style="padding:30px 0">이 범위에는 카드가 없어요. 위에서 단원을 바꿔 보세요.</div>'; return; }
   if (qRound.done >= total) {
     const wrong = qRound.wrong.map(id => byId[id]).filter(Boolean);
-    area.innerHTML = `<div class="pcard"><div class="pscore">${qRound.score} / ${total}</div>
+    const mine = qRound.mine || {};   // 예전에 푼 묶음에는 내 답이 없다
+    area.innerHTML = `<div class="pcard"><div class="pscore">${qRound.score} / ${total}</div>${oxRow(qRound, total, -1)}
       <div class="row" style="justify-content:center">${wrong.length ? `<button class="btn good" id="qRetry">틀린 것만 다시 (${wrong.length})</button>` : ''}<button class="btn" id="qAgain">새로 ${QN}문제</button></div>
-      ${wrong.length ? `<div class="plist">${wrong.map(c => `<div>${esc(c.q)}<small><b>→ ${esc(c.a)}</b></small></div>`).join('')}</div>` : ''}</div>`;
+      ${wrong.length ? `<div class="plist">${wrong.map(c => `<div>${esc(c.q)}${mine[c.id] ? ansLine(false, mine[c.id]) : ''}${ansLine(true, c.a)}</div>`).join('')}</div>` : ''}</div>`;
     if ($('qRetry')) $('qRetry').onclick = () => startQuiz(false, wrong.map(c => c.id));
     $('qAgain').onclick = () => startQuiz(false); return;
   }
@@ -990,22 +1036,20 @@ function drawQuiz() {
   if (!qRound.opts[c.id]) { qRound.opts[c.id] = quizOptions(c, quizPool().length >= 8 ? quizPool() : filterCards($('fSubject').value, 'all')); qSave(); }
   const opts = qRound.opts[c.id], missN = qStore.miss[c.id] || 0, picked = qRound.picked;
   const meta = `<div class="pmeta"><span>${qRound.done + 1} / ${total}</span><span>${esc(unitTitle(c.unit) || c.unit || '')}${missN ? ` · <b class="wdot">틀림 ${missN}</b>` : ''}</span><span>맞힘 ${qRound.score}</span></div>`;
-  area.innerHTML = `<div class="pcard">${meta}<div class="pq">${esc(c.q)}</div>
-    <div class="popts">${opts.map((o, i) => `<button class="popt" data-i="${i}"${picked != null ? ' disabled' : ''}>${'①②③④'[i]} ${esc(o)}</button>`).join('')}</div><div id="qFb"></div></div>`;
+  area.innerHTML = `<div class="pcard">${meta}${oxRow(qRound, qRound.done, qRound.done)}<div class="pask"><div class="pq">${esc(c.q)}</div><span class="pmark"></span></div>
+    <div class="popts">${opts.map((o, i) => `<button class="popt" data-i="${i}">${'①②③④'[i]}<span>${esc(o)}</span></button>`).join('')}</div><div id="qFb"></div></div>`;
   const reveal = i => {
-    const ok = opts[i] === c.a;
-    area.querySelectorAll('.popt').forEach(x => { x.disabled = true; if (opts[+x.dataset.i] === c.a) x.classList.add('right'); });
-    if (!ok) area.querySelector(`.popt[data-i="${i}"]`).classList.add('wrong');
-    $('qFb').innerHTML = `<div class="pverdict ${ok ? 'ok' : 'no'}">${ok ? '○ 맞았어요' : '✕ 정답: ' + esc(c.a)}${c.sentence ? `<br><small>${esc(c.sentence)}</small>` : ''}</div>
-      ${c.exp ? `<div class="ptable"><div><b>💡 해설</b><span>${esc(c.exp)}</span></div></div>` : ''}${refHtml(c) ? `<div class="ref">${refHtml(c)}</div>` : ''}
-      <button class="btn good pnext" id="qNext">다음</button>`;
-    $('qNext').onclick = () => { qRound.done++; qRound.picked = null; qSave(); drawQuiz(); window.scrollTo({ top: 0 }); };
-    $('qNext').scrollIntoView({ block: 'nearest' });
+    const row = (t, v) => v ? `<div><b>${t}</b><span>${esc(v)}</span></div>` : '', btns = area.querySelectorAll('.popt');
+    $('qFb').innerHTML = (c.sentence || c.exp ? `<div class="ptable pexp">${row('문장', c.sentence)}${row('해설', c.exp)}</div>` : '') + (refHtml(c) ? `<div class="ref">${refHtml(c)}</div>` : '');
+    showResult(area, qRound, qRound.done + 1, {
+      ok: opts[i] === c.a, right: btns[opts.indexOf(c.a)], mine: btns[i], answer: c.a,
+      next: () => { qRound.done++; qRound.picked = null; qSave(); drawQuiz(); }
+    });
   };
   if (picked != null) { reveal(picked); return; }   // 새로고침 전에 고른 문제
   area.querySelectorAll('.popt').forEach(b => b.onclick = () => {
     const i = +b.dataset.i, ok = opts[i] === c.a;
-    qRound.picked = i; if (ok) qRound.score++; else { qRound.wrong.push(c.id); qStore.miss[c.id] = (qStore.miss[c.id] || 0) + 1; LS.set('ma_quiz', qStore); grade(c.id, false); }
+    qRound.picked = i; if (ok) qRound.score++; else { qRound.wrong.push(c.id); (qRound.mine = qRound.mine || {})[c.id] = opts[i]; qStore.miss[c.id] = (qStore.miss[c.id] || 0) + 1; LS.set('ma_quiz', qStore); grade(c.id, false); }
     qSave(); reveal(i);
   });
 }
