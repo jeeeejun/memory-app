@@ -134,12 +134,19 @@ input[type=text],input[type=search]{width:100%;font:inherit;font-size:1.15rem;pa
 /* list */
 .group h3{font-family:var(--serif);font-size:1.1rem;margin:8px 0 4px;display:flex;gap:8px;align-items:baseline}
 .group h3 span{font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:400}
-.item{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
-.item .w{font-family:var(--serif);font-weight:700;font-size:1.05rem;overflow-wrap:anywhere;min-width:0}
-.item .m{color:var(--muted);font-size:.92rem;word-break:keep-all;display:block;font-family:var(--sans);font-weight:400}
+.item{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.item .w{display:grid;grid-template-columns:minmax(min-content,1.15fr) minmax(0,1fr);gap:2px 10px;align-items:baseline;min-width:0}
+.item .ew{font-family:var(--serif);font-weight:700;font-size:1rem;line-height:1.3;overflow-wrap:break-word;min-width:0}   /* 철자는 끊지 않음: 긴 단어는 그 줄의 영어 칸이 넓어짐 */
+@media (max-width:340px){ .item .w{grid-template-columns:minmax(0,1fr)} }   /* 아주 좁은 화면은 뜻을 아래로 */
+.item .speak{width:34px;height:34px;font-size:.9rem}
+.item .star{width:30px}
+.item .m{color:var(--muted);font-size:.92rem;word-break:keep-all;overflow-wrap:anywhere;display:block;font-family:var(--sans);font-weight:400;min-width:0}
+.item.off{opacity:.45}
+.stview{display:flex;width:100%}
+.stview button{flex:1;white-space:nowrap;padding:9px 6px}
 .hideM .item .m{color:transparent;background:var(--chip);border-radius:4px}
 .hideM .item.peek .m{color:var(--muted);background:none}
-.stat{border:0;background:none;width:40px;height:40px;display:grid;place-items:center;padding:0}
+.stat{border:0;background:none;width:40px;height:40px;display:grid;place-items:center;padding:0;margin-left:-6px}
 .stat .dot{width:16px;height:16px;margin:0}
 .star{border:0;background:none;font-size:1.3rem;width:36px;height:36px;color:var(--line)}
 .star.on{color:var(--gold)}
@@ -7615,9 +7622,15 @@ mural|벽화
       <input type="search" id="search" placeholder="단어나 뜻 검색 (예: 노화학자, reciprocity, ㄴㅎㅎㅈ)" aria-label="검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
     </div>
     <p class="tip" id="searchInfo" hidden></p>
+    <div class="seg stview" id="stView" role="group" aria-label="보기">
+      <button data-v="all" aria-pressed="true">전체 <small class="cnote" id="cntAll"></small></button>
+      <button data-v="weak" aria-pressed="false">애매·모름만 <small class="cnote" id="cntWeak"></small></button>
+      <button data-v="no" aria-pressed="false">모름만 <small class="cnote" id="cntNo"></small></button>
+    </div>
     <div class="row">
+      <button class="chip" id="idiomOnly" aria-pressed="false">숙어만 <small class="cnote" id="cntIdiom"></small></button>
       <button class="chip" id="hideM" aria-pressed="false">뜻 가리기</button>
-      <span class="tip">점을 누르면 상태가 바뀝니다: 1번 앎 → 2번 애매 → 3번 모름 (한 번 더 누르면 안 봄). 뜻을 가린 상태에선 줄을 눌러 확인.</span>
+      <span class="tip">점을 처음 누르면 앎, 이어서 누를 때마다 애매 → 모름 → 안 봄 (1번 앎, 2번 애매, 3번 모름). 뜻을 가린 상태에선 줄을 눌러 확인.</span>
     </div>
     <div id="listArea"></div>
   </section>
@@ -8071,15 +8084,58 @@ $("hideM").onclick = () => { const on = $("hideM").getAttribute("aria-pressed") 
 // 목록은 묶음(지문·문항)째로 LIST_STEP개쯤씩 그림 → 모고 단어 '전체'(5천 개)도 바로 열리고, 아래 '더 보기'로 이어서 봄
 const LIST_STEP = 300;
 let listGroups = [], listShown = 0, listQ = "", listFound = null;
+// 보기: 전체 / 애매·모름만 / 모름만 (고른 범위 안에서, 검색할 때는 보기와 상관없이 모두). store.listView 에 저장
+const LIST_VIEW = { all: () => true, weak: v => v === 1 || v === 2, no: v => v === 1 };
+const listView = () => LIST_VIEW[store.listView] ? store.listView : "all";
+// 숙어만: 두 단어 이상인 표현 중 명사 묶음(blood pressure 혈압, rule of law 법치주의 같은 복합 명사)을 뺀 것.
+// 데이터에 표시가 없어 철자·뜻으로 가린다: ~ 가 있거나, 뜻이 '…다'로 끝나거나(take place 일어나다), 전치사·관사 같은 기능어가 들어 있으면(in advance, a host of).
+const IDIOM_FUNC = new Set(("to of in on at for with from by about into onto out up down off over away back through around across along as than upon " +
+  "against without within among between toward towards during until since per under after before behind beyond apart aside ahead forward together " +
+  "the a an and or nor not no so be been being is are was were it that what how whether one's oneself someone something somebody anyone anything sb sth each").split(" "));
+function isIdiom(w) {
+  if (w.idiom !== undefined) return w.idiom;
+  const t = w.w.replace(/\([^)]*\)/g, " ").replace(/~/g, " ~ ").replace(/[’`]/g, "'").replace(/[,.;:!?]/g, " ").toLowerCase().split(/\s+/).filter(Boolean);
+  const real = t.filter(x => x !== "~"), m = w.m.replace(/\([^)]*\)|\[[^\]]*\]/g, "").trim();
+  let r = false;
+  if (real.length >= 2) {
+    if (t.includes("~") || /[~…]/.test(m) || /다$/.test(m) || /다$/.test(m.split(/[,/]/)[0].trim())) r = true;
+    else if (real[0] === "the") r = false;                                                    // the elderly 어르신들
+    else if (real.length === 3 && real[1] === "of" && !IDIOM_FUNC.has(real[0])) r = false;   // rule of law 법치주의 (a series of 는 숙어)
+    else r = real.some(x => IDIOM_FUNC.has(x));
+  }
+  return (w.idiom = r);
+}
+const idiomOnly = () => !!store.listIdiom;
+$("idiomOnly").addEventListener("click", () => { store.listIdiom = !idiomOnly(); save(); renderList(); });
+// 버튼의 개수 = 누르면 보이는 개수 (보기 버튼은 숙어만을 따르고, 숙어만은 지금 보기를 따름)
+function viewCounts() {
+  const pl = pool(), base = idiomOnly() ? pl.filter(isIdiom) : pl, v = LIST_VIEW[listView()];
+  $("cntAll").textContent = base.length;
+  $("cntWeak").textContent = base.filter(w => LIST_VIEW.weak(st(w))).length;
+  $("cntNo").textContent = base.filter(w => LIST_VIEW.no(st(w))).length;
+  $("cntIdiom").textContent = pl.filter(w => isIdiom(w) && v(st(w))).length;
+}
+$("stView").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b || b.dataset.v === listView()) return;
+  store.listView = b.dataset.v; save(); renderList();
+});
 function renderList() {
-  const q = $("search").value;
-  const found = searchWords(q), list = found || pool();
-  lastQ = q; listQ = q; listFound = found;
+  const q = $("search").value, view = listView(), idm = idiomOnly();
+  const found = searchWords(q), list = found || pool().filter(w => LIST_VIEW[view](st(w)) && (!idm || isIdiom(w)));
+  lastQ = q; listQ = q; listFound = found; lastDotId = null;
+  $("stView").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === view));
+  $("idiomOnly").setAttribute("aria-pressed", idm);
+  viewCounts();
   $("searchInfo").hidden = !found;
-  if (found) $("searchInfo").textContent = found.length ? `모든 자료(고1·고2 모고, 지난 시험 종합)에서 ${found.length}개 찾음 (고른 범위와 상관없이)` : "";
+  if (found) $("searchInfo").textContent = found.length ? `모든 자료(고1·고2 모고, 지난 시험 종합)에서 ${found.length}개 찾음 (고른 범위·보기와 상관없이)` : "";
   const area = $("listArea");
   area.classList.toggle("hideM", $("hideM").getAttribute("aria-pressed") === "true");
-  if (!list.length) { area.innerHTML = `<div class="empty">${found ? `'${esc(q.trim())}'(으)로 찾은 단어가 없어요.<br>철자를 줄여 보거나(예: geronto), 뜻의 일부만 써 보세요.` : "찾는 단어가 없어요."}</div>`; return; }
+  if (!list.length) {
+    area.innerHTML = `<div class="empty">${found ? `'${esc(q.trim())}'(으)로 찾은 단어가 없어요.<br>철자를 줄여 보거나(예: geronto), 뜻의 일부만 써 보세요.`
+      : view !== "all" || idm ? `이 범위에 ${view === "no" ? "모름 " : view === "weak" ? "애매·모름 " : ""}${idm ? "숙어" : "단어"}가 없어요${view !== "all" ? " 🎉" : ""}<br>${view !== "all" ? "위에서 <b>전체</b>를 누르면" : "<b>숙어만</b>을 끄면"} 다 보여요.`
+      : "찾는 단어가 없어요."}</div>`;
+    return;
+  }
   const groups = {}; list.forEach(w => { const k = w.src + "|" + w.p; (groups[k] = groups[k] || []).push(w); });
   listGroups = Object.values(groups); listShown = 0;
   area.innerHTML = ""; moreList();
@@ -8090,7 +8146,7 @@ function groupHtml(g) {
     <div class="group"><h3>${found && PART_SHORT[SRC_PART[s]] ? PART_SHORT[SRC_PART[s]] + " " : ""}${esc(srcLabel(s))} ${esc(glabel(s, p))} <span>${g.length}개 · 앎 ${g.filter(w => st(w) === 3).length}</span></h3>
     ${g.map(w => `<div class="item" data-id="${esc(w.id)}">
       <button class="stat" aria-label="상태 바꾸기"><i class="dot s${st(w)}"></i></button>
-      <div class="w">${found ? hl(w.w, q) : esc(w.w)}<span class="m">${found ? hl(w.m, q) : esc(w.m)}</span></div>
+      <div class="w"><span class="ew" lang="en">${(found ? hl(w.w, q) : esc(w.w)).replace(/ ~/g, "\u00a0~")}</span><span class="m">${found ? hl(w.m, q) : esc(w.m)}</span></div>
       <button class="speak" aria-label="발음 듣기">🔊</button>
       <button class="star ${starred(w) ? "on" : ""}" aria-label="별표">★</button>
     </div>`).join("")}</div>`;
@@ -8104,14 +8160,20 @@ function moreList() {
   if (left) html += `<button class="btn ghost" id="lmore" style="width:100%">더 보기 (${left}개 남음)</button>`;
   area.insertAdjacentHTML("beforeend", html);
 }
-// 단어장 목록의 점: 누를 때마다 안 봄 → 앎 → 애매 → 모름 → 안 봄 (1번 앎, 2번 애매, 3번 모름)
+// 단어장 목록의 점: 처음 누르면 앎, 이어서 누를 때마다 애매 → 모름 → 안 봄 → 앎 (1번 앎, 2번 애매, 3번 모름).
+// 모름·애매 단어도 처음 한 번에 앎이 되도록(애매·모름만 / 모름만 보기에서 바로 '알았음' 표시), 같은 단어를 이어서 누를 때만 순서대로 넘어간다.
 const DOT_NEXT = { 0: 3, 3: 2, 2: 1, 1: 0 };
+let lastDotId = null;
 $("listArea").addEventListener("click", e => {
   if (e.target.closest("#lmore")) { moreList(); return; }
   const item = e.target.closest(".item"); if (!item) return;
   const w = WORDS.find(x => x.id === item.dataset.id);
   if (e.target.closest(".stat")) {
-    setSt(w, DOT_NEXT[st(w)]); item.querySelector(".stat .dot").className = "dot s" + st(w);
+    const cur = st(w), first = lastDotId !== w.id;
+    lastDotId = w.id;
+    setSt(w, first && (cur === 1 || cur === 2) ? 3 : DOT_NEXT[cur]); item.querySelector(".stat .dot").className = "dot s" + st(w);
+    if (!listFound) item.classList.toggle("off", !LIST_VIEW[listView()](st(w)));   // 보기에 안 맞게 바뀐 줄은 흐리게(다시 열면 빠짐)
+    viewCounts();
     const g = item.closest(".group"), sp = g && g.querySelector("h3 span");   // 묶음 제목의 '앎 n'도 바로 고침
     if (sp) sp.textContent = sp.textContent.replace(/앎 \d+/, "앎 " + g.querySelectorAll(".item .dot.s3").length);
   }
