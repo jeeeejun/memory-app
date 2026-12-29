@@ -40,6 +40,7 @@
   - 마인드맵: 전체 보기 / 잎 가리기 / 가지도 가리기, 가린 칸 탭 → 보임 → ✕ 몰랐음 → ○ 알았음. 흐름: 차례로 떠올리기 / 순서 맞추기 / 전체 보기. 기록 키 `mogo_oct26_study_v1`(단어장 기록과 별개).
 - `vocab.html` 지문 전체 보기(`#full`, 메뉴 '지문 전체 보기'): 빠바 지문 본문 전체 + 아래 '해설 보지 않기 / 해설 보기'. 본문은 `passage-data`의 `full`(`[{en, k}]`, k = 핵심 문장 `sentences` 번호, 없으면 -1). `tools/bbaba_full.py`가 `english.html`의 학습지 본문(빈칸은 정답으로)에서 만든다 — 직접 고치지 않는다. 해설 보기 상태와 마지막 지문은 `store.fullExp`·`store.fullCur`.
 - `vocab.html` 검색(`searchWords()`): 두 파트의 모든 자료에서 찾는다(고른 범위와 무관, 같은 단어는 회차별로 따로 나옴). 띄어쓰기·대소문자·기호(~ · 괄호 등) 무시, 여러 낱말은 모두 포함, 한글 초성(ㄴㅎㅎㅈ) 가능, 찾은 부분 형광 표시. 홈 화면 검색창은 엔터를 누르면 단어장 목록으로 넘어간다.
+- `vocab.html` 단어장 목록의 상태 점(`DOT_NEXT`): 누를 때마다 안 봄 → 앎 → 애매 → 모름 → 안 봄 (1번 앎, 2번 애매, 3번 모름). 묶음 제목의 '앎 n'도 바로 고친다.
 - `vocab.html`의 '고른 범위 기록 초기화'는 고른 자료·지문 단어의 `store.s`(앎·애매·모름)만 지운다(★·지문 '내용 외움'은 유지).
 - 국어 문법 덱: `korean-grammar.html` (vocab.html과 같은 스타일, 메뉴 → `#card` 카드 / `#sheets` 문제지 / `#solve` 앱에서 풀기 / `#pairs` 헷갈리는 짝 / `#wrong` 오답 노트). 처음 화면 '국어 문법' 칸에서 링크. 기록 키 `korean-grammar_progress_v1`(`s` 카드, `q` 문항·짝 결과, `best` 문제지 최고 점수, `days` 맞힌 날짜 — 서로 다른 날 3번 맞히면 ●●●, `miss` 틀린 횟수, `mode` 그냥 하기/많이 틀린 것부터). 완전히 앎(●●●)도 빼지 않는다: 짝 12개 묶음에 하나도 없으면 2개를 섞어 넣는다(`withRecheck`).
   - 카드: `data/korean-grammar.json` (`sections` / `cards[{id, section, front, back, explain}]`). `art41`(띄어쓰기) 섹션 카드는 `tools/grammar_sheets.py`의 `CARDS41`에서 만든다.
