@@ -11,7 +11,8 @@ import csv, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 TSV = os.path.join(ROOT, "tools", "data", "suteuk_light.tsv")
 HTML = os.path.join(ROOT, "vocab.html")
-CHAPTER = {1: "글의 목적 파악", 2: "심경·분위기 파악", 3: "요지·주장 파악", 4: "함축적 의미 파악"}
+CHAPTER = {1: "글의 목적 파악", 2: "심경·분위기 파악", 3: "요지·주장 파악", 4: "함축적 의미 파악",
+           6: "도표·실용문 내용 (불)일치", 7: "내용 불일치", 8: "어법 정확성 파악"}   # 5는 사진에 제목이 안 보여 비워 둠
 BEGIN = "// ===== 수특 라이트 시작 (tools/suteuk_light.py 가 채움 · 직접 고치지 않는다) ====="
 END = "// ===== 수특 라이트 끝 ====="
 
@@ -27,7 +28,7 @@ with open(TSV, encoding="utf-8", newline="") as f:
 
 out, total = [BEGIN, "%light 수특 라이트"], 0
 for ch in sorted(chapters):
-    out.append(f"@챕터 {ch} | {CHAPTER[ch]}")
+    out.append(f"@챕터 {ch}" + (f" | {CHAPTER[ch]}" if ch in CHAPTER else ""))
     pages = {}
     for w, (page, ms) in chapters[ch].items():
         pages.setdefault(page, []).append(f"{w}|{' / '.join(ms)}")
