@@ -15,13 +15,14 @@
   내용(데이터)은 아래 두 블록만 고치면 화면에 자동 반영된다. JS는 건드릴 필요 없음.
 
   1) 단어 데이터  →  <script type="text/plain" id="vocab-data">
-     - "%파트"   : 파트 시작. "%g1 고1 모고" / "%g2 고2 모고" / "%exam 지난 시험 종합" (첫 낱말 = 주소 vocab.html?part=g1|g2|exam)
+     - "%파트"   : 파트 시작. "%g1 고1 모고" / "%g2 고2 모고" / "%light 수특 라이트" / "%exam 지난 시험 종합" (첫 낱말 = 주소 vocab.html?part=g1|g2|light|exam)
                    첫 화면 위 '📘 모고 단어' 버튼은 g1·g2를 묶고, 그 아래 '고1 / 고2'로 다시 나눈다. ?part=mogo 는 마지막에 본 학년으로.
      - "@출처"   : 출처(자료) 시작. "@이름 | 설명" 이면 칩에 설명이 작게 붙는다(예: "@1회 | 25년 3모" → 1회(25년 3모)).
                    고1 모고 = @26년 10모 / 고2 모고 = @1회~@12회(학원 단어장, 모두 고2) / 지난 시험 종합 = @빠바, @교과서
                    자료 칩은 출처에서 자동으로 만들어진다(파트 안의 출처 + '전체', 출처가 하나뿐이면 '전체'는 숨김).
      - 학원 단어장(@1회~@12회)은 tools/academy_vocab.py 가 '학원 단어장 시작/끝' 표시 줄 사이를 채운다. 직접 고치지 말고
        tools/data/academy_vocab.tsv 를 고치거나 새 엑셀로 다시 만든다. 그룹 이름 "H01-18" → 화면에는 "18번".
+     - 수특 라이트(%light, @챕터 1~)는 tools/suteuk_light.py 가 tools/data/suteuk_light.tsv 로 채운다. 그룹 "SL01-8" → 화면에는 "p.8".
      - @교과서 그룹은 "L3-1"(3과 Part 1) 형식 → 화면에는 "3과 Part 1"로 보임
      - "#그룹"   : 지문 번호. 모고는 "18", "29" / 빠바는 "07-1"(7과 1번 지문)
      - "영단어|뜻" : 한 줄에 단어 하나. 뜻이 여러 개면 쉼표나 ; 로 구분
@@ -45,7 +46,7 @@
      JSON이므로 문자열 안에 큰따옴표(")를 쓰려면 \" 로, 또는 “ ” 사용.
 
   저장 키: localStorage "mogo_oct26_vocab_v1"
-     { s:{단어ID:0~3}, star:{단어ID:true}, done:{지문id:true}, part:"g1"|"g2"|"exam", mogoPart:"g1"|"g2", view:{파트:{src, g}}, fullExp, fullCur }
+     { s:{단어ID:0~3}, star:{단어ID:true}, done:{지문id:true}, part:"g1"|"g2"|"light"|"exam", mogoPart:"g1"|"g2", view:{파트:{src, g}}, fullExp, fullCur }
      (0 안 봄, 1 모름, 2 애매, 3 앎)  — 키 이름을 바꾸면 기존 기록이 사라짐.
 =====================================================================
 -->
@@ -169,7 +170,7 @@ input[type=text],input[type=search]{width:100%;font:inherit;font-size:1.15rem;pa
 @keyframes kflash{0%,50%{background:var(--hl)}100%{background:transparent}}
 .hsearch input{width:100%}
 .partseg{display:flex;width:100%}
-.partseg button{flex:1;min-height:50px;font-size:1rem;padding:10px 8px;white-space:nowrap}
+.partseg button{flex:1 1 auto;min-height:50px;font-size:clamp(.8rem,3.7vw,1rem);padding:10px 4px;white-space:nowrap}
 .gradeseg button{min-height:44px;font-size:.95rem}
 .cnote{font-size:.78em;opacity:.75;font-weight:400}
 .item mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
@@ -5595,6 +5596,213 @@ comforting|위로하는
 appreciate|고마움을 느끼다.
 // ===== 학원 단어장 끝 =====
 
+// ===== 수특 라이트 시작 (tools/suteuk_light.py 가 채움 · 직접 고치지 않는다) =====
+%light 수특 라이트
+@챕터 1 | 글의 목적 파악
+#SL01-8
+foundation|재단
+miner|채굴자, 광부
+extreme|극한의
+exhibition|전시회
+remind|떠올리게 하다
+availability|가능 여부
+document|문서
+mining industry|광업
+#SL01-10
+recently|최근에
+mention|언급하다
+maintenance|보수 (관리), 유지
+accurately|정확하게
+informative|유용한 정보를 주는
+interior|내부
+restoration|복구
+confusion|혼란
+update|(가장 최근의 것으로) 갱신하다
+currently|현재
+edition|(출간물의) 판, 호
+#SL01-11
+regular|단골의
+ban|금지하다
+family-friendly|가족 친화적인
+policy|방침
+unfair|불공평한
+solution|해결책
+atmosphere|분위기
+reconsider|재고하다
+#SL01-12
+purchase|구매
+appliance|전기 제품
+trust|신뢰
+appreciate|감사하다, 고마워하다
+submit|제출하다
+refund|환급, 환불
+assistance|도움
+#SL01-13
+sustainability|지속 가능성
+additional|추가의
+current|현재의
+engaging|흥미로운, 마음을 끄는
+innovative|혁신적인
+recommendation|추천
+perspective|관점
+@챕터 2 | 심경·분위기 파악
+#SL02-14
+chaotic|혼란스러운 상태의
+glance|힐끗 보다
+browse|둘러보다
+intense|극도의, 극심한
+boarding gate|탑승구
+security|보안 (검색)
+announcement|안내 방송, 알림
+#SL02-16
+point at|~을 가리키다
+tremble|떨다, 흔들리다
+dock|선착장
+freeze|얼어붙게 하다
+regular|평상시의, 보통의
+dread|두려움
+beat|(심장이) 뛰다
+bathing suit|수영복
+twist|뒤틀리다
+trap|가두다, 옭아매다
+#SL02-17
+embarrassed|쑥스러운, 어색한
+glance at|~을 힐끗 보다
+get on one's nerves|~의 신경을 건드리다
+loyal|충성스러운
+#SL02-18
+path|산길, 오솔길
+nearby|가까이서
+gentle|부드러운
+chill|오싹함
+twig|작은 나뭇가지
+#SL02-19
+horizon|수평선
+shadowy|어슴푸레한, 그림자 같은
+streamlined|유선형의
+enormous|거대한
+astonishing|놀라운
+scuba gear|스쿠버 장비
+emerge|나타나다, 드러나다
+unmistakable|확연한, 틀림없는
+glide|미끄러지듯 움직이다
+metallic|금속성의
+uniquely|독특하게
+rectangular|직사각형의
+effortlessly|힘들이지 않고
+clang|쨍그랑 소리
+blur|흐릿한 형체
+@챕터 3 | 요지·주장 파악
+#SL03-20
+diverse|다양한
+domain|분야
+accommodate|수용하다
+appreciation|이해
+resolution|해결
+consequence|결과
+accurately|정확하게
+conflict|갈등
+arena|장, 무대
+relevant|중요한
+facilitate|촉진하다
+perspective|관점 / 균형 잡힌 관점, 균형
+constructive|건설적인
+#SL03-22
+the cleaners|세탁소
+mess around|어슬렁거리다, 빈둥거리다
+iron|다림질하다
+wander|헤매다, 돌아다니다
+spot|지점, (작은) 점, 부분
+#SL03-23
+invaluable|매우 소중한
+epidemic|유행병, 전염병
+be stuck on|~에 막혀 있다
+breakthrough|(과학 등의) 획기적 발견, 약진, (귀중한) 새 발견
+entrepreneur|기업가
+burnout|번아웃, 극심한 피로
+attribute ~ to ...|~을 … 덕분으로 돌리다
+down the road|장차 언젠가는
+stem from|~에서 비롯되다
+frivolous|하찮은
+par for the course|당연한
+espouse|옹호하다
+#SL03-24
+priority|우선순위
+negotiate|협상하다
+critic|비판자
+craze|열풍, 대유행
+greedy|탐욕스러운
+cash in|돈을 벌어들이다
+embrace|받아들이다
+sell-out|돈 때문에 신념을 버리는 사람
+#SL03-25
+religious|종교적인
+induce|유도하다
+specifically|구체적으로 말하면
+spiritual|영적인
+intervention|개입, 조치
+positive correlation|양의 상관관계
+inherently|본질적으로
+frame of reference|준거 틀
+@챕터 4 | 함축적 의미 파악
+#SL04-26
+ignore|무시하다
+transaction|거래
+kiss up to|~에게 아부하다
+reside|존재하다
+inevitably|필연적으로
+marble|대리석
+trappings|장식물
+#SL04-28
+obstacle|장애물
+wipe out|~을 완전히 없애다
+spine|척추
+chronic|만성적인
+reset the clock|시간을 되돌리다
+longevity|장수
+infection|감염
+revive|소생시키다
+neurological|신경계의
+acute|급성의
+acquire|습득하다
+antibiotic|항생제
+markedly|현저하게
+symptom|증상
+decompress|압박을 줄이다
+cardiovascular|심혈관의
+evade|피하다
+#SL04-29
+economist|경제학자
+legally|법적으로
+disproportionately|불균형적으로
+burden|부담
+price-sensitive|가격에 민감한
+vice versa|그 반대도 마찬가지이다
+shrink|줄어들다
+subsidy|보조금
+bear the brunt of|~의 가장 큰 타격을 받다
+#SL04-30
+infinite|무한한
+empathy|공감
+distinguish|구분하다
+enlightenment|깨우침
+warrant|보장하다
+perception|인식
+#SL04-31
+inject|주입하다
+journalism|언론 보도
+perspective|관점
+behaviourism|행동주의
+appreciate|이해하다, 인식하다
+resist|저항하다
+furnish|제공하다
+significance|중요성
+ground|(주로 복수로) 이유, 입장, 근거
+alternative|대안
+plausibility|타당성, 그럴듯함
+pellet|작은 알갱이
+// ===== 수특 라이트 끝 =====
+
 %exam 지난 시험 종합
 @빠바
 #07-1
@@ -7519,7 +7727,8 @@ mural|벽화
 
   <div class="seg partseg" id="partSeg" role="group" aria-label="파트">
     <button data-v="mogo" aria-pressed="false">📘 모고 단어</button>
-    <button data-v="exam" aria-pressed="false">📦 지난 시험 종합</button>
+    <button data-v="light" aria-pressed="false">📗 수특 라이트</button>
+    <button data-v="exam" aria-pressed="false">📦 지난 시험</button>
   </div>
   <div class="seg partseg gradeseg" id="gradeSeg" role="group" aria-label="학년" hidden>
     <button data-v="g1" aria-pressed="false">고1 <small class="cnote">26년 10모</small></button>
@@ -7697,10 +7906,10 @@ const SRC_PART = Object.fromEntries(SOURCES.map(s => [s.name, s.part]));
 const SRC_NOTE = Object.fromEntries(SOURCES.map(s => [s.name, s.note]));
 const srcLabel = name => SRC_NOTE[name] ? `${name}(${SRC_NOTE[name]})` : name;   // "1회(25년 3모)"
 const MOGO_PARTS = ["g1", "g2"];                                                     // 첫 화면 '모고 단어'로 묶이는 파트
-const PART_SHORT = { g1: "고1", g2: "고2" };
+const PART_SHORT = { g1: "고1", g2: "고2", light: "수특 라이트" };
 const partOf = key => PARTS.find(p => p.key === key);
 // 모고 파트(고1·고2)의 그룹은 문항 번호: "18" → "18번", 학원 "H01-16~17" → "16~17번"
-const glabel = (src, p) => MOGO_PARTS.includes(SRC_PART[src]) ? p.replace(/^H\d+-/, "") + "번" : src === "교과서" ? p.replace(/^L(\d+)-(\d+)$/, "$1과 Part $2") : p;
+const glabel = (src, p) => MOGO_PARTS.includes(SRC_PART[src]) ? p.replace(/^H\d+-/, "") + "번" : src === "교과서" ? p.replace(/^L(\d+)-(\d+)$/, "$1과 Part $2") : SRC_PART[src] === "light" ? p.replace(/^SL\d+-/, "p.") : p;
 
 /* ---------- storage ---------- */
 const KEY = "mogo_oct26_vocab_v1";
@@ -7725,7 +7934,7 @@ function speak(text) {
 /* ---------- filters ----------
    파트(고1 모고 / 고2 모고 / 지난 시험 종합) → 자료(회차·빠바·교과서, '전체' = 그 파트 전부) → 지문·문항.
    첫 화면 위 버튼은 '모고 단어'(고1·고2를 묶음, 아래에서 학년 고르기) / '지난 시험 종합'.
-   고른 파트·자료·지문은 store.part / store.view[파트] 에 저장(마지막 모고 학년 store.mogoPart). 주소 vocab.html?part=g1|g2|exam|mogo */
+   고른 파트·자료·지문은 store.part / store.view[파트] 에 저장(마지막 모고 학년 store.mogoPart). 주소 vocab.html?part=g1|g2|light|exam|mogo */
 let part = null, srcSel = "all", sel = new Set(), weakOnly = false, starOnly = false;
 store.view = store.view || {};
 const partSources = () => SOURCES.filter(s => s.part === part);
@@ -7742,8 +7951,8 @@ function renderChips() {
   $("srcChips").innerHTML = (ps.length > 1 ? [{ name: "all", label: "전체", note: "" }] : []).concat(ps.map(x => ({ name: x.name, label: x.name, note: x.note })))
     .map(x => `<button class="chip" data-v="${esc(x.name)}" aria-pressed="${x.name === srcSel}">${esc(x.label)}${x.note ? ` <small class="cnote">${esc(x.note)}</small>` : ""}</button>`).join("");
   const mogo = MOGO_PARTS.includes(part);
-  $("srcLabel").textContent = mogo ? "회차" : "자료";
-  $("grpLabel").textContent = mogo ? "문항 선택" : "지문 선택";
+  $("srcLabel").textContent = mogo ? "회차" : part === "light" ? "챕터" : "자료";
+  $("grpLabel").textContent = mogo ? "문항 선택" : part === "light" ? "쪽 선택" : "지문 선택";
   const box = $("pchips"); box.innerHTML = "";
   const groups = allGroups(), full = groups.every(g => sel.has(g)), many = groups.length > MANY_GROUPS;
   $("grpBox").hidden = many; $("grpNote").hidden = !many;
@@ -7783,7 +7992,7 @@ function filtersChanged() { saveView(); renderChips(); renderProgress(); resetAl
 $("resetSel").onclick = () => {
   const list = WORDS.filter(w => inScope(w) && sel.has(w.p) && store.s[w.id]);
   if (!list.length) { alert("초기화할 기록이 없어요."); return; }
-  const where = scopeName() + (allGroups().every(g => sel.has(g)) ? "" : MOGO_PARTS.includes(part) ? " 고른 문항" : " 고른 지문");
+  const where = scopeName() + (allGroups().every(g => sel.has(g)) ? "" : MOGO_PARTS.includes(part) ? " 고른 문항" : part === "light" ? " 고른 쪽" : " 고른 지문");
   if (!confirm(`${where} 단어 ${list.length}개의 기록(앎·애매·모름)을 지울까요?\n모두 '안 봄'으로 돌아가고 카드에 다시 나와요. ★ 표시는 그대로예요.`)) return;
   list.forEach(w => delete store.s[w.id]); save(); renderChips(); renderProgress(); resetAll();
 };
@@ -7797,6 +8006,7 @@ function setSource(v, groups) {
 const PART_SUB = {
   g1: "고1 · 2026년 10월 모의고사(10모) 18–24·29–40번",
   g2: "고2 · 학원 모의고사 단어장 1~12회 (22~25년 3·6·9·10·11월 모의고사)",
+  light: "EBS 수능특강 Light 영어 · 챕터별 Words & Phrases + 지문 아래 * 단어",
   exam: "이번 시험까지 공부한 빠바 07–08과 · 영어 교과서 3과 · 지문 · 어형변화 오답"
 };
 // 지난 판(파트 'mogo' 하나에 고1·고2가 섞여 있던 때)의 저장 값 옮기기
