@@ -441,7 +441,7 @@
 1	43~45	perfection	완벽함
 1	43~45	firmly	단호하게
 1	43~45	recall	떠올리다
-2	1	vice principal	교감, 부회장
+2	1	vice principal	교감
 2	1	inform	알리다
 2	1	look forward to	~을 기대하다
 2	1	unfortunately	불행하게도
@@ -507,7 +507,7 @@
 2	14	potential	잠재력
 2	14	put off	~을 미루다
 2	14	hourly	시간의
-2	14	on time	제시간에 1회
+2	14	on time	제시간에
 2	14	handle	다루다
 2	14	keep A from -ing	A가 ~하는 것을 막다
 2	15	council	의회
@@ -517,7 +517,7 @@
 2	15	lack	부족하다
 2	15	collaborate	협력하다
 2	15	result in	결과를 낳다
-2	16~17	throughout	~을 걸쳐
+2	16~17	throughout	~에 걸쳐
 2	16~17	transform	바꾸다
 2	16~17	revolutionize	~에 혁신을 일으키다
 2	16~17	trade	교역하다
@@ -675,7 +675,7 @@
 2	33	predictable	예측 가능한
 2	33	critic	비평가
 2	34	be on the lookout	세심히 살피다
-2	34	quantifiable	정량화할 수있는
+2	34	quantifiable	정량화할 수 있는
 2	34	measurable	측정 가능한
 2	34	lifeblood	생명줄
 2	34	identify	식별하다
@@ -700,7 +700,7 @@
 2	35	evolutionary	진화의
 2	35	antibacterial	항균성의
 2	35	inhibit	억제하다
-2	35	bacterium	박테리아(pl . bacteria)
+2	35	bacterium	박테리아(pl. bacteria)
 2	35	ginger	생강
 2	35	coriander	((향신료)) 고수
 2	35	spoilage	부패
@@ -709,11 +709,11 @@
 2	36	richness	풍부함
 2	36	random	무작위의
 2	36	nonrandom	비무작위의
-2	36	stimulate ,	자극하다, 활성화하다
+2	36	stimulate	자극하다, 활성화하다
 2	36	eliminate	제거하다
 2	36	sculpt	조각하다
 2	36	variability	변이성
-2	36	undergo ,	거치다, 겪다
+2	36	undergo	거치다, 겪다
 2	36	immune	면역의
 2	36	extension	확장
 2	36	genetically	유전적으로
@@ -721,8 +721,8 @@
 2	36	phase	단계
 2	36	cellular	세포의
 2	36	built-in	확립된
-2	36	criterion (pl . criteria)	기준( . )
-2	37	bring ~ under control ~	~을 통제하다
+2	36	criterion (pl. criteria)	기준
+2	37	bring ~ under control	~을 통제하다
 2	37	needy	도움이 필요한
 2	37	introduce	도입하다
 2	37	resolution	해결
@@ -755,7 +755,7 @@
 2	39	hard-earned	애써서 얻은
 2	39	think on one’s feet	곧 결단을 내리다
 2	39	conviction	확신
-2	39	crisis (pl . crises)	위기 ( . )
+2	39	crisis (pl. crises)	위기
 2	39	substance	실체
 2	39	be inclined to ~	~의 경향이 있다
 2	39	reinforce	강화하다
@@ -790,7 +790,7 @@
 2	43~45	beloved	사랑하는
 2	43~45	vet	수의사
 2	43~45	desperately	간절히
-2	43~45	minor ,	경미한, 사소한
+2	43~45	minor	경미한, 사소한
 2	43~45	infection	감염
 2	43~45	medication	약물 치료
 2	43~45	playful	장난기 넘치는
@@ -870,7 +870,7 @@
 3	18	exhibit	전시하다
 3	18	admire	좋아하다
 3	18	emphasize	강조하다
-3	18	purchase	구매하다 구매
+3	18	purchase	구매하다, 구매
 3	18	horizon	지평선
 3	18	house	소장하다
 3	18	inquiry	문의
@@ -882,7 +882,7 @@
 3	19	transform	변형시키다
 3	19	landscape	풍경화
 3	19	fade	서서히 사라지다
-3	19	handiwork	(예술적 솜씨를발휘한) 일 [작품]
+3	19	handiwork	(예술적 솜씨를 발휘한) 일 [작품]
 3	19	envious	부러워하는
 3	19	indifferent	무관심한
 3	19	uneasy	불안한
@@ -1077,7 +1077,7 @@
 3	39	publication	출판
 3	39	amplify	증폭시키다
 3	39	substitute	대체하다
-3	40	distinguish	구별하다,식별하다
+3	40	distinguish	구별하다, 식별하다
 3	40	direction	방향
 3	40	determine	알아내다
 3	40	occur	발생하다
@@ -1145,8 +1145,8 @@
 4	1	treatment	치료
 4	1	disturb	방해하다
 4	2	part-time job	아르바이트
-4	2	crucial	분명히, 확실히
-4	2	keep a record	압력
+4	2	crucial	중요한, 결정적인
+4	2	keep a record	기록하다
 4	2	wisely	현명하게
 4	3	relationship	관계
 4	3	communication	의사소통
@@ -1160,7 +1160,7 @@
 4	5	put up	설치하다
 4	5	decoration	장식
 4	5	properly	제대로
-4	6	supply	공급, 용품점
+4	6	supply	공급, 용품
 4	6	look for	~을 찾다
 4	6	coupon	쿠폰
 4	7	community center	커뮤니티 센터, 주민 센터
@@ -1314,7 +1314,7 @@
 4	24	sway	영향을 주다
 4	24	uncover	밝히다
 4	24	root	뿌리
-4	24	intelligent	지능
+4	24	intelligent	지능이 있는, 똑똑한
 4	24	determinant	결정 요인
 4	25	dairy	유제품의
 4	25	import	수입액
@@ -1448,11 +1448,11 @@
 4	36	transport	운반하다
 4	36	split	쪼개지다
 4	36	dominant	지배적인
-4	36	win out	수행해내다
+4	36	win out	이기다, 결국 승리하다
 4	36	guardian	수호자
 4	36	remarkable	놀라운, 눈에 띄는
 4	37	consist in	존재하다, ~에 있다
-4	37	in short-hand	단기간에
+4	37	in short-hand	간략하게, 속기로
 4	37	analytically	분석적으로
 4	37	implication	함의
 4	37	reasoning	추론
@@ -1718,7 +1718,7 @@
 5	30	adapt	적응하다
 5	30	interrupt	방해하다
 5	30	enjoyable	즐거운
-5	30	annoying ,	성가신, 귀찮은
+5	30	annoying	성가신, 귀찮은
 5	30	adaptation	적응
 5	30	melt-in-your-mouth	입에서 살살 녹는
 5	30	goodness	좋은 것
@@ -1734,7 +1734,7 @@
 5	31	from scratch	처음부터
 5	31	classify	분류하다
 5	31	phenomenon	현상
-5	31	deprive A of B	a에서 b를 뺏다
+5	31	deprive A of B	A에게서 B를 빼앗다
 5	31	short	부족한
 5	31	excess	과잉
 5	32	invest	투자하다
@@ -1862,7 +1862,7 @@
 5	41~42	consistent	한결같은
 5	41~42	justify	정당화시키다
 5	41~42	sensible	합리적인
-5	41~42	conduct	(특정한 활동을)하다
+5	41~42	conduct	(특정한 활동을) 하다
 5	41~42	imbalanced	불균형의
 5	41~42	evaluate	평가하다
 5	41~42	subconsciously	잠재의식적으로
@@ -1894,7 +1894,7 @@
 6	2	stuff	(빽빽히) 채워 넣다
 6	2	psychological	심리적인
 6	2	comfort	안정
-6	3	commercial	(텔레비전등의) 광고
+6	3	commercial	(텔레비전 등의) 광고
 6	3	thrilled	황홀한, 신이 난
 6	3	come up with ~	~을 생각해내다
 6	3	inspired	영감을 받은
@@ -1915,7 +1915,7 @@
 6	7	walking distance	도보 거리
 6	7	concern	걱정, 염려
 6	8	competition	경연, 대회
-6	8	take part ~	~에 참여하다
+6	8	take part in ~	~에 참여하다
 6	8	accept	받아들이다
 6	9	exploration	탐사, 탐험
 6	9	reservation	예약
@@ -2614,7 +2614,7 @@
 7	37	grip	붙잡다
 7	37	rip apart	쪼개다
 7	37	split	갈라지다, 나뉘다
-7	37	loose	극복하다
+7	37	loose	느슨한, 헐거운
 7	38	wheat	밀
 7	38	petrol	휘발유
 7	38	cautious	조심스러운
@@ -2792,7 +2792,7 @@
 8	19	trembling	떨리는
 8	19	regulation	규정
 8	19	truthfully	정직하게
-8	19	against prep ~	~에 반하는 [어긋나는]
+8	19	against ~	~에 반하는 [어긋나는]
 8	19	burden	짐, 부담
 8	19	vanish	사라지다
 8	19	weigh down ~	~을 짓누르다
@@ -2841,7 +2841,7 @@
 8	23	context	맥락
 8	23	purely	순전히
 8	23	underlying	근원적인, 기저를 이루는
-8	23	strip A of B	a에게서 b를 벗겨내다[없애다]
+8	23	strip A of B	A에게서 B를 벗겨내다[없애다]
 8	23	represent	나타내다
 8	23	misconception	오해
 8	23	phenomenon	현상
@@ -2907,7 +2907,7 @@
 8	31	unfavorable	불리한
 8	31	outraging	분노를 일으키는
 8	31	combination	결합
-8	31	attribute A to B	a를 b의 탓으로 돌리다
+8	31	attribute A to B	A를 B의 탓으로 돌리다
 8	31	outcome	결과
 8	31	reassure	안심시키다
 8	31	deserved	응당한
@@ -3005,7 +3005,7 @@
 8	37	worthwhile	가치 있는
 8	37	internal	내부의
 8	37	prescriptive	규정하는
-8	37	assign A to B	a를 b에 부여하다
+8	37	assign A to B	A를 B에 부여하다
 8	37	waggle	상하로 움직임
 8	37	honeybee	꿀벌
 8	37	convey	전달하다
@@ -3264,7 +3264,7 @@
 9	30	eliminate	제거하다
 9	30	insensitive	둔감한
 9	30	clearance	없애기, 정리
-9	30	sleep-disrupting	수면 붕괴
+9	30	sleep-disrupting	수면을 방해하는
 9	31	rebel	반역자, 반항자
 9	31	alternative	대안
 9	31	persuader	설득자
@@ -3823,7 +3823,7 @@
 10	40	phenomenology	현상학
 10	40	participant	참여자
 10	40	depict	묘사하다
-10	40	symbolic	인식하다
+10	40	symbolic	상징적인
 10	40	imply	함의하다, 암시하다
 10	40	association	연관성
 10	40	intense	강렬한
@@ -4079,7 +4079,7 @@
 11	30	enact	법률을 제정하다
 11	30	permission	허가
 11	30	reconsideration	재고
-11	30	re-affirm	재확인하다
+11	30	reaffirm	재확인하다
 11	30	distinction	구별
 11	30	automatically	자동적으로
 11	30	consent	동의
@@ -4148,9 +4148,9 @@
 11	36	shrink	줄어들다
 11	36	notable	두드러지는
 11	36	overheat	과열되다
-11	36	chamois ((((羚羊)))	((영양((羚羊)류)) 샤모아
+11	36	chamois	(영양(羚羊)류) 샤모아
 11	37	shortcut	지름길
-11	37	reuseable	재사용 가능한
+11	37	reusable	재사용 가능한
 11	37	ordinary	일반적인
 11	37	convert	변환하다
 11	37	fitting	적절한
@@ -4183,13 +4183,13 @@
 11	39	humankind	인류
 11	39	flawlessly	완벽하게
 11	39	precision-oriented	정확성을 지향하는
-11	39	tradeoff	거래
+11	39	tradeoff	맞바꿈, 상충 관계
 11	40	laboratory	실험실
 11	40	demonstrate	증명하다
 11	40	contributor	기여자
 11	40	reputation	평판
 11	40	perceive	인식하다
-11	40	trustworthy	신뢰할 수있는
+11	40	trustworthy	신뢰할 수 있는
 11	40	status	지위
 11	40	uncooperative	비협조적인
 11	40	verbal	언어적인
@@ -4258,7 +4258,7 @@
 12	4	come up with ~	~을 생각해내다
 12	4	donor	기부자
 12	4	charity	자선 (단체)
-12	5	lab (= laboratory)	실험실 (= )
+12	5	lab (= laboratory)	실험실
 12	5	sign up for ~	~에 등록하다
 12	5	considerate	사려 깊은
 12	5	experimental	실험의
@@ -4345,7 +4345,7 @@
 12	19	portion	부분, 몫
 12	19	blank	텅 빈
 12	19	wonder	생각하다
-12	19	hold together	정신을 다듬다
+12	19	hold together	정신을 가다듬다
 12	19	entire	전체의
 12	19	vanish	사라지다
 12	19	beam	활짝 웃다
@@ -4354,7 +4354,7 @@
 12	19	indifferent	무관심한
 12	19	sympathetic	동정하는
 12	19	content	만족한
-12	19	humiliated	모욕적인
+12	19	humiliated	굴욕감을 느끼는
 12	20	clarity	명확성
 12	20	in one accord	합심하여, 조화롭게
 12	20	energize	활력을 주다
@@ -4385,14 +4385,14 @@
 12	21	reflect	떠올리다
 12	21	demanding	부담이 큰, 힘든
 12	22	pursuit	추구
-12	22	unremarkable	특별할 것 는, 평범한
+12	22	unremarkable	특별할 것 없는, 평범한
 12	22	benefit	이점, 혜택
 12	22	seeker	추구하는 사람
 12	22	modified	수정된
 12	22	depict	표현하다, 묘사하다
 12	23	preparation	준비
 12	23	launch	개시하다, 시작하다
-12	23	neurochemical	신경 학적인
+12	23	neurochemical	신경 화학적인
 12	23	preparatory	준비의
 12	23	stamina	힘
 12	23	carry out ~	~을 수행하다
@@ -4435,7 +4435,7 @@
 12	25	exceed	넘다, 능가하다
 12	26	notable	유명한
 12	26	arranged marriage	중매결혼
-12	26	literacy	식자율 (글을 읽고 쓸줄 아는 능력)
+12	26	literacy	식자율 (글을 읽고 쓸 줄 아는 능력)
 12	26	reject	거부하다
 12	26	doctorate	박사 학위
 12	26	botany	식물학
@@ -4666,4 +4666,4 @@
 12	43~45	scream	외치다
 12	43~45	sting	따끔거리다
 12	43~45	comforting	위로하는
-12	43~45	appreciate	고마움을 느끼다.
+12	43~45	appreciate	고마움을 느끼다
