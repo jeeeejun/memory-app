@@ -94,8 +94,10 @@ def build(rows):
             gi, wi = seen[w.lower()]
             k, old = groups[gi][1][wi]
             parts = [p.strip() for p in old.split(" / ")]
-            if mean not in parts:
-                groups[gi][1][wi] = (k, old + " / " + mean)
+            sub = lambda x: {t.strip() for t in x.split(",")}
+            if not any(sub(mean) <= sub(p) for p in parts):  # 이미 있는 뜻이면 그대로, 더 자세한 뜻이면 바꿔 넣음
+                parts = [p for p in parts if not sub(p) <= sub(mean)] + [mean]
+                groups[gi][1][wi] = (k, " / ".join(parts))
             merged += 1
             continue
         for g, ws in groups:
